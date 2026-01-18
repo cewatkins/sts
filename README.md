@@ -173,3 +173,16 @@ export STS_ALLOW_ALL=1
 ```
 
 This forces `ui_is_action_allowed_for_record` and `ui_is_action_allowed_for_session` to return true.
+
+### Multi-port round‑robin connect
+
+You can provide a comma‑separated list of endpoints to try sequentially. On failures and `/reconnect`, the client advances to the next spec automatically.
+
+```sh
+export STS_PORT_LIST="telnet://host:3333,telnet://host:3334,telnet://host:9000,telnet://host:9001"
+export STS_WAIT=1          # optional: keep trying
+export STS_RETRY_MS=2000   # retry interval when cycling
+./sts-linux
+```
+
+If `STS_PORT` is unset, the first entry in `STS_PORT_LIST` becomes the initial target.

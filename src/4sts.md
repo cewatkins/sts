@@ -68,11 +68,11 @@ We can load `links.txt` to switch endpoints on the fly:
 8. Any CoTosNet/STS‑specific control sequences or side‑band messages we should normalize?
 9. Logging/tracing: are tcpdump/pcap captures acceptable for joint debugging, with secrets redacted?
 
-## Planned near‑term (on our side)
+## Near‑term and recent changes (on our side)
 
-- Add multi‑port round‑robin connect: `STS_PORT_LIST="telnet://host:3333,telnet://host:3334,telnet://host:9000,telnet://host:9001"`.
-- Expand protocol documentation with concrete examples and recommended presets per system.
-- Optional regex‑driven filter patterns via env for finer control.
+- Implemented: multi‑port round‑robin connect via `STS_PORT_LIST="telnet://host:3333,telnet://host:3334,telnet://host:9000,telnet://host:9001"`.
+- In progress: expand protocol documentation with concrete examples and recommended presets per system.
+- Planned: optional regex‑driven filter patterns via env for finer control.
 
 ## How to use this file
 

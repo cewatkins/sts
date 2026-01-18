@@ -21,6 +21,87 @@ typedef struct
 } LinkList;
 static LinkList g_links = {0};
 
+// Simple port list for round-robin connects via STS_PORT_LIST
+static char **g_port_list = NULL;
+static int g_port_count = 0;
+static int g_port_index = 0;
+
+static void port_list_free(void)
+{
+    if (!g_port_list)
+        return;
+    for (int i = 0; i < g_port_count; i++)
+        free(g_port_list[i]);
+    free(g_port_list);
+    g_port_list = NULL;
+    g_port_count = 0;
+    g_port_index = 0;
+}
+
+static void port_list_load_from_env(void)
+{
+    const char *pl = getenv("STS_PORT_LIST");
+    if (!pl || !*pl)
+        return;
+    char *tmp = strdup(pl);
+    if (!tmp)
+        return;
+    char *p = tmp;
+    while (*p)
+    {
+        // find next comma
+        char *start = p;
+        while (*p && *p != ',')
+            p++;
+        size_t len = (size_t)(p - start);
+        while (len && (start[len - 1] == ' '))
+            len--;
+        while (*start == ' ')
+        {
+            start++;
+            len--;
+        }
+        if (len > 0)
+        {
+            char *spec = (char *)malloc(len + 1);
+            if (!spec)
+                break;
+            memcpy(spec, start, len);
+            spec[len] = '\0';
+            int m = g_port_count + 1;
+            char **nl = (char **)realloc(g_port_list, (size_t)m * sizeof(char *));
+            if (!nl)
+            {
+                free(spec);
+                break;
+            }
+            g_port_list = nl;
+            g_port_list[g_port_count] = spec;
+            g_port_count = m;
+        }
+        if (*p == ',')
+            p++;
+    }
+    free(tmp);
+}
+
+static const char *port_list_current(void)
+{
+    if (g_port_count <= 0)
+        return NULL;
+    if (g_port_index < 0 || g_port_index >= g_port_count)
+        g_port_index = 0;
+    return g_port_list[g_port_index];
+}
+
+static const char *port_list_next(void)
+{
+    if (g_port_count <= 0)
+        return NULL;
+    g_port_index = (g_port_index + 1) % g_port_count;
+    return g_port_list[g_port_index];
+}
+
 static void links_free(LinkList *ll)
 {
     if (!ll)
@@ -181,6 +262,14 @@ int main(void)
         snprintf(current_spec, sizeof(current_spec), "%s", spec_env);
     else
         snprintf(current_spec, sizeof(current_spec), "%s", "stdio");
+    // Load round-robin port list
+    port_list_load_from_env();
+    if ((!spec_env || !spec_env[0]) && g_port_count > 0)
+    {
+        const char *ps = port_list_current();
+        if (ps)
+            snprintf(current_spec, sizeof(current_spec), "%s", ps);
+    }
     // Load links list at startup if provided
     const char *links_path = getenv("STS_LINKS");
     if (links_path && *links_path)
@@ -209,7 +298,7 @@ int main(void)
                 retry_max = v;
         }
     }
-    if (client_mode && current_spec[0] && (wait_enabled || getenv("STS_RETRY_MS")))
+    if (client_mode && current_spec[0] && (wait_enabled || getenv("STS_RETRY_MS") || g_port_count > 0))
     {
         int attempts = 0;
         for (;;)
@@ -223,7 +312,19 @@ int main(void)
                 port_stdio_open(&port, NULL);
                 break;
             }
-            fprintf(stderr, "Connect failed: %s. Retrying in %d ms...\n", current_spec, retry_ms);
+            if (g_port_count > 0)
+            {
+                const char *ns = port_list_next();
+                if (ns)
+                {
+                    snprintf(current_spec, sizeof(current_spec), "%s", ns);
+                    fprintf(stderr, "Connect failed; trying next spec: %s\n", current_spec);
+                }
+            }
+            else
+            {
+                fprintf(stderr, "Connect failed: %s. Retrying in %d ms...\n", current_spec, retry_ms);
+            }
             sleep_ms(retry_ms);
         }
     }
@@ -419,6 +520,13 @@ int main(void)
                     {
                         if (port.ops && port.ops->close)
                             port.ops->close(&port);
+                        // Optional round-robin advance
+                        if (g_port_count > 0)
+                        {
+                            const char *ns = port_list_next();
+                            if (ns)
+                                snprintf(current_spec, sizeof(current_spec), "%s", ns);
+                        }
                         int attempts = 0;
                         for (;;)
                         {
@@ -429,7 +537,17 @@ int main(void)
                             attempts++;
                             if (retry_max > 0 && attempts >= retry_max)
                                 break;
-                            fprintf(stderr, "[interactive] reconnect failed: %s. Retrying in %d ms...\n", current_spec, retry_ms);
+                            if (g_port_count > 0)
+                            {
+                                const char *ns2 = port_list_next();
+                                if (ns2)
+                                    snprintf(current_spec, sizeof(current_spec), "%s", ns2);
+                                fprintf(stderr, "[interactive] reconnect failed; trying next spec: %s\n", current_spec);
+                            }
+                            else
+                            {
+                                fprintf(stderr, "[interactive] reconnect failed: %s. Retrying in %d ms...\n", current_spec, retry_ms);
+                            }
                             sleep_ms(retry_ms);
                         }
                         pfd = (port.ops && port.ops->get_recv_fd) ? port.ops->get_recv_fd(&port) : -1;
@@ -571,6 +689,7 @@ int main(void)
 
     if (port.ops && port.ops->close)
         port.ops->close(&port);
+    port_list_free();
 
     return 0;
 }
