@@ -12,6 +12,17 @@ Use this file to drop answers and notes for us (STS C refactor) so we can keep b
 - Proposed (from STS side): telnet ports default UTF‑8; inter‑DDial link ports default CP437 with transparent conversion on our side (`STS_CHARSET=cp437`). Please confirm or adjust.
 - If mixed per port, specify the exact mapping (e.g., 3333/3334 UTF‑8; 9000/9001 CP437). If universal UTF‑8 is preferred, we will keep conversion off.
   - For clarity, also confirm EOL framing per port (CRLF vs CR + delayed NUL). We support CRNUL with `STS_EOL=crnul` and optional delayed poke via `STS_POKE=nul` + `STS_POKE_DELAY_MS=<ms>`.
+  - Examples (preset we can use once you confirm):
+    - Telnet (human) on 3333/3334:
+      - `STS_PORT=telnet://your-host:3333`
+      - `STS_EOL=crlf` (default)
+      - `STS_CHARSET` unset (UTF‑8 passthrough)
+    - DDial link on 9000/9001:
+      - `STS_PORT=telnet://your-host:9000`
+      - `STS_EOL=crnul`
+      - `STS_POKE=nul` and `STS_POKE_DELAY_MS=20` (adjust delay per your guidance)
+      - `STS_CHARSET=cp437` (transparent CP437↔UTF‑8 conversion)
+  - If you prefer universal UTF‑8 across all ports, we will keep `STS_CHARSET` unset and use `STS_EOL=crlf`; please confirm whether link peers accept CRLF in that case.
 
 1. System notice patterns: any canonical prefixes/tags we can add to our filter to reduce noise (e.g., `*** NOTICE`, `Broadcast from`, `[SYS]`, `SERVER:`)?
 2. Limits and pacing: max line length, rate limits, flood protection settings we should honor.
