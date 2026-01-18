@@ -37,8 +37,15 @@ int lpstr_contains_code(uint8_t *lp, int code)
         while (i < n && is_space((unsigned char)s[i]))
             i++;
         int sign = 1;
-        if (i < n && s[i] == '+') { i++; }
-        else if (i < n && s[i] == '-') { sign = -1; i++; }
+        if (i < n && s[i] == '+')
+        {
+            i++;
+        }
+        else if (i < n && s[i] == '-')
+        {
+            sign = -1;
+            i++;
+        }
         int val = 0;
         int seen = 0;
         while (i < n && isdigit((unsigned char)s[i]))
@@ -72,8 +79,15 @@ int parse_decimal_list_to_bitmap_cstr(const char *s, uint32_t *bitmap_out)
         while (i < n && is_space((unsigned char)s[i]))
             i++;
         int sign = 1;
-        if (i < n && s[i] == '+') { i++; }
-        else if (i < n && s[i] == '-') { sign = -1; i++; }
+        if (i < n && s[i] == '+')
+        {
+            i++;
+        }
+        else if (i < n && s[i] == '-')
+        {
+            sign = -1;
+            i++;
+        }
         int val = 0;
         int seen = 0;
         while (i < n && isdigit((unsigned char)s[i]))
@@ -100,14 +114,17 @@ int parse_decimal_list_to_bitmap_cstr(const char *s, uint32_t *bitmap_out)
 
 int clamp32(int v, int lo, int hi)
 {
-    if (v < lo) return lo;
-    if (v > hi) return hi;
+    if (v < lo)
+        return lo;
+    if (v > hi)
+        return hi;
     return v;
 }
 
 int increment_counter_with_threshold(int *counter, int delta, int threshold)
 {
-    if (!counter) return 0;
+    if (!counter)
+        return 0;
     int c = *counter + delta;
     int wrapped = 0;
     if (threshold > 0 && c >= threshold)
@@ -135,4 +152,51 @@ void render_status_line(struct Port *port, const char *label, int value)
     port->ops->send_line(port, line);
     if (port->ops->flush)
         port->ops->flush(port);
+}
+
+int lpstr_to_cstr(const uint8_t *lp, char *dst, int dstcap)
+{
+    if (!lp || !dst || dstcap <= 0)
+        return 0;
+    int len = (int)lp[0];
+    if (len < 0)
+        len = 0;
+    if (len >= dstcap)
+        len = dstcap - 1;
+    memcpy(dst, lp + 1, (size_t)len);
+    dst[len] = '\0';
+    return 1;
+}
+
+int cstr_to_lpstr(const char *src, uint8_t *lp)
+{
+    if (!src || !lp)
+        return 0;
+    size_t n = strlen(src);
+    if (n > 255)
+        n = 255;
+    lp[0] = (uint8_t)n;
+    memcpy(lp + 1, src, n);
+    return 1;
+}
+
+int lpstr_find_first_decimal(const uint8_t *lp, int *out)
+{
+    if (!lp || !out)
+        return 0;
+    int len = (int)lp[0];
+    const uint8_t *p = lp + 1;
+    const uint8_t *end = p + len;
+    while (p < end && !isdigit((unsigned char)*p))
+        p++;
+    if (p >= end)
+        return 0;
+    long v = 0;
+    while (p < end && isdigit((unsigned char)*p))
+    {
+        v = v * 10 + (*p - '0');
+        p++;
+    }
+    *out = (int)v;
+    return 1;
 }

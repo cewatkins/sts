@@ -71,6 +71,7 @@ We can load `links.txt` to switch endpoints on the fly:
 ## Near‑term and recent changes (on our side)
 
 - Implemented: multi‑port round‑robin connect via `STS_PORT_LIST="telnet://host:3333,telnet://host:3334,telnet://host:9000,telnet://host:9001"`.
+- Implemented: LPSTR↔C conversions and decimal extraction helpers in `routines.c` (`lpstr_to_cstr`, `cstr_to_lpstr`, `lpstr_find_first_decimal`).
 - In progress: expand protocol documentation with concrete examples and recommended presets per system.
 - Planned: optional regex‑driven filter patterns via env for finer control.
 
