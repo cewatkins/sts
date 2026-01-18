@@ -1,0 +1,1 @@
+\nPurpose: Trivial no-op function; likely placeholder or callback stub\nParameters: (2 bytes stack-cleaned by callee)\nReturns: void\nNotes: __stdcall16near; pops 2 bytes; called from 1000:003a\n

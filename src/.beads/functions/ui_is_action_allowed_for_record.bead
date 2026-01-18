@@ -1,0 +1,1 @@
+\nPurpose: Check whether an action is allowed for a given user record (policy gate)\nParameters: (record*) rec, (action) code or enum (inferred)\nReturns: bool (true if allowed, false otherwise)\nNotes: Mapped from FUN_32ff_0a0d. In portable scaffold, can be bypassed via STS_ALLOW_ALL=1.\nCalled by: UI handlers enforcing permissions (to be enumerated)\n

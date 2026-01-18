@@ -1,11 +1,122 @@
+#define _POSIX_C_SOURCE 200809L
 #include "include/sts.h"
 #include "include/ports.h"
+#include "include/protocol.h"
 #include <stdio.h>
 #include <string.h>
+#include <strings.h>
 #include <stdlib.h>
 #include <unistd.h>
 #include <stdio_ext.h>
 #include <sys/select.h>
+#include <time.h>
+#include <errno.h>
+#include <ctype.h>
+// Simple links list loaded from a file
+typedef struct
+{
+    char **specs;
+    char **labels;
+    int count;
+} LinkList;
+static LinkList g_links = {0};
+
+static void links_free(LinkList *ll)
+{
+    if (!ll)
+        return;
+    for (int i = 0; i < ll->count; i++)
+    {
+        free(ll->specs[i]);
+        free(ll->labels[i]);
+    }
+    free(ll->specs);
+    free(ll->labels);
+    ll->specs = NULL;
+    ll->labels = NULL;
+    ll->count = 0;
+}
+
+static int is_digits(const char *s)
+{
+    if (!s || !*s)
+        return 0;
+    for (; *s; s++)
+    {
+        if (!isdigit((unsigned char)*s))
+            return 0;
+    }
+    return 1;
+}
+
+static int links_load_from_file(LinkList *ll, const char *path)
+{
+    if (!ll || !path)
+        return 0;
+    FILE *fp = fopen(path, "r");
+    if (!fp)
+        return 0;
+    links_free(ll);
+    char line[1024];
+    while (fgets(line, (int)sizeof(line), fp))
+    {
+        // trim
+        size_t n = strlen(line);
+        while (n && (line[n - 1] == '\n' || line[n - 1] == '\r'))
+            line[--n] = '\0';
+        char *p = line;
+        while (*p == ' ' || *p == '\t')
+            p++;
+        if (*p == '\0' || *p == '#' || *p == ';')
+            continue;
+        // tokenize
+        char *tok1 = p;
+        while (*p && *p != ' ' && *p != '\t')
+            p++;
+        if (*p)
+            *p++ = '\0';
+        while (*p == ' ' || *p == '\t')
+            p++;
+        char *tok2 = p;
+        while (*p && *p != ' ' && *p != '\t')
+            p++;
+        if (*p)
+            *p++ = '\0';
+        while (*p == ' ' || *p == '\t')
+            p++;
+        char *tok3 = (*p ? p : NULL);
+        // build spec/label
+        char spec[512];
+        char label[256];
+        label[0] = '\0';
+        if (tok3)
+            snprintf(label, sizeof(label), "%s", tok3);
+        if (tok2 && is_digits(tok2))
+            snprintf(spec, sizeof(spec), "telnet://%s:%s", tok1, tok2);
+        else
+        {
+            snprintf(spec, sizeof(spec), "%s", tok1);
+            if (tok2 && !label[0])
+                snprintf(label, sizeof(label), "%s", tok2);
+        }
+        // append
+        int m = ll->count + 1;
+        char **newspecs = (char **)realloc(ll->specs, (size_t)m * sizeof(char *));
+        char **newlabels = (char **)realloc(ll->labels, (size_t)m * sizeof(char *));
+        if (!newspecs || !newlabels)
+        {
+            fclose(fp);
+            return 0;
+        }
+        ll->specs = newspecs;
+        ll->labels = newlabels;
+        ll->specs[ll->count] = strdup(spec);
+        ll->labels[ll->count] = strdup(label[0] ? label : "(no-label)");
+        ll->count = m;
+    }
+    fclose(fp);
+    return ll->count;
+}
 
 static void make_lpstr_from_cstr(uint8_t *dst, const char *s)
 {
@@ -16,6 +127,46 @@ static void make_lpstr_from_cstr(uint8_t *dst, const char *s)
     memcpy(dst + 1, s, n);
 }
 
+static void sleep_ms(int ms)
+{
+    if (ms <= 0)
+        return;
+    struct timespec ts;
+    ts.tv_sec = ms / 1000;
+    ts.tv_nsec = (long)(ms % 1000) * 1000000L;
+    nanosleep(&ts, NULL);
+}
+
+static int should_filter_system(const char *s)
+{
+    if (!s || !*s)
+        return 0;
+    // Heuristics for system/broadcast lines common in legacy systems
+    // Prefixes like: *** NOTICE, Broadcast from, [SYS], [SYSTEM], SERVER:
+    if (strncmp(s, "***", 3) == 0)
+        return 1;
+    if (strncasecmp(s, "broadcast", 9) == 0)
+        return 1;
+    if (strncasecmp(s, "server:", 7) == 0)
+        return 1;
+    if (strncasecmp(s, "system:", 7) == 0)
+        return 1;
+    if (strncasecmp(s, "notice", 6) == 0)
+        return 1;
+    if (s[0] == '[')
+    {
+        if (strncasecmp(s, "[sys", 4) == 0)
+            return 1;
+        if (strncasecmp(s, "[system", 7) == 0)
+            return 1;
+        if (strncasecmp(s, "[server", 7) == 0)
+            return 1;
+        if (strncasecmp(s, "[broadcast", 10) == 0)
+            return 1;
+    }
+    return 0;
+}
+
 int main(void)
 {
     int client_mode = 0;
@@ -24,12 +175,65 @@ int main(void)
     if ((env_client && env_client[0] == '1') || (env_port && (strncmp(env_port, "telnet://", 9) == 0 || strncmp(env_port, "tcp://", 6) == 0 || strncmp(env_port, "ddial://", 8) == 0)))
         client_mode = 1;
 
-    const char *spec = getenv("STS_PORT");
+    const char *spec_env = getenv("STS_PORT");
+    char current_spec[512];
+    if (spec_env && spec_env[0])
+        snprintf(current_spec, sizeof(current_spec), "%s", spec_env);
+    else
+        snprintf(current_spec, sizeof(current_spec), "%s", "stdio");
+    // Load links list at startup if provided
+    const char *links_path = getenv("STS_LINKS");
+    if (links_path && *links_path)
+        links_load_from_file(&g_links, links_path);
     Port port = {0};
-    if (!port_open_from_spec(&port, spec))
+    // Optional wait/retry for connect
+    int wait_enabled = 0;
+    int retry_ms = 1000; // default 1s
+    int retry_max = 0;   // 0 = infinite
     {
-        fprintf(stderr, "Failed to open port from spec '%s', falling back to stdio\n", spec ? spec : "(null)");
-        port_stdio_open(&port, NULL);
+        const char *ew = getenv("STS_WAIT");
+        const char *erm = getenv("STS_RETRY_MS");
+        const char *erx = getenv("STS_RETRY_MAX");
+        if (ew && (ew[0] == '1' || ew[0] == 'y' || ew[0] == 'Y' || ew[0] == 't' || ew[0] == 'T'))
+            wait_enabled = 1;
+        if (erm && *erm)
+        {
+            int v = atoi(erm);
+            if (v > 0)
+                retry_ms = v;
+        }
+        if (erx && *erx)
+        {
+            int v = atoi(erx);
+            if (v > 0)
+                retry_max = v;
+        }
+    }
+    if (client_mode && current_spec[0] && (wait_enabled || getenv("STS_RETRY_MS")))
+    {
+        int attempts = 0;
+        for (;;)
+        {
+            if (port_open_from_spec(&port, current_spec))
+                break;
+            attempts++;
+            if (retry_max > 0 && attempts >= retry_max)
+            {
+                fprintf(stderr, "Failed to open port from spec '%s' after %d attempts, falling back to stdio\n", current_spec, attempts);
+                port_stdio_open(&port, NULL);
+                break;
+            }
+            fprintf(stderr, "Connect failed: %s. Retrying in %d ms...\n", current_spec, retry_ms);
+            sleep_ms(retry_ms);
+        }
+    }
+    else
+    {
+        if (!port_open_from_spec(&port, current_spec))
+        {
+            fprintf(stderr, "Failed to open port from spec '%s', falling back to stdio\n", current_spec);
+            port_stdio_open(&port, NULL);
+        }
     }
 
     // Demos suppressed in client mode
@@ -90,13 +294,18 @@ int main(void)
                 while (*q && *q != ';' && *q != '\n' && *q != '\r')
                     ++q;
                 size_t len = (size_t)(q - p);
-                if (len > 0)
+                char line[1024];
+                if (len >= sizeof(line))
+                    len = sizeof(line) - 1;
+                memcpy(line, p, len);
+                line[len] = '\0';
+                // Special tokens to send a bare CRLF (empty line): "<CR>", "<LF>", "\\r", "\\n"
+                if (len == 0 || strcmp(line, "<CR>") == 0 || strcmp(line, "<LF>") == 0 || strcmp(line, "\\r") == 0 || strcmp(line, "\\n") == 0)
                 {
-                    char line[1024];
-                    if (len >= sizeof(line))
-                        len = sizeof(line) - 1;
-                    memcpy(line, p, len);
-                    line[len] = '\0';
+                    port.ops->send_line(&port, "");
+                }
+                else
+                {
                     port.ops->send_line(&port, line);
                 }
                 while (*q == ';' || *q == '\n' || *q == '\r')
@@ -106,6 +315,22 @@ int main(void)
             if (port.ops->flush)
                 port.ops->flush(&port);
         }
+    }
+
+    // Protocol auto-reply toggle via env
+    int proto_enabled = 0;
+    {
+        const char *ep = getenv("STS_PROTOCOL");
+        if (ep && (ep[0] == '1' || ep[0] == 'y' || ep[0] == 'Y' || ep[0] == 't' || ep[0] == 'T'))
+            proto_enabled = 1;
+    }
+
+    // System/broadcast filter (optional)
+    int filter_system = 0;
+    {
+        const char *fs = getenv("STS_FILTER_SYSTEM");
+        if (fs && (fs[0] == '1' || fs[0] == 'y' || fs[0] == 'Y' || fs[0] == 't' || fs[0] == 'T'))
+            filter_system = 1;
     }
 
     // Interactive loop: only if port provides a distinct recv FD (e.g., telnet/tcp)
@@ -142,7 +367,10 @@ int main(void)
                 }
                 else
                 {
-                    fprintf(stdout, "%s\n", netbuf);
+                    if (proto_enabled)
+                        protocol_autoreply_on_incoming(&port, netbuf);
+                    if (!(filter_system && should_filter_system(netbuf)))
+                        fprintf(stdout, "%s\n", netbuf);
                     fflush(stdout);
                 }
             }
@@ -161,6 +389,175 @@ int main(void)
                 {
                     if (strcmp(inbuf, "/quit") == 0 || strcmp(inbuf, "/exit") == 0)
                         break;
+                    if (strncmp(inbuf, "/connect ", 9) == 0)
+                    {
+                        const char *newspec = inbuf + 9;
+                        if (port.ops && port.ops->close)
+                            port.ops->close(&port);
+                        snprintf(current_spec, sizeof(current_spec), "%s", newspec);
+                        int attempts = 0;
+                        for (;;)
+                        {
+                            if (port_open_from_spec(&port, current_spec))
+                                break;
+                            if (!wait_enabled)
+                                break;
+                            attempts++;
+                            if (retry_max > 0 && attempts >= retry_max)
+                                break;
+                            fprintf(stderr, "[interactive] connect failed: %s. Retrying in %d ms...\n", current_spec, retry_ms);
+                            sleep_ms(retry_ms);
+                        }
+                        pfd = (port.ops && port.ops->get_recv_fd) ? port.ops->get_recv_fd(&port) : -1;
+                        if (pfd >= 0)
+                            fprintf(stderr, "[interactive] connected to %s\n", current_spec);
+                        else
+                            fprintf(stderr, "[interactive] connect failed: %s\n", current_spec);
+                        continue;
+                    }
+                    if (strcmp(inbuf, "/reconnect") == 0)
+                    {
+                        if (port.ops && port.ops->close)
+                            port.ops->close(&port);
+                        int attempts = 0;
+                        for (;;)
+                        {
+                            if (port_open_from_spec(&port, current_spec))
+                                break;
+                            if (!wait_enabled)
+                                break;
+                            attempts++;
+                            if (retry_max > 0 && attempts >= retry_max)
+                                break;
+                            fprintf(stderr, "[interactive] reconnect failed: %s. Retrying in %d ms...\n", current_spec, retry_ms);
+                            sleep_ms(retry_ms);
+                        }
+                        pfd = (port.ops && port.ops->get_recv_fd) ? port.ops->get_recv_fd(&port) : -1;
+                        if (pfd >= 0)
+                            fprintf(stderr, "[interactive] connected to %s\n", current_spec);
+                        else
+                            fprintf(stderr, "[interactive] connect failed: %s\n", current_spec);
+                        continue;
+                    }
+                    if (strncmp(inbuf, "/proto ", 8) == 0)
+                    {
+                        const char *arg = inbuf + 8;
+                        if (strcmp(arg, "on") == 0 || strcmp(arg, "1") == 0)
+                        {
+                            proto_enabled = 1;
+                            fprintf(stderr, "[interactive] protocol auto-reply: ON\n");
+                        }
+                        else if (strcmp(arg, "off") == 0 || strcmp(arg, "0") == 0)
+                        {
+                            proto_enabled = 0;
+                            fprintf(stderr, "[interactive] protocol auto-reply: OFF\n");
+                        }
+                        else
+                        {
+                            fprintf(stderr, "Usage: /proto on|off\n");
+                        }
+                        continue;
+                    }
+                    if (strncmp(inbuf, "/file ", 6) == 0)
+                    {
+                        const char *path = inbuf + 6;
+                        while (*path == ' ' || *path == '\t')
+                            ++path;
+                        if (!*path)
+                        {
+                            fprintf(stderr, "Usage: /file <path>\n");
+                            continue;
+                        }
+                        FILE *fp = fopen(path, "r");
+                        if (!fp)
+                        {
+                            fprintf(stderr, "[interactive] cannot open '%s': %s\n", path, strerror(errno));
+                            continue;
+                        }
+                        int delay_ms = 0;
+                        const char *efd = getenv("STS_FILE_DELAY_MS");
+                        if (efd && *efd)
+                        {
+                            int v = atoi(efd);
+                            if (v > 0)
+                                delay_ms = v;
+                        }
+                        char fline[2048];
+                        size_t count = 0;
+                        while (fgets(fline, (int)sizeof(fline), fp))
+                        {
+                            size_t flen = strlen(fline);
+                            while (flen && (fline[flen - 1] == '\n' || fline[flen - 1] == '\r'))
+                                fline[--flen] = '\0';
+                            if (port.ops && port.ops->send_line)
+                                port.ops->send_line(&port, fline);
+                            if (port.ops && port.ops->flush)
+                                port.ops->flush(&port);
+                            if (delay_ms > 0)
+                                sleep_ms(delay_ms);
+                            ++count;
+                        }
+                        fclose(fp);
+                        fprintf(stderr, "[interactive] sent %zu lines from %s\n", count, path);
+                        continue;
+                    }
+                    if (strncmp(inbuf, "/links", 6) == 0)
+                    {
+                        if (g_links.count == 0)
+                            fprintf(stderr, "[interactive] no links loaded. Use /loadlinks <path> or set STS_LINKS.\n");
+                        for (int i = 0; i < g_links.count; i++)
+                            fprintf(stderr, "[%d] %s  (%s)\n", i, g_links.specs[i], g_links.labels[i]);
+                        continue;
+                    }
+                    if (strncmp(inbuf, "/link ", 6) == 0)
+                    {
+                        const char *arg = inbuf + 6;
+                        while (*arg == ' ' || *arg == '\t')
+                            arg++;
+                        int idx = atoi(arg);
+                        if (idx < 0 || idx >= g_links.count)
+                        {
+                            fprintf(stderr, "[interactive] invalid link index\n");
+                            continue;
+                        }
+                        snprintf(current_spec, sizeof(current_spec), "%s", g_links.specs[idx]);
+                        if (port.ops && port.ops->close)
+                            port.ops->close(&port);
+                        int attempts = 0;
+                        for (;;)
+                        {
+                            if (port_open_from_spec(&port, current_spec))
+                                break;
+                            if (!wait_enabled)
+                                break;
+                            attempts++;
+                            if (retry_max > 0 && attempts >= retry_max)
+                                break;
+                            fprintf(stderr, "[interactive] connect failed: %s. Retrying in %d ms...\n", current_spec, retry_ms);
+                            sleep_ms(retry_ms);
+                        }
+                        pfd = (port.ops && port.ops->get_recv_fd) ? port.ops->get_recv_fd(&port) : -1;
+                        if (pfd >= 0)
+                            fprintf(stderr, "[interactive] connected to %s\n", current_spec);
+                        else
+                            fprintf(stderr, "[interactive] connect failed: %s\n", current_spec);
+                        continue;
+                    }
+                    if (strncmp(inbuf, "/loadlinks ", 11) == 0)
+                    {
+                        const char *path = inbuf + 11;
+                        while (*path == ' ' || *path == '\t')
+                            path++;
+                        int n = links_load_from_file(&g_links, path);
+                        fprintf(stderr, "[interactive] loaded %d links from %s\n", n, path);
+                        continue;
+                    }
+                    if (strcmp(inbuf, "/help") == 0)
+                    {
+                        fprintf(stderr, "Commands: /connect <spec> | /reconnect | /links | /link <index> | /loadlinks <path> | /file <path> | /proto on|off | /quit | /exit\n");
+                        fprintf(stderr, "Spec examples: telnet://host:port | ddial://host[:port] | host:port | stdio\n");
+                        continue;
+                    }
                     fprintf(stderr, "[interactive] unknown command: %s\n", inbuf);
                     continue;
                 }

@@ -49,6 +49,13 @@ export STS_PORT=telnet://127.0.0.1:23
 # or (DDial alias; defaults to port 1978)
 export STS_PORT=ddial://127.0.0.1
 export STS_PORT=ddial://127.0.0.1:1978
+
+```
+
+- Shorthand without a scheme is supported and defaults to telnet:
+
+```sh
+export STS_PORT=localhost:1982  # treated as telnet://localhost:1982
 ```
 
 - If unset or invalid, the scaffold falls back to stdio.
@@ -67,8 +74,95 @@ export STS_CLIENT=1
 export STS_INIT='PROTOCOL ON;LOGIN user;PASSWORD secret'
 ```
 
+- Special tokens in STS_INIT:
+  - `<CR>`, `<LF>`, `\r`, or `\n` send an empty line (bare CRLF). Useful to trigger DDial banners or prompts.
+
 - Local interactive commands (not sent to remote):
   - `/quit` or `/exit` — cleanly exit the client
+  - `/connect <spec>` — reconnect to a new endpoint (e.g., `localhost:1982`, `telnet://host:port`, `ddial://host[:port]`, or `stdio`)
+  - `/reconnect` — reconnect to the last endpoint
+  - `/file <path>` — send the contents of a local file line-by-line
+  - `/links` — list loaded link endpoints; `/link <index>` — connect by index
+  - `/loadlinks <path>` — load endpoints from a file
+
+- Optional protocol auto-replies:
+
+```sh
+export STS_PROTOCOL=1   # enable simple auto-replies (e.g., PING -> PONG)
+```
+
+You can also toggle at runtime: `/proto on` or `/proto off`.
+
+### Connection retry / wait
+
+If your target isn’t up yet, you can tell the client to wait and retry connecting:
+
+```sh
+export STS_WAIT=1           # enable retry loop (default interval 1000ms)
+export STS_RETRY_MS=2000    # override retry interval in milliseconds
+export STS_RETRY_MAX=0      # 0 = infinite retries; otherwise a positive attempt count
+```
+
+These settings also apply to `/connect` and `/reconnect`.
+
+### Sending files
+
+- Use `/file <path>` in client mode to send a local text file line-by-line to the remote. Each line is sent as a separate message (with CRLF for telnet backends).
+- Optional delay between lines:
+
+```sh
+export STS_FILE_DELAY_MS=50   # 50ms between lines
+```
+
+This can help avoid flooding remote services that expect pacing.
+
+### Loading endpoints from a file
+
+- Set `STS_LINKS=/path/to/links.txt` to auto-load at startup, or use `/loadlinks <path>` during the session.
+- File format accepts either of the following per line (comments with `#` or `;` are ignored):
+  - `host port [label]`  → treated as `telnet://host:port`
+  - `spec [label]`       → `spec` can be `telnet://...`, `ddial://...`, or `host:port`
+- Then use `/links` to list and `/link <index>` to connect.
+
+### Telnet EOL and poke knobs (legacy interop)
+
+Some legacy DDial endpoints behave oddly around Telnet NVT end-of-line and first-byte timing. You can tweak framing:
+
+```sh
+export STS_EOL=crlf    # default
+# or: crnul | cr | crcr
+export STS_POKE=off    # default
+# or: nul | nop
+
+Optional delay before poke:
+
+```sh
+export STS_POKE_DELAY_MS=100  # milliseconds before sending NUL/NOP
+```
+
+This helps with endpoints that only process a CR when a subsequent byte arrives shortly after.
+
+These modify the Telnet backend’s outbound framing and add an optional follow-up byte (NUL or Telnet NOP) to “unstick” lines.
+
+### Charset conversion (CP437 ↔ UTF‑8)
+
+Some legacy systems speak OEM CP437 (box‑drawing, smileys). Enable transparent conversion in the Telnet backend:
+
+```sh
+export STS_CHARSET=cp437   # converts incoming CP437 -> UTF‑8 and outgoing UTF‑8 -> CP437
+```
+
+Default is UTF‑8 passthrough when unset. Conversion uses iconv (usually provided by glibc on Linux). If your platform needs it, link with `-liconv`.
+
+### Filter system/broadcast lines
+
+Suppress noisy server notices/broadcasts on receive using a simple heuristic:
+
+```sh
+export STS_FILTER_SYSTEM=1
+```
+
+This hides lines that look like server/system notices (e.g., starting with `***`, `Broadcast`, `[SYS]`, `SERVER:`). Disable or omit the variable to show everything.
 
 ### Allow-all mode
 

@@ -1,0 +1,1 @@
+\nPurpose: Cycles through active handles list and writes selected value into per-record field\nParameters: none (uses global table at DS:0x826 with count and entry bytes)\nReturns: void\nNotes: Increments index at 0xBEA8 modulo count at 0x826; checks FUN_35a9_4c88 and entry validity; writes chosen handle byte to each record offset +0x4c9c across 0..31 records.\n

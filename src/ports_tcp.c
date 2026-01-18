@@ -1,4 +1,5 @@
 // TCP ports backend
+#define _POSIX_C_SOURCE 200112L
 #include "include/ports.h"
 #include <stdlib.h>
 #include <string.h>
@@ -9,6 +10,7 @@
 #include <sys/socket.h>
 #include <arpa/inet.h>
 #include <netinet/in.h>
+#include <netdb.h>
 
 typedef struct
 {
@@ -55,28 +57,28 @@ int port_tcp_open(Port *p, const char *spec)
     if (!tcp_parse_spec(spec, host, sizeof(host), port, sizeof(port)))
         return 0;
 
-    // IPv4-only connector; expects numeric host
-    char *endp = NULL;
-    long port_num = strtol(port, &endp, 10);
-    if (!port[0] || (endp && *endp) || port_num <= 0 || port_num > 65535)
+    // Resolve host and try each address
+    struct addrinfo hints, *res = NULL, *ai;
+    memset(&hints, 0, sizeof(hints));
+    hints.ai_socktype = SOCK_STREAM;
+    hints.ai_family = AF_UNSPEC;
+    int gai = getaddrinfo(host, port, &hints, &res);
+    if (gai != 0)
         return 0;
-    int fd = socket(AF_INET, SOCK_STREAM, 0);
+    int fd = -1;
+    for (ai = res; ai != NULL; ai = ai->ai_next)
+    {
+        fd = socket(ai->ai_family, ai->ai_socktype, ai->ai_protocol);
+        if (fd < 0)
+            continue;
+        if (connect(fd, ai->ai_addr, ai->ai_addrlen) == 0)
+            break;
+        close(fd);
+        fd = -1;
+    }
+    freeaddrinfo(res);
     if (fd < 0)
         return 0;
-    struct sockaddr_in sa;
-    memset(&sa, 0, sizeof(sa));
-    sa.sin_family = AF_INET;
-    sa.sin_port = htons((unsigned short)port_num);
-    if (inet_pton(AF_INET, host, &sa.sin_addr) != 1)
-    {
-        close(fd);
-        return 0;
-    }
-    if (connect(fd, (struct sockaddr *)&sa, sizeof(sa)) != 0)
-    {
-        close(fd);
-        return 0;
-    }
 
     TcpState *st = (TcpState *)malloc(sizeof(TcpState));
     if (!st)

@@ -24,6 +24,17 @@ int port_open_from_spec(Port *p, const char *spec)
     {
         return port_stdio_open(p, spec);
     }
+    // Shorthand: host:port (no scheme) -> telnet://host:port
+    if (!strstr(spec, "://"))
+    {
+        const char *colon = strrchr(spec, ':');
+        if (colon && colon != spec && colon[1] != '\0')
+        {
+            char buf[512];
+            snprintf(buf, sizeof(buf), "telnet://%s", spec);
+            return port_telnet_open(p, buf);
+        }
+    }
     if (starts_with(spec, "ddial://"))
     {
         // Map ddial://host[:port] -> telnet://host:port (default 1978)
