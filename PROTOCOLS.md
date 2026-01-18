@@ -76,6 +76,60 @@ If a single port must serve both, keep CRLF for human clients and add tolerant h
 2. Switch to human telnet preset and verify banner and prompts render properly in UTF‑8.
 3. Toggle `STS_CHARSET` on/off to confirm glyphs/box‑drawing render as expected in your terminal.
 
+## Quick test matrix (env presets)
+
+Human telnet (UTF‑8 + CRLF):
+
+```sh
+export STS_CLIENT=1
+export STS_PORT=telnet://your-host:3333
+export STS_PROTOCOL=0
+export STS_FILTER_SYSTEM=0
+./sts-linux
+```
+
+Alternate human port:
+
+```sh
+export STS_CLIENT=1
+export STS_PORT=telnet://your-host:3334
+./sts-linux
+```
+
+DDial link (CP437 + CRNUL + delayed NUL):
+
+```sh
+export STS_CLIENT=1
+export STS_PORT=telnet://your-host:9000
+export STS_CHARSET=cp437
+export STS_EOL=crnul
+export STS_POKE=nul
+export STS_POKE_DELAY_MS=20
+./sts-linux
+```
+
+Alternate link port:
+
+```sh
+export STS_CLIENT=1
+export STS_PORT=telnet://your-host:9001
+export STS_CHARSET=cp437
+export STS_EOL=crnul
+export STS_POKE=nul
+export STS_POKE_DELAY_MS=20
+./sts-linux
+```
+
+Failover across all four:
+
+```sh
+export STS_CLIENT=1
+export STS_PORT_LIST="telnet://your-host:3333,telnet://your-host:3334,telnet://your-host:9000,telnet://your-host:9001"
+export STS_WAIT=1
+export STS_RETRY_MS=2000
+./sts-linux
+```
+
 ## Security
 
 - Avoid committing credentials or tokens. If traces are shared, redact sensitive strings.
