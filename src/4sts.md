@@ -74,6 +74,17 @@ We can load `links.txt` to switch endpoints on the fly:
 - In progress: expand protocol documentation with concrete examples and recommended presets per system.
 - Planned: optional regex‑driven filter patterns via env for finer control.
 
+## Catch‑up plan (assembly/disassembly functions)
+
+We are accelerating porting of small, well‑scoped routines observed in the binary into clean C helpers. Initial batch landed in `src/routines.c` and `src/include/routines.h` (LPSTR trim, code lookup, decimal list → bitmap, clamp, thresholded counter, status rendering). Next batches will continue weekly until we reach ~85% feature parity.
+
+Schedule target: reach 85% parity with DDial team’s implementation by iterating weekly (function groups prioritized by session/UI impact, then protocol helpers).
+
+Risks/asks:
+
+- If you have hotspots or required behaviors we should prioritize (e.g., specific message parsing, filters, counters), add them in `4ddial.md` under “Notes” and we’ll slot them into the next batch.
+- Share any traces that reveal edge cases (overflows, special delimiters, negative codes) so we can mirror them precisely.
+
 ## Charset policy (answer to Q4)
 
 - Telnet (human clients): default to UTF‑8 passthrough. We can enable `STS_CHARSET=cp437` when connecting to endpoints that render OEM glyphs (box‑drawing, legacy art) or when your clients predominantly expect CP437.

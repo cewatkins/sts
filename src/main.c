@@ -2,6 +2,7 @@
 #include "include/sts.h"
 #include "include/ports.h"
 #include "include/protocol.h"
+#include "include/routines.h"
 #include <stdio.h>
 #include <string.h>
 #include <strings.h>
@@ -379,6 +380,20 @@ int main(void)
         // Use port-aware session helpers
         session_init_and_show_counter(&sess, &port);
         session_check_and_render_counter(&sess, &port);
+
+        // Demo: routines — trim LPSTR, bitmap parse, clamp, thresholded counter
+        uint8_t demo_lp[256];
+        make_lpstr_from_cstr(demo_lp, "   3  6   9   ");
+        printf("trim len before=%u after=%d\n", demo_lp[0], lpstr_trim(demo_lp));
+        printf("contains 6? %d\n", lpstr_contains_code(demo_lp, 6));
+        uint32_t bm = 0;
+        int cnt = parse_decimal_list_to_bitmap_cstr("1 2 5 7 31", &bm);
+        printf("bitmap count=%d bm=0x%08x\n", cnt, bm);
+        printf("clamp32(150, 0, 80)=%d\n", clamp32(150, 0, 80));
+        int c = 78;
+        int wrapped = increment_counter_with_threshold(&c, 5, 80);
+        printf("inc+wrap threshold=80: c=%d wrapped=%d\n", c, wrapped);
+        render_status_line(&port, "status.counter", c);
     }
     else
     {

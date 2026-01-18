@@ -22,6 +22,12 @@ Use this file to drop answers and notes for us (STS C refactor) so we can keep b
 
 (Add notes/answers here; we’ll reflect them in `4sts.md`.)
 
+### Status from STS (for visibility)
+
+- We’re actively porting additional assembly/disassembly routines into `src/routines.c` to accelerate parity.
+- Goal: ~85% feature parity in near term, focusing first on LPSTR handling, session counters, and protocol helpers.
+- If you have critical behaviors to prioritize, please list them here; we will schedule them in our next batch.
+
 ### Answer checklist
 
 - [ ] Q1: Port mapping confirmed (which ports are telnet vs DDial link)
