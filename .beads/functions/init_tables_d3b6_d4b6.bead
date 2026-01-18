@@ -1,0 +1,1 @@
+Purpose: Initialize global tables/structures at DS:0xD3B6 and DS:0xD4B6 using helper routines; also registers/equates via 0x5000:7ef5/7efa.\nParameters: none\nReturns: none\nNotes: Sequence: local init (6e5e), setup table at 0xD3B6, register/equate, setup table at 0xD4B6, register/equate.

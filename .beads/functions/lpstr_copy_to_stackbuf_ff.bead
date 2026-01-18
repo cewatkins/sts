@@ -1,0 +1,1 @@
+Purpose: Copy a length-prefixed string (max 0xff) from far pointer to a local stack buffer.\nParameters: src (far pointer passed on stack).\nReturns: void.\nNotes: Thin wrapper around copy_len_prefixed(0xff, ...); used by UI validation and command routines to normalize LPSTR inputs into a fixed local buffer.\nCalled by: ui validation (32ff:*), command handlers (45ae:*)

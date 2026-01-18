@@ -1,0 +1,1 @@
+Purpose: Handle limit code transitions (AX==5 or AX==0x33) for a session.\nParameters: AX (limit code), [BP+6] (session index), [BP-0x236] (session struct far ptr)\nReturns: none\nNotes: Sets struct->115 to 0x33 and invokes 55e3:0a6c with struct->136 depending on state; yields if busy flag at 45ab is set.

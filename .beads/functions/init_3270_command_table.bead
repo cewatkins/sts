@@ -1,0 +1,1 @@
+Purpose: Initialize 3270 command mapping table and dispatch a screen/menu update.\nParameters: none\nReturns: Does not return\nNotes: Writes many entries under DS:0x269c..0x26c8; calls 5799:8d12 then aborts via 5799:0b39.

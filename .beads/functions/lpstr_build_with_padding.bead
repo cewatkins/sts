@@ -1,0 +1,1 @@
+Purpose: Build a length-prefixed string with left padding spaces then copy content.\nParameters: totalLen (word), dst (far lpstr), contentLen (word from CX)\nReturns: none\nNotes: Uses local 32-byte buffer from 0f2e; sets length byte and pads with 0x20 before copying.

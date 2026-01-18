@@ -1,0 +1,1 @@
+Purpose: Construct and install a FAR JMP stub (opcode 0xEA) at CS:0x00CA pointing to CS:0x009A; writes target segment and offset.\nParameters: none\nReturns: none\nNotes: Wrapper around 5745:0000 which performs the actual stub construction.

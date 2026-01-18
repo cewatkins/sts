@@ -1,0 +1,1 @@
+Purpose: Set DOS interrupt vector via INT 21h AH=0x25 for vector in AL using DS:DX handler pointer.\nParameters: AL (interrupt number), DS:DX (handler address)\nReturns: none\nNotes: stdcall16far; preserves DS.

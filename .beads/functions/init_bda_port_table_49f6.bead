@@ -1,0 +1,1 @@
+Purpose: Initialize 0x40-byte table at DS:0x49F6 from CS:0x0402, and set far pointer DS:0x4A5A:0x4A5C to 0x7FDA:0xFE6C.\nParameters: none\nReturns: none\nNotes: Table likely used with BIOS Data Area reads in detect_serial_ports_bda.

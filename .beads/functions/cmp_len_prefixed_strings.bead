@@ -1,0 +1,1 @@
+Purpose: Compare two length-prefixed strings; sets CPU flags (ZF) for equality.\nParameters: far* s1, far* s2\nReturns: flags (ZF=1 if equal up to min(len1,len2))\nNotes: Uses CMPSB.REPE; callers use JZ/JNZ immediately after.

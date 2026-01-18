@@ -1,0 +1,1 @@
+Purpose: Mutate a character with optional randomized substitution for A–Z.\nParameters: [BP+0x16] (char in/out), [BP+0x12] (far* prev/dest), [BP+0x0e] (far* out), [BP+6] (limit)\nReturns: AL (substituted char)\nNotes: Uses table at DS:0x698; random index via 5799:0e9a; conditionally lowercases when changed.

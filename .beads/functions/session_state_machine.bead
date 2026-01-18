@@ -1,0 +1,1 @@
+Purpose: Main per-session state machine handling input, timers, prompts, and transitions.\nParameters: param_2 (session index), param_1 (unused/segment)\nReturns: none\nNotes: Drives states 0..6, 0x28..0x2a; uses is_session_active_or_feature_flag, to_upper_if_lower, and various UI/data helpers; updates tables under DS around 0x4ad6.

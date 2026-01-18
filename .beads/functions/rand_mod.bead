@@ -1,0 +1,1 @@
+Purpose: Return a random integer in [0, n).\nParameters: n (word)\nReturns: AX (value in range)\nNotes: Calls 5799:0ee9 to refresh RNG state and uses DX%n.

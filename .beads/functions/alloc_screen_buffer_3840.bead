@@ -1,0 +1,1 @@
+Purpose: Allocate a 0x3840-byte buffer and set DS:0x377C:0x377E to its far pointer; set DS:0x3780=1 if successful.\nParameters: none\nReturns: none\nNotes: Uses allocator (0x5000:7bcf) and memset-like helper (0x5000:8d12) to zero initialize.

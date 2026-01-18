@@ -1,0 +1,1 @@
+Purpose: Pack a keycode word from high byte at DS:0x696 and low byte from AL.\nParameters: AX (low byte), [BP-8] (far* out word)\nReturns: none\nNotes: Stores (state_696 << 8) | (AL) to out.

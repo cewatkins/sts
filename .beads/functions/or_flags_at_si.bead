@@ -1,0 +1,1 @@
+Purpose: OR AX into word at [SI].\nParameters: AX (bits), SI (pointer)\nReturns: none\nNotes: Small inline helper used to set flags in a word array.

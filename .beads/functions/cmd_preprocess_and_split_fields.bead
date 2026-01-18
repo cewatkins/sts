@@ -1,0 +1,1 @@
+Purpose: Preprocess input LP-string: normalize to uppercase, strip at delimiter, copy slices into field buffers.\nParameters: (BP locals)\nReturns: none\nNotes: Uses to_upper_if_lower, lpstr_substr, copy_len_prefixed; multiple buffers at BP-0x40e..-0x80e.

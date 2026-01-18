@@ -1,0 +1,1 @@
+Purpose: Allocate a 256-byte buffer; if allocation fails, print error and terminate.\nParameters: none\nReturns: far pointer to allocated buffer (segment:offset)\nNotes: Calls allocator (0x5000:7bcf) and fatal error routine (0x5000:82a7) with message at CS:0x361e.

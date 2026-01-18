@@ -1,0 +1,1 @@
+Purpose: If flag at payload+0x17 is set, build padded LP-string from payload->18 and abort; else jump to follow-up handler.\nParameters: far* payload\nReturns: none\nNotes: Uses lpstr_build_with_padding then abort via 5799:0b39.

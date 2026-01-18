@@ -1,0 +1,1 @@
+Purpose: Initialize key/terminal code lookup tables in memory region 0x269C..0x26C8.\nParameters: none\nReturns: none (may call fatal routine)\nNotes: Populates sequences of 0x70xx and 0xF0xx codes; calls setup helper and then a fatal handler (likely for validation).

@@ -1,0 +1,1 @@
+Purpose: Initialize banner text (max 100 bytes) at DS:0x3782 from CS:0x061A and set flag bytes at DS:0x3848..0x384A.\nParameters: none\nReturns: none\nNotes: Uses copy_len_prefixed; sets DS:0x3848=0x81 and clears 0x3849,0x384A.

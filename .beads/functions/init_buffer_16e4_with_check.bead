@@ -1,0 +1,1 @@
+Purpose: Compute available capacity via helper (0x5000:7c48) and allocate a 0x16E4-byte buffer to DS:0xBF10:0xBF12 when sufficient; otherwise abort with message CS:0x0A30. Calls post-init helper at CS:0x0250.\nParameters: none\nReturns: none\nNotes: Likely memory sizing based on window/arena values; stores far pointer and calls subsequent setup routine.

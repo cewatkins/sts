@@ -1,0 +1,1 @@
+Purpose: Wrapper that prepares temp buffer and invokes ui_is_action_allowed_for_session with session index.\nParameters: (BP locals + args)\nReturns: AL (0/1)\nNotes: Takes [DI+0x33e4] as sessionIndex; used when param_8==0 in dispatcher.

@@ -1,0 +1,1 @@
+Purpose: Dispatch UI/terminal actions based on selector (param_8) to many handlers across segments (32ff, 35a9, 356d, 3cd3, 3f3c, etc.).\nParameters: multiple far pointers to buffers, selector param_8, and additional config words.\nReturns: none\nNotes: Central router for command processing and screen updates; calls copy_len_prefixed when selector == 9.

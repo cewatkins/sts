@@ -1,0 +1,1 @@
+Purpose: No-op/return thunk used throughout session logic as a yield point.\nParameters: none\nReturns: none\nNotes: Far return with stack fixup; used after state transitions or checks.

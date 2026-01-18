@@ -1,0 +1,1 @@
+Purpose: Boolean check used widely in UI.\nParameters: param_1 (word): 0 => check global session/flag; nonzero => delegate to 50b9:110d(param_1).\nReturns: AL (0/1)\nNotes: If param_1==0: returns 1 if DS:0xb892 != -1, else returns (DS:0x868 != 0).

@@ -1,0 +1,1 @@
+Purpose: Stdcall near return that cleans 0x18 bytes from the stack.\nParameters: many (cleaned)\nReturns: none\nNotes: Target of multiple jumps/calls in UI/command paths (thunks reference it).

@@ -1,0 +1,1 @@
+Purpose: Same as copy_len_prefixed_ff_tmpbuf but src pointer at [BP+0xA].\nParameters: [BP+0xA]: far* src\nReturns: Does not return\nNotes: Used by the same UI data flow paths.

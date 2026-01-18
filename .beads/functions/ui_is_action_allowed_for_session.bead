@@ -1,0 +1,1 @@
+Purpose: Check if an action/token is allowed for the current session using lookup tables.\nParameters: tmpbuf (near), src (far), param_3/4/5 (args), sessionIndexPtr (far)\nReturns: AL (0/1)\nNotes: Consults three 0x51-stride tables at 0x291c/0x2c46/0x2f70 and a 0x20-stride table at 0x329a; also enforces count/length limits.

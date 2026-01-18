@@ -1,0 +1,1 @@
+Purpose: Get DOS interrupt vector ES:BX via INT 21h, AH=0x35 for vector in AL; store into provided far pointer.\nParameters: AL (interrupt number), param_1 (far pointer destination)\nReturns: none\nNotes: stdcall16far; copies ES:BX to dest.

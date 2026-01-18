@@ -1,0 +1,1 @@
+Purpose: Clear byte entries at DS:[0x3AE2 + index*7] for index in 0x100..0x13F.\nParameters: none\nReturns: none\nNotes: Initializes a per-session/per-handle table with stride 7.

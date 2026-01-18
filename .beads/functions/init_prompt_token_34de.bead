@@ -1,0 +1,1 @@
+Purpose: Initialize a small (max 5 bytes) length‑prefixed token at DS:0x34DE from CS:0x4521.\nParameters: none\nReturns: none\nNotes: Uses copy_len_prefixed; part of banner/prompt setup.

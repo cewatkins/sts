@@ -1,0 +1,1 @@
+Purpose: Allocate a 0xD20-byte main buffer and store its far pointer at 0x2692:0x2694; clear flag at 0x2699.\nParameters: none\nReturns: none\nNotes: Uses allocator (0x5000:7bcf).

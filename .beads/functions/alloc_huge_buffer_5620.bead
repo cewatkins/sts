@@ -1,0 +1,1 @@
+Purpose: Allocate a 0x5620-byte buffer; store far pointer at DS:0x8E56:0x8E58; aborts on failure (CS:0x0656).\nParameters: none\nReturns: none\nNotes: Uses allocator (0x5000:7bcf) and fatal handler (0x5000:82a7).

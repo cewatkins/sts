@@ -1,0 +1,1 @@
+Purpose: Extract substring from a length-prefixed string starting at offset with max length.\nParameters: maxLen (word), start (word>=1), src (far lpstr), dst (far lpstr out)\nReturns: none\nNotes: Writes new LP string with computed length and bytes.

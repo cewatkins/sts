@@ -1,0 +1,1 @@
+Purpose: Non-returning fatal exit thunk; passes DI as code to common abort routine.\nParameters: DI (exit/error code)\nReturns: Does not return\nNotes: Calls 5000:84c9 (aka 5799:0b39). Used across UI action flow to abort.

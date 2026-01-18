@@ -1,0 +1,1 @@
+Purpose: Thin wrapper to call 3270:064c to flush/update terminal state.\nParameters: none\nReturns: none\nNotes: Called after UI actions; exact semantics tied to 064c helper.

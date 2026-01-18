@@ -1,0 +1,1 @@
+Purpose: Advance banner/prompt state: copy next banner byte and render.\nParameters: none\nReturns: none\nNotes: Uses DS:0xb7e6..0xb83a; calls 5799:135f and 3270:03a4.

@@ -1,0 +1,1 @@
+Purpose: Initialize per-line enabled flags (0..31) by setting DS:[0x2568 + index] = 1.\nParameters: none\nReturns: none\nNotes: Writes 32 entries; uses DS:0x2688 as index/temp.

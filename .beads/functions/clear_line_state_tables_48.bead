@@ -1,0 +1,1 @@
+Purpose: Validate configuration (DS:0x826 == '0') then clear arrays for 48 lines: bytes at DS:0x384C and DS:0x387C; words at DS:0x38AC/0x38AE; words at DS:0x396C; set DS:0x39CC to 0xFFFF.\nParameters: none\nReturns: none\nNotes: Aborts with message at CS:0x1655 if config invalid.

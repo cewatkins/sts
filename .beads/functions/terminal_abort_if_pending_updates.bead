@@ -1,0 +1,1 @@
+Purpose: Abort/flush path if terminal pending update count (DS:0x2726) is > 0.\nParameters: none\nReturns: none\nNotes: Called by terminal_update_flush (3270:0678); non-returning when condition holds (calls 5799:0b39 with CS:0x54f).

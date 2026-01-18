@@ -1,0 +1,1 @@
+Purpose: Validate payload checksum and header string.\nParameters: far* payload\nReturns: AX (1=valid, 0=invalid)\nNotes: Sums 0x540a bytes, compares with fields at +7 and +9 (sum and ~sum), then compares LP-string header against CS:0x025a using cmp_len_prefixed_strings.

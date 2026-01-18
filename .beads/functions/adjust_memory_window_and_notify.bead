@@ -1,0 +1,1 @@
+Purpose: Compare memory window (start 0x2124:0x2126 vs end 0x2128:0x212a) and, if sufficient (>0xFF paragraphs), adjust 0x2128:0x212a and populate a small struct at DS:0xD3A0 (codes 0x4A then 0x3E and 0x67) before calling DOS helper.\nParameters: none\nReturns: none\nNotes: Writes DS:0xD3B0 to 0x2142 (segment base); likely a diagnostic/notification sequence.

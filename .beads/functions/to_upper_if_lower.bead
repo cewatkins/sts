@@ -1,0 +1,1 @@
+Purpose: Uppercase conversion for ASCII a–z.\nParameters: AL (char)\nReturns: AL (converted)\nNotes: No-op if outside 'a'..'z'.

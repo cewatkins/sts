@@ -1,0 +1,1 @@
+Purpose: Allocate two 0x1000-byte work buffers (far pointers at DS:0x4568:0x456A and DS:0x4570:0x4572); aborts on failure with messages CS:0x0A99 and CS:0x0AB8. Clears DS:0x4574 and calls setup helper at CS:0x0AD8.\nParameters: none\nReturns: none\nNotes: Uses allocator (0x5000:7bcf) and fatal handler (0x5000:82a7).

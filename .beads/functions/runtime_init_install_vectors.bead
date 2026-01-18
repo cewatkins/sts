@@ -1,0 +1,1 @@
+Purpose: Runtime initialization: capture SS/ES/DS context, compute working segments (0x2114/0x2118/etc.), record 0x13 interrupt vectors into a table at DS:0xD5B6, install custom DOS INT 21h handlers for vectors 0x00, 0x23, 0x24, 0x3F, and register tables at 0xD3B6 and 0xD4B6.\nParameters: none\nReturns: none\nNotes: Critical startup routine invoked first by sts_startup.

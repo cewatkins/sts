@@ -1,0 +1,1 @@
+Purpose: Copy a length-prefixed buffer with bounded length (dst[0]=min(n, src[0]); then copy that many bytes)\nParameters: param_1 (max length), param_2 (dst far ptr), param_3 (src far ptr)\nReturns: void\nNotes: Far stdcall; uses REP MOVSB. Widely used to move small control records/messages.

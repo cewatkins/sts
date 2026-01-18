@@ -1,0 +1,1 @@
+Purpose: Copy a 0xFF-prefixed far buffer into a 256-byte local temp and hand off.\nParameters: [BP+6]: far* src\nReturns: Does not return\nNotes: Thin wrapper around copy_len_prefixed; used by UI routines.
