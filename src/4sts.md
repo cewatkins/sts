@@ -74,6 +74,14 @@ We can load `links.txt` to switch endpoints on the fly:
 - In progress: expand protocol documentation with concrete examples and recommended presets per system.
 - Planned: optional regex‑driven filter patterns via env for finer control.
 
+## Charset policy (answer to Q4)
+
+- Telnet (human clients): default to UTF‑8 passthrough. We can enable `STS_CHARSET=cp437` when connecting to endpoints that render OEM glyphs (box‑drawing, legacy art) or when your clients predominantly expect CP437.
+- Inter‑DDial link: prefer CP437 on the wire to preserve legacy semantics. Our client transparently converts CP437 ↔ UTF‑8 when `STS_CHARSET=cp437` is set, so both sides can display correctly.
+- If you want to standardize on UTF‑8 universally, we can keep `STS_CHARSET` unset; note that some glyphs from CP437 will not render identically in plain UTF‑8 unless mapped to similar code points.
+
+Please confirm your preferred defaults per port (e.g., 3333/3334 UTF‑8; 9000/9001 CP437), and whether you need us to auto‑detect based on banners or negotiated options.
+
 ## How to use this file
 
 Reply inline under “Open questions” with your answers, or add a new “Notes from DDial” section here. We’ll mirror questions in `4ddial.md` from our side and keep both docs in lockstep.
