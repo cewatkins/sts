@@ -1,0 +1,1 @@
+Purpose: Processes command code 7 by sending a predefined response string from CS:0x2a0, delegates higher command codes to the next handler. Parameters: AX=command code, BP+6=session index, BP-8=data buffer. Returns: void. Notes: Part of the dial command dispatch chain. Called by handle_dial_command.

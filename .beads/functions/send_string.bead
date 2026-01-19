@@ -1,0 +1,1 @@
+Purpose: Sends a string message to output. Parameters: ES:DI = far pointer to string buffer. Returns: Does not return (calls copy_len_prefixed which terminates). Notes: Uses fixed length 0xff for string copy. Called by main dial handlers.

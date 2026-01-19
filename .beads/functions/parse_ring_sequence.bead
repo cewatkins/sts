@@ -1,0 +1,1 @@
+Purpose: Parses modem RING response sequence to detect incoming calls. Parameters: AL=character to process, BP+6=session index, BP-8=data buffer, BP-0xe=state structure. Returns: void. Notes: Maintains state machine (0-4) for RING\r sequence, establishes connection when complete. Called by modem response dispatcher.
