@@ -1,0 +1,1 @@
+Purpose: Checks if a session is active. Parameters: BP+6=session index. Returns: char (0=inactive, non-zero=active). Notes: Wrapper for is_session_active_or_feature_flag. Called by handle_commands_8_to_10.

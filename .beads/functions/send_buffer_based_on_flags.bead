@@ -1,0 +1,1 @@
+Purpose: Conditionally sends buffer data based on session flags and special character detection. Parameters: DI=session index, BP-4=flag value, BP-8=buffer pointer. Returns: Does not return. Notes: Checks for tab character at session offset and flag values 1,2. Called by data processing handlers.
