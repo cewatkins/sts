@@ -1,0 +1,1 @@
+Purpose: Processes incoming modem response data, parses for protocol strings (CONNECT, BUSY, NO CARRIER, etc.), updates session state. Parameters: AL=first character, BP+6=session index, BP-0xe=state structure. Returns: void. Notes: Checks session activity, reads response data, matches against known strings, manages connection lifecycle. Called by response dispatcher.

@@ -1,0 +1,1 @@
+Purpose: Sends buffer contents to output. Parameters: DI:SS = far pointer to buffer. Returns: Does not return. Notes: Calls FUN_5799_0b39 to process buffer. Called by various handlers in main code.
