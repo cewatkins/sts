@@ -1,0 +1,1 @@
+Purpose: Handles menu command processing for configuration. Parameters: none (uses registers). Returns: void. Notes: Switches on AX value to handle different menu options, updating global settings. Called by: 1000:7ce3

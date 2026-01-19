@@ -1,0 +1,1 @@
+Purpose: Stores a character to a global location. Parameters: char value (in AL). Returns: void. Notes: Stores the byte in AL to memory location 0xa50d. Called by: 1000:46dd

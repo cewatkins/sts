@@ -1,0 +1,1 @@
+Purpose: Processes control characters in input. Parameters: int code. Returns: void. Notes: If code < 32 and validation fails, calls FUN_4bb1_175f. Called by: 22b8:9832, 98ef, 9b91

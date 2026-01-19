@@ -1,0 +1,1 @@
+Purpose: Validates and applies percentage setting. Parameters: none (uses registers). Returns: void. Notes: Sets value to offset 0x14f if < 100. Called by: 1e82:1809

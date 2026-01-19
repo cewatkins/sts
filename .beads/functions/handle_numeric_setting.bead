@@ -1,0 +1,1 @@
+Purpose: Processes numeric input for a configuration setting. Parameters: none (uses registers). Returns: void. Notes: Handles display and input for word value at 0xa521. Called by: 1000:8dd7

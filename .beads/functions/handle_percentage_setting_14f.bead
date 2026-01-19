@@ -1,0 +1,1 @@
+Purpose: Processes percentage input for configuration. Parameters: none (uses registers). Returns: void. Notes: Handles 0-99 value at offset 0x14f in structure. Called by: 1e82:1815

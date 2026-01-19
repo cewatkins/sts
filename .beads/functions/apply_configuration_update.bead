@@ -1,0 +1,1 @@
+Purpose: Applies configuration changes. Parameters: none (uses registers). Returns: void. Notes: Calls FUN_32ff_0160 and FUN_32ff_0105 when setting is updated. Called by: multiple setting handlers

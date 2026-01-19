@@ -1,0 +1,1 @@
+Purpose: Copies a length-prefixed string. Parameters: none (uses registers). Returns: doesn't return. Notes: Calls copy_len_prefixed with fixed length 0xff. Called by: 1e82:183a
