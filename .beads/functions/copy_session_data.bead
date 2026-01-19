@@ -1,0 +1,5 @@
+
+Purpose: Copies session data to external storage.
+Parameters: None.
+Returns: None.
+Notes: Copies 4 words per session from internal structures to global arrays for 32 sessions. Called by data management routine.

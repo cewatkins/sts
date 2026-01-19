@@ -1,0 +1,5 @@
+
+Purpose: Sends ANSI escape sequence or buffer data.
+Parameters: mode (int) - 0 to send buffer, else send escape code.
+Returns: None.
+Notes: Appends ESC[7m to buffer or sends buffer and sets flag. Called by display functions.

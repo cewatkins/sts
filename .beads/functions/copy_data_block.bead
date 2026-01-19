@@ -1,0 +1,6 @@
+
+Purpose: Copies a fixed-length data block from a far pointer to a local buffer.
+Parameters: far pointer to source data.
+Returns: None.
+Notes: Uses copy_len_prefixed with length 0xff. Does not return (warning in decompiler).
+Called by: Multiple protocol handlers in 1e82 segment.

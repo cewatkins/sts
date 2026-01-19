@@ -1,0 +1,5 @@
+
+Purpose: Prints an integer as decimal digits to buffer.
+Parameters: int value, session index.
+Returns: None.
+Notes: Recursive function, appends '0'-'9' to buffer. Called by output functions.

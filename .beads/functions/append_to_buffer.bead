@@ -1,0 +1,5 @@
+
+Purpose: Appends a byte to a session's data buffer.
+Parameters: byte to append, session index.
+Returns: None.
+Notes: Checks buffer size < 0x1ff, writes byte and increments offset. Called by many data writing functions.

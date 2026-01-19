@@ -1,0 +1,5 @@
+
+Purpose: Copies data buffer from far pointer.
+Parameters: far pointer to source data.
+Returns: None.
+Notes: Copies 0xff bytes to local buffer. No callers found.

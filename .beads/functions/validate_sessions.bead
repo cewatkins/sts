@@ -1,0 +1,5 @@
+
+Purpose: Validates the integrity of all active sessions.
+Parameters: None.
+Returns: byte (1 if all valid, 0 if any invalid).
+Notes: Checks 32 sessions, compares fields, calls FUN_4bb1_374d for validation. Called by main validation routine.

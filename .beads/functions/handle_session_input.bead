@@ -1,0 +1,5 @@
+
+Purpose: Processes user input and manages session state transitions.
+Parameters: session index (int).
+Returns: None.
+Notes: Implements a state machine with 9 states (0-8) for handling commands, parsing numbers, and executing actions. No direct callers found.

@@ -1,0 +1,5 @@
+
+Purpose: Formats an integer value into a string representation.
+Parameters: far pointer to output buffer, int value to format.
+Returns: None.
+Notes: For values >999 uses lpstr_build_with_padding, for <0 copies fixed data, else converts digits. Called by output functions.

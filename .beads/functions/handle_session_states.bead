@@ -1,0 +1,5 @@
+
+Purpose: Handles session state transitions and actions.
+Parameters: session index (int).
+Returns: None.
+Notes: State machine with states 0-10,50-54, copies data or calls functions based on timer. Called by session manager.

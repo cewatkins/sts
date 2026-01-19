@@ -1,0 +1,5 @@
+
+Purpose: Sends ANSI reset attributes or buffer data.
+Parameters: mode (int).
+Returns: None.
+Notes: Appends ESC[0m or sends buffer and sets flag to 7. Called by display functions.

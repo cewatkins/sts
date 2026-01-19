@@ -1,0 +1,5 @@
+
+Purpose: Sends accumulated buffer data for a session.
+Parameters: session index (int).
+Returns: None.
+Notes: If buffer has data, appends null byte and calls send function. Called by buffer management functions.

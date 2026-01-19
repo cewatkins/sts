@@ -1,0 +1,5 @@
+
+Purpose: Computes checksum from global data.
+Parameters: None.
+Returns: None.
+Notes: XORs data from arrays, adds constant, sets global checksum. No callers found.
