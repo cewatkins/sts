@@ -1,0 +1,6 @@
+
+Purpose: Validates and processes data
+Parameters: None
+Returns: void
+Notes: Calls FUN_5799_0bf2 for checks, then FUN_50b9_01b7 for processing
+Called by: 1000:b81c, 1000:7b8d

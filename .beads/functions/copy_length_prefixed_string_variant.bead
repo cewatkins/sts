@@ -1,0 +1,6 @@
+
+Purpose: Copies a length-prefixed string
+Parameters: undefined4 param_1 (source pointer)
+Returns: void (does not return)
+Notes: Copies up to 255 bytes to local buffer
+Called by: 35a9:0f71

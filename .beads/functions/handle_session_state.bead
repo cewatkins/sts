@@ -1,0 +1,6 @@
+
+Purpose: Handles session state processing
+Parameters: undefined2 param_1, int param_2
+Returns: void
+Notes: Manages state transitions and calls various processing functions
+Called by: 1000:d666
