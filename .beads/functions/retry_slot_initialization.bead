@@ -1,0 +1,6 @@
+
+Purpose: Retries slot initialization
+Parameters: None
+Returns: void
+Notes: Loops until a valid slot is found or conditions are met
+Called by: 32ff:1f6a, 32ff:1eed

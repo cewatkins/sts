@@ -1,0 +1,6 @@
+
+Purpose: Finds and processes a slot
+Parameters: None
+Returns: void
+Notes: Iterates through slots, validates conditions, and processes valid slot
+Called by: 1000:6c76
