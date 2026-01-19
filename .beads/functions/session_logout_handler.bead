@@ -1,0 +1,6 @@
+
+Purpose: Handles session logout command
+Parameters: param_1 (int): Session index
+Returns: void
+Notes: Requires session state >=0x5a. Sets global state=0x5a, session state=0xf, resets counter, sets type=13, clears 0x4c08
+Called by: Function at 1000:7a79 (command dispatcher)

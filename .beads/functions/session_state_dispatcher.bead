@@ -1,0 +1,6 @@
+
+Purpose: Main session state dispatcher
+Parameters: param_1 (int): Session index
+Returns: void
+Notes: Calls different handlers based on state byte at offset 0x183.
+Called by: 1000:d74f

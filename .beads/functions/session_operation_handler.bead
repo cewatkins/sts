@@ -1,0 +1,6 @@
+
+Purpose: Dispatches session operations based on operation character
+Parameters: param_1 (int): Session index
+Returns: void
+Notes: Gets operation char from session struct, calls query function for '?', set/modify for '=', '-', '+'. Invalid char displays error.
+Called by: 1000:7cbd (command dispatcher)

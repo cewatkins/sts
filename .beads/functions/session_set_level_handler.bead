@@ -1,0 +1,6 @@
+
+Purpose: Handles set session level command
+Parameters: param_1 (int): Session index
+Returns: void
+Notes: Requires session state >0x61. If args <4, sets input char to '0'. Clamps input char to '0'-'3'. Sets global state=0x62, session state=0xf, resets counter, sets type=6, sets level at 0x4c08 to digit value (0-3)
+Called by: Function at 1000:7a55 (command dispatcher)

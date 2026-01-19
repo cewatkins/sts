@@ -1,0 +1,6 @@
+
+Purpose: Handles session call command
+Parameters: param_1 (int): Session index
+Returns: void
+Notes: Requires session state >=0x61. Parses number 0-999 with FUN_35a9_6f79, validates with FUN_439b_01d0 and FUN_43b9_006b. Gets data with FUN_45ae_0dbc, sets session state=0xf, resets counter, sets type=1, assigns number to 0x4c08. If state <100, updates counters and calls FUN_45ae_0c9f
+Called by: Function at 1000:79fc (command dispatcher)

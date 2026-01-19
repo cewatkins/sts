@@ -1,0 +1,6 @@
+
+Purpose: Displays status information for a given session
+Parameters: param_1 (char*): Output buffer for status text, param_2 (int): Session index
+Returns: char (1 = valid session, 0 = invalid)
+Notes: Checks session index range 1-15, formats session number, status, and marks current session with '*'. Prints various status messages.
+Called by: 1000:8cc8

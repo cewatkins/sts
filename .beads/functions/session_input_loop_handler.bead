@@ -1,0 +1,6 @@
+
+Purpose: Processes input characters and handles session state
+Parameters: param_1 (int): Session index
+Returns: void
+Notes: Reads input, buffers, dispatches commands, handles timeouts and state transitions.
+Called by: 1000:befa

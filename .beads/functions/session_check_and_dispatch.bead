@@ -1,0 +1,1 @@
+Purpose: Checks a condition and dispatches session handling if met. Parameters: None. Returns: void. Notes: Calls FUN_35a9_4c88 for condition check, then FUN_43b9_00f3 if true. Called by: 1000:e19e.

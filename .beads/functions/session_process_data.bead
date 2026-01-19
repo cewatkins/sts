@@ -1,0 +1,7 @@
+
+Purpose: Processes and formats session data for output
+Parameters:
+  param_1 (int): Session index
+Returns: void
+Notes: Validates session conditions, retrieves data values with bounds checking, performs extensive string formatting operations, accumulates data in loops, saves/restores global state, calls session_update_state at end
+Called by: Function at 1000:7c3e

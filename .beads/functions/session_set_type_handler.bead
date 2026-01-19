@@ -1,0 +1,6 @@
+
+Purpose: Handles set session type command
+Parameters: param_1 (int): Session index
+Returns: void
+Notes: Requires at least 4 arguments. Parses input char, validates session state. Based on char '1'-'5', sets session state to 0xf, resets counter, and sets type code at 0x4c62 to: '1'->4, '2'->5, '3'->16, '4'->15 (with extra validation), '5'->12 (with extra validation). Invalid input calls error
+Called by: Function at 1000:7a23 (command dispatcher)

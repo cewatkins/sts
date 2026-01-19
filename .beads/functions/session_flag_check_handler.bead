@@ -1,0 +1,6 @@
+
+Purpose: Checks session conditions before toggling flag
+Parameters: param_1 (int): Session index
+Returns: void
+Notes: If connection counter !=0, displays error and exits. If another counter <50, displays message. Then calls session_flag_toggle_handler to toggle flag.
+Called by: 1000:7927 (likely command dispatcher)

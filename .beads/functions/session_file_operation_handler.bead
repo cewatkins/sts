@@ -1,0 +1,7 @@
+
+Purpose: Handles file operations through different states
+Parameters:
+  param_1 (int): Session index
+Returns: void
+Notes: State-based file handler with 8 states (0-7): display operations, user confirmations, file transfers, counters, validation checks, error handling, and session state updates
+Called by: Function at 1000:d6e8

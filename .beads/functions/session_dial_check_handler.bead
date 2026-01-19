@@ -1,0 +1,6 @@
+
+Purpose: Checks and validates dial state for a session
+Parameters: param_1 (char*): Output buffer, param_2 (int): Session index
+Returns: char (1 = dialing, 0 = not dialing)
+Notes: Returns 1 if session is dialing (-1), 0 if connected (>=0x20) or invalid. Calls error function if not connected.
+Called by: 1000:8dc0

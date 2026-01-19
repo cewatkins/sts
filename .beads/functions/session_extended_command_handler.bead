@@ -1,0 +1,6 @@
+
+Purpose: Handles special command dispatching
+Parameters: param_1 (int): Session index
+Returns: void
+Notes: Calls different handlers based on char at offset 0x11: P=dial, H=?, Q=?, T=?, S=set flag, E=time set.
+Called by: 1000:b98c

@@ -1,0 +1,7 @@
+
+Purpose: Handles session command input starting with '<' character
+Parameters:
+  param_1 (int): Session index
+Returns: void
+Notes: Validates input starts with '<', parses numeric parameter, checks range 0-999, calls validation function, sets session state flags to 6 and zeros counters if valid
+Called by: Function at 1000:1b8c

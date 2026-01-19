@@ -1,0 +1,6 @@
+
+Purpose: Displays operation result message
+Parameters: param_1 (char): Result flag (0=fail, else ok), param_2 (undefined4): Data to display
+Returns: void
+Notes: Calls FUN_45ae_29e9 with param_2, then prints 'OK' or 'FAIL' message based on flag.
+Called by: Multiple locations (1000:7226, 1000:7263, etc.) likely after operations

@@ -1,0 +1,6 @@
+
+Purpose: Parses and sets time from session data
+Parameters: param_1 (int): Session index
+Returns: void
+Notes: Checks for ~ followed by valid digits, parses time, sets system time if valid.
+Called by: 1000:b860

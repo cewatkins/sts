@@ -1,0 +1,6 @@
+
+Purpose: Handles connect/create session command
+Parameters: param_1 (int): Current session index
+Returns: void (calls exit functions)
+Notes: Processes command input to get target session number, validates it, determines connection flags, sets session state to 0x5a, outputs connection info, and if target differs from current, initializes new session linked to current one with various state resets and calls
+Called by: Function at 1000:7bc7 (likely command dispatcher)

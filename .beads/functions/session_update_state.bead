@@ -1,0 +1,1 @@
+Purpose: Updates session state and counters after major actions. Parameters: param_1 (session index or id). Returns: void. Notes: Handles overflow, resets, and invokes FUN_43b9_00f3 for further processing. Called by: FUN_1000_09ed (session main handler).

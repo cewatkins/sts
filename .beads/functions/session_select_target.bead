@@ -1,0 +1,7 @@
+
+Purpose: Selects target session for operations
+Parameters:
+  param_1 (int): Session index
+Returns: void
+Notes: Validates user level, processes input to select target session (0-31), handles special '?' case for help, performs permission checks before calling session switch function
+Called by: Function at 1000:7cd7

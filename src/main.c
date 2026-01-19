@@ -172,14 +172,18 @@ static int links_load_from_file(LinkList *ll, const char *path)
         char label[256];
         label[0] = '\0';
         if (tok3)
-            snprintf(label, sizeof(label), "%s", tok3);
+            strncpy(label, tok3, sizeof(label) - 1);
+            label[sizeof(label) - 1] = '\0';
         if (tok2 && is_digits(tok2))
-            snprintf(spec, sizeof(spec), "telnet://%s:%s", tok1, tok2);
+            snprintf(spec, sizeof(spec), "telnet://%s:%s", tok1, tok2); // safe: controlled format
         else
         {
-            snprintf(spec, sizeof(spec), "%s", tok1);
-            if (tok2 && !label[0])
-                snprintf(label, sizeof(label), "%s", tok2);
+            strncpy(spec, tok1, sizeof(spec) - 1);
+            spec[sizeof(spec) - 1] = '\0';
+            if (tok2 && !label[0]) {
+                strncpy(label, tok2, sizeof(label) - 1);
+                label[sizeof(label) - 1] = '\0';
+            }
         }
         // append
         int m = ll->count + 1;
@@ -260,16 +264,19 @@ int main(void)
     const char *spec_env = getenv("STS_PORT");
     char current_spec[512];
     if (spec_env && spec_env[0])
-        snprintf(current_spec, sizeof(current_spec), "%s", spec_env);
+        strncpy(current_spec, spec_env, sizeof(current_spec) - 1);
+        current_spec[sizeof(current_spec) - 1] = '\0';
     else
-        snprintf(current_spec, sizeof(current_spec), "%s", "stdio");
+        strncpy(current_spec, "stdio", sizeof(current_spec) - 1);
+        current_spec[sizeof(current_spec) - 1] = '\0';
     // Load round-robin port list
     port_list_load_from_env();
     if ((!spec_env || !spec_env[0]) && g_port_count > 0)
     {
         const char *ps = port_list_current();
         if (ps)
-            snprintf(current_spec, sizeof(current_spec), "%s", ps);
+            strncpy(current_spec, ps, sizeof(current_spec) - 1);
+            current_spec[sizeof(current_spec) - 1] = '\0';
     }
     // Load links list at startup if provided
     const char *links_path = getenv("STS_LINKS");
@@ -316,9 +323,9 @@ int main(void)
             if (g_port_count > 0)
             {
                 const char *ns = port_list_next();
-                if (ns)
-                {
-                    snprintf(current_spec, sizeof(current_spec), "%s", ns);
+                if (ns) {
+                    strncpy(current_spec, ns, sizeof(current_spec) - 1);
+                    current_spec[sizeof(current_spec) - 1] = '\0';
                     fprintf(stderr, "Connect failed; trying next spec: %s\n", current_spec);
                 }
             }
@@ -510,7 +517,9 @@ int main(void)
                         const char *newspec = inbuf + 9;
                         if (port.ops && port.ops->close)
                             port.ops->close(&port);
-                        snprintf(current_spec, sizeof(current_spec), "%s", newspec);
+                        // Copy newspec to current_spec safely, truncating if needed
+                        strncpy(current_spec, newspec, sizeof(current_spec) - 1);
+                        current_spec[sizeof(current_spec) - 1] = '\0';
                         int attempts = 0;
                         for (;;)
                         {
@@ -539,8 +548,10 @@ int main(void)
                         if (g_port_count > 0)
                         {
                             const char *ns = port_list_next();
-                            if (ns)
-                                snprintf(current_spec, sizeof(current_spec), "%s", ns);
+                            if (ns) {
+                                strncpy(current_spec, ns, sizeof(current_spec) - 1);
+                                current_spec[sizeof(current_spec) - 1] = '\0';
+                            }
                         }
                         int attempts = 0;
                         for (;;)
@@ -555,8 +566,10 @@ int main(void)
                             if (g_port_count > 0)
                             {
                                 const char *ns2 = port_list_next();
-                                if (ns2)
-                                    snprintf(current_spec, sizeof(current_spec), "%s", ns2);
+                                if (ns2) {
+                                    strncpy(current_spec, ns2, sizeof(current_spec) - 1);
+                                    current_spec[sizeof(current_spec) - 1] = '\0';
+                                }
                                 fprintf(stderr, "[interactive] reconnect failed; trying next spec: %s\n", current_spec);
                             }
                             else
@@ -653,7 +666,8 @@ int main(void)
                             fprintf(stderr, "[interactive] invalid link index\n");
                             continue;
                         }
-                        snprintf(current_spec, sizeof(current_spec), "%s", g_links.specs[idx]);
+                        strncpy(current_spec, g_links.specs[idx], sizeof(current_spec) - 1);
+                        current_spec[sizeof(current_spec) - 1] = '\0';
                         if (port.ops && port.ops->close)
                             port.ops->close(&port);
                         int attempts = 0;

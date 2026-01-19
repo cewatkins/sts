@@ -1,0 +1,6 @@
+
+Purpose: Processes incoming messages and handles specific commands
+Parameters: param_1 (char*): Input message buffer, param_2 (char*): Output buffer, param_3 (int): Session index
+Returns: void
+Notes: Parses message for keywords like 'WHATYOUARE', 'FUCK', 'GOOGLE', performs actions like abort, print responses, or call error functions.
+Called by: 1000:b246

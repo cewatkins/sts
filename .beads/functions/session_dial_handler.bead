@@ -1,0 +1,6 @@
+
+Purpose: Handles dial command parsing and execution
+Parameters: param_1 (int): Session index
+Returns: void
+Notes: Parses command string for numbers, options like /V /K, performs dialing or messaging actions.
+Called by: 1000:b810

@@ -1,0 +1,6 @@
+
+Purpose: Handles toggling a session flag based on state and string values
+Parameters: param_1 (char*): Pointer to flag to set/modify, param_2 (undefined2), param_3 (undefined2), param_4 (int): Session index
+Returns: void
+Notes: If state==5 and strings match 'ON', sets flag=1. If state==6 and 'OFF', sets flag=0. Else toggles flag. Displays 'ON' or 'OFF' status. Calls display function at end.
+Called by: Multiple locations in command dispatcher (1000:6a66, 1000:6af2, etc.)

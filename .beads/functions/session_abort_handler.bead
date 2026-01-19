@@ -1,0 +1,6 @@
+
+Purpose: Handles session abort with error messages
+Parameters: param_1 (char*): Output buffer, param_2 (int): Session index
+Returns: void
+Notes: Prints abort messages and calls FUN_43b9_00f3 error function.
+Called by: 1000:a97b

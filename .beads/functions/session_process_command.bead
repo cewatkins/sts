@@ -1,0 +1,7 @@
+
+Purpose: Processes session commands based on input characters
+Parameters:
+  param_1 (int): Session index or identifier
+Returns: int (likely status code)
+Notes: Validates session state, checks various conditions, processes commands like '=', '+', calls error handlers, dispatches to other functions
+Called by: Unknown (xref at 1000:7c76 but no function there)

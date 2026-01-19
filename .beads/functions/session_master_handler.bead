@@ -1,0 +1,6 @@
+
+Purpose: Handles master session command
+Parameters: param_1 (int): Session index
+Returns: void
+Notes: Only allows session 0 with state >0x62. Sets session state=0xf, resets counter, sets type=3
+Called by: Function at 1000:7a16 (command dispatcher)

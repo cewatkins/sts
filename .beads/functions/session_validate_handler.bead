@@ -1,0 +1,6 @@
+
+Purpose: Validates session conditions for operation
+Parameters: param_1 (int): Session index
+Returns: void
+Notes: Checks session state, counters against limits, calls multiple validation functions (FUN_35a9_5c46, func_0x0003c453, FUN_35a9_6a4f). If valid, sets flag and displays success. Else displays error. Always displays session info at end.
+Called by: 1000:793f (command dispatcher)

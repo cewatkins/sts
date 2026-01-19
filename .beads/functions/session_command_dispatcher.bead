@@ -1,0 +1,6 @@
+
+Purpose: Main command dispatcher for session operations
+Parameters: param_1 (int): Session index
+Returns: void
+Notes: Checks session state <3, gets command char, dispatches to handlers: A=dial, P=call, W=confirm, F=master, O=set_type, Z=flag, I=status, C=assign, T=set_level, S=clear, M=set_mode, L=logout, B=transfer, X=query, G=idle, ?=help, else error.
+Called by: 1000:7c4b

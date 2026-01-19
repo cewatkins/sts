@@ -1,0 +1,7 @@
+
+Purpose: Validates and processes session input commands
+Parameters:
+  param_1 (int): Session index
+Returns: void
+Notes: Checks input starts with '=' or '#', performs validation processing with different paths for each, sets session flags, calls various validation and error functions, always terminates with error call
+Called by: Function at 1000:2980

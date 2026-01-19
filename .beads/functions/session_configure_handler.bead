@@ -1,0 +1,6 @@
+
+Purpose: Handles session configure command
+Parameters: param_1 (int): Session index
+Returns: void (calls exit functions)
+Notes: Calls FUN_45ae_2a35, gets value with func_0x00048a1b. If valid (local_6==0 and 20<=local_4<=132), sets flag at 0x4c5e=1, sets value-1 in array at 0x8e56 + param_1*0x2b1 +0x21, exits with 0xf72. Else exits with 0xefc
+Called by: Function at 1000:7795 (command dispatcher)

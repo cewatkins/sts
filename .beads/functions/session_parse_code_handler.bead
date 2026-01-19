@@ -1,0 +1,6 @@
+
+Purpose: Parses two-character command code
+Parameters: param_1 (char): First character, param_2 (char): Second character
+Returns: int (parsed value or -1 if invalid)
+Notes: Handles space+digit (0-2), or digit+digit for ranges 0-2,3-10,11-18,19-26.
+Called by: 1000:adda

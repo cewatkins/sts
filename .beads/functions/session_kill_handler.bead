@@ -1,0 +1,6 @@
+
+Purpose: Handles kill/disconnect session command
+Parameters: param_1 (int): Session index
+Returns: void (calls exit functions)
+Notes: If no arguments (state==2), toggles all 32 session flags at offset 0x148 (enable/disable all sessions), errors if all were disabled. Otherwise processes session number input, validates range 0-31, calls FUN_43b9_00f3 with session state byte
+Called by: Function at 1000:7c17 (command dispatcher)

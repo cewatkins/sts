@@ -1,0 +1,6 @@
+
+Purpose: Validates and displays dial/connection status for a session
+Parameters: param_1 (char*): Output buffer for status messages, param_2 (int): Session index
+Returns: char (1 = valid status, 0 = invalid/error)
+Notes: Checks dial state (-1=dialing, 0x20/0x21=connected), prints appropriate messages like 'Dialing', 'Connected', handles connection flags and errors.
+Called by: 1000:8ce0

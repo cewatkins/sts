@@ -1,0 +1,7 @@
+
+Purpose: Validates if input character is a digit
+Parameters:
+  param_1 (char): Processing mode (1 = simple validation, other = with special processing)
+Returns: char (1 if digit, 0 otherwise)
+Notes: Checks if character is between '0' and '9', with optional additional processing via func_0x000485f9 and func_0x00048582 when param_1 != 1
+Called by: Functions at 1000:3715, 1000:38f3

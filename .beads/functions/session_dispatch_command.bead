@@ -1,0 +1,7 @@
+
+Purpose: Main command dispatcher for session operations
+Parameters:
+  param_1 (int): Session index
+Returns: void
+Notes: Large dispatcher handling commands F,R,A,E,P,D,V,T,X - each with validation, parameter parsing, state updates, and various session operations like file handling, data processing, etc.
+Called by: Function at 1000:7c31

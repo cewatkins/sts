@@ -1,0 +1,6 @@
+
+Purpose: Handles session confirm command
+Parameters: param_1 (int): Session index
+Returns: void
+Notes: Requires session state >=0x5c. Sets global state=0x5c, session state=0xf, resets counter, sets type=2
+Called by: Function at 1000:7a09 (command dispatcher)

@@ -1,0 +1,6 @@
+
+Purpose: Displays session statistics and counters
+Parameters: param_1 (pointer): Session data pointer, param_2 (int): Session index
+Returns: void
+Notes: Formats and prints multiple sections of session counters using FUN_3f3c_14a7, func_0x00048556, and session_display_handler for various offsets (0x10f, 0x101, 0x10d, 0x107). Calls FUN_35a9_65a6 and FUN_3f3c_18d7 at end
+Called by: Function at 1000:5a1c

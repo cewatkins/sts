@@ -1,0 +1,1 @@
+Purpose: Handles session state when flag 4 is set. Parameters: (implicit session context). Returns: void. Notes: Updates counters, resets, and invokes FUN_43b9_00f3. Called by: FUN_1000_bed8 (session state dispatcher).

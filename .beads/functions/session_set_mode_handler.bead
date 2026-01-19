@@ -1,0 +1,6 @@
+
+Purpose: Handles set session mode command
+Parameters: param_1 (int): Session index
+Returns: void
+Notes: Requires session state >=0x61. If args >=4, validates input char with func_0x000399f0, else sets to '0'. Sets global state=0x61, session state=0xf, resets counter, sets type=11, sets mode at 0x4c08 to char value
+Called by: Function at 1000:7a6d (command dispatcher)

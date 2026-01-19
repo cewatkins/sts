@@ -1,0 +1,6 @@
+
+Purpose: Handles session clear command
+Parameters: param_1 (int): Session index
+Returns: void
+Notes: Errors if session has active connection (0x4c0c !=0). Sets global state=99, session state=0xf, resets counter, sets type=10, clears 0x4c08
+Called by: Function at 1000:7a61 (command dispatcher)

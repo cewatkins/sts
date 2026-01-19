@@ -1,0 +1,6 @@
+
+Purpose: Processes input for a session
+Parameters: param_1 (char*): Input buffer to process, param_2 (int): Session index
+Returns: char (1 = processed, 0 = empty)
+Notes: Reads input into buffer, if not empty decrements session counter, trims trailing spaces from buffer.
+Called by: 1000:8d44

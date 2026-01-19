@@ -1,0 +1,6 @@
+
+Purpose: Handles session assign command
+Parameters: param_1 (int): Session index
+Returns: void (calls exit functions)
+Notes: Requires session state >=0x5e. Parses input char at 0x4ae9 ('L' has special check, 'C' sets value=0, else parses number from 0x20f4). Validates with FUN_35a9_6a4f and FUN_439b_01d0. If args >=4 and value >=0, sets global state=0x5e, session state=0xf, resets counter, sets type=9, assigns value to 0x132
+Called by: Function at 1000:7a49 (command dispatcher)

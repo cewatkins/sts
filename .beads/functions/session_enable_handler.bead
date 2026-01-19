@@ -1,0 +1,6 @@
+
+Purpose: Handles enable session command
+Parameters: param_1 (int): Session index
+Returns: void (calls exit functions)
+Notes: Requires at least 3 arguments, otherwise shows help. Processes session number input, validates range 0-31, calls FUN_43b9_00f3 with session state byte to enable the session
+Called by: Function at 1000:7c0a (command dispatcher)

@@ -1,0 +1,6 @@
+
+Purpose: Displays timer or counter information for a session
+Parameters: param_1 (char*): Output buffer for display text, param_2 (int): Session index
+Returns: char (1 = displayed, 0 = not)
+Notes: For session states 0-8, formats and prints numbers from a table, displays messages like counters or timers.
+Called by: 1000:8d2c

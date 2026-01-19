@@ -1,0 +1,6 @@
+
+Purpose: Processes session based on state
+Parameters: param_1 (int): Session index
+Returns: void
+Notes: If session state <4, calls data processing functions (FUN_32ff_1dfe, FUN_35a9_65a6, FUN_3f3c_18d7) with session counters. Else calls FUN_32ff_1f37.
+Called by: 1000:7933 (command dispatcher)

@@ -1,0 +1,7 @@
+
+Purpose: Parses and executes session commands based on input characters
+Parameters:
+  param_1 (int): Session index
+Returns: void
+Notes: Extensive command parser handling M,I,P,C,W,%,S,E,H,A,G,L,T commands, numeric input, special chars like ?,$. Sets session state flags and values, calls error handlers for invalid conditions, dispatches to other functions for complex operations
+Called by: Function at 1000:7bd4

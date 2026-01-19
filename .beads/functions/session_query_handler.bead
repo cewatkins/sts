@@ -1,0 +1,6 @@
+
+Purpose: Handles session query command
+Parameters: param_1 (int): Session index
+Returns: void
+Notes: Validates with FUN_439b_01d0, errors if no permission and (not session 0 or global <0x5a) and local <100. Sets global state=0x5a, session state=0xf, resets counter, sets type=17
+Called by: Function at 1000:7a91 (command dispatcher)

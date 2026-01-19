@@ -1,0 +1,7 @@
+
+Purpose: Parses two ASCII digits and converts to byte value
+Parameters:
+  Multiple parameters from stack (pointers to buffers)
+Returns: void (stores result in output buffer)
+Notes: Converts ASCII digits at positions 1 and 2 of input buffer to numeric value: (digit1-'0')*10 + (digit2-'0'), stores result in output location
+Called by: Function at 1000:bf06

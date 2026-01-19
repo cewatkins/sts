@@ -1,0 +1,6 @@
+
+Purpose: Handles keyboard input for a session
+Parameters: param_1 (int): Session index
+Returns: void
+Notes: Processes input loop, handles special keys (enter, esc, backspace, ^), buffers input, calls session_update_state on enter.
+Called by: 1000:d724

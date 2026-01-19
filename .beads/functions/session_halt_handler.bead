@@ -1,0 +1,6 @@
+
+Purpose: Handles session halt command
+Parameters: param_1 (int): Session index
+Returns: void (calls exit functions)
+Notes: Requires connection != -1 and state >4. Sets session state=0xe, resets counter
+Called by: Function at 1000:6a47 (command dispatcher)

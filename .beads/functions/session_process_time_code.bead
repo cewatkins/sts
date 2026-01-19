@@ -1,0 +1,7 @@
+
+Purpose: Processes 3-digit time/date code input
+Parameters:
+  param_1 (int): Session index
+Returns: void
+Notes: Validates 3 consecutive digit characters, converts to number, checks it doesn't match stored session value, performs various session operations and state updates if valid
+Called by: Function at 1000:7be1

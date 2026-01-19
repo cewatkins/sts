@@ -1,0 +1,6 @@
+
+Purpose: Handles idle timeout for a session
+Parameters: param_1 (int): Session index
+Returns: void
+Notes: Sets timeout value 0x1518, waits for input, if no input calls timeout function FUN_3cd3_0f37.
+Called by: 1000:beee

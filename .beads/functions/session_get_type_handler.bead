@@ -1,0 +1,6 @@
+
+Purpose: Returns session type value
+Parameters: param_1 (int): Session index
+Returns: int (session type byte + 0x80)
+Notes: Retrieves byte from session data at offset 0x20c5 and adds 0x80.
+Called by: 1000:b0c8, 1000:b9f7, 1000:ba69

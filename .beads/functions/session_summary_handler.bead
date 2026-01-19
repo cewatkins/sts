@@ -1,0 +1,6 @@
+
+Purpose: Displays final session status and cleans up
+Parameters: None
+Returns: void
+Notes: Prints session info, checks flags, calls cleanup functions.
+Called by: 1000:dcb9
