@@ -1,0 +1,6 @@
+
+Purpose: Finds the previous set bit in the display buffer
+Parameters: int start_index
+Returns: int prev_set_index or negative if none found
+Notes: Searches from start_index-1 down to 0
+Called by: 22b8:07d5

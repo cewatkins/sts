@@ -1,0 +1,6 @@
+
+Purpose: Updates display buffer with attributes
+Parameters: None
+Returns: void
+Notes: Modifies display arrays with values from global flags, used for terminal display updates.
+Called by: 22b8:7ead, 1000:ca24, 1000:d0d3

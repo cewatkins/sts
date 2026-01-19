@@ -1,0 +1,6 @@
+
+Purpose: Clears a specific bit in the display buffer
+Parameters: None (uses registers for bit position and buffer pointer)
+Returns: void
+Notes: Calls generate_bit_mask to get mask, inverts it, and clears the bit at offset 0x3420
+Called by: 22b8:ee7f

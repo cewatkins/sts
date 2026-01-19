@@ -1,0 +1,6 @@
+
+Purpose: Generates a bit mask from a bit position
+Parameters: uint bit_position (0-7)
+Returns: uint bit_mask (1 << position)
+Notes: Masks input to lower 3 bits, returns power of 2
+Called by: 356d:00d8, 356d:0126

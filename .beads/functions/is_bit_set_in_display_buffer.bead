@@ -1,0 +1,6 @@
+
+Purpose: Checks if a bit is set in the display buffer
+Parameters: int bit_index (0-999)
+Returns: bool is_set
+Notes: Uses bit array at 0x3420, each byte holds 8 bits
+Called by: 356d:0160, 356d:019d

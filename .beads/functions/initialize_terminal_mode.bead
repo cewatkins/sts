@@ -1,0 +1,6 @@
+
+Purpose: Initializes terminal mode
+Parameters: None
+Returns: void
+Notes: Checks initialization flag, calls setup functions, sets global variables for terminal mode.
+Called by: None found

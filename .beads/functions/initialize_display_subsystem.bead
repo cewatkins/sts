@@ -1,0 +1,6 @@
+
+Purpose: Initializes the display subsystem
+Parameters: None
+Returns: void (does not return)
+Notes: Calls FUN_5799_0917 with params 0, 0x1b8, CS
+Called by: 1000:d0ec

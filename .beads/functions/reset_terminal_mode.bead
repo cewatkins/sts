@@ -1,0 +1,6 @@
+
+Purpose: Resets terminal mode
+Parameters: None
+Returns: void
+Notes: Calls cleanup functions, resets flags, checks for mode changes and calls update if needed.
+Called by: None found

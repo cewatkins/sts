@@ -1,0 +1,6 @@
+
+Purpose: Clears the display buffer
+Parameters: None
+Returns: void
+Notes: Sets 128 bytes starting at 0x3420 to 0
+Called by: None
