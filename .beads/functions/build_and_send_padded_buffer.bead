@@ -1,0 +1,6 @@
+
+Purpose: Builds and sends a padded buffer
+Parameters: none
+Returns: void (does not return)
+Notes: Initializes local var to 0, builds padded buffer with lpstr_build_with_padding, sends via FUN_5799_0b39
+Called by: none (no references)

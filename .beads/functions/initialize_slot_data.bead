@@ -1,0 +1,6 @@
+
+Purpose: Initializes slot data in structure
+Parameters: param_1 (config handle), param_2 (index)
+Returns: void
+Notes: Allocates buffer, calculates offset, finds min slot index, sets slot value or next available, sets flag to 0xffff
+Called by: 32ff:1e6d, 32ff:151a

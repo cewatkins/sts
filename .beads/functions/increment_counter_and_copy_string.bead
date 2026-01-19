@@ -1,0 +1,6 @@
+
+Purpose: Increments counter and copies string
+Parameters: in_AX (length?), in_BX+SI (counter address)
+Returns: void (does not return)
+Notes: Increments word at BX+SI, calls copy_len_prefixed with AX
+Called by: 1000:8d75

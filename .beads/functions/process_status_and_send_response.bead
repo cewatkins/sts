@@ -1,0 +1,6 @@
+
+Purpose: Processes status and sends response buffers
+Parameters: in_AX (status value)
+Returns: void (does not return)
+Notes: Checks AX against structure value, sets '*' byte, sends buffer if byte < 0x30, builds padded string, sends conditionally
+Called by: 1000:8d5c

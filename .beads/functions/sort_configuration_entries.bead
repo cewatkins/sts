@@ -1,0 +1,6 @@
+
+Purpose: Sorts and updates configuration entries
+Parameters: param_1 (configuration handle?)
+Returns: void
+Notes: Allocates buffer, collects values from type 2/3 entries, sorts them, updates indices, clears invalid entries, deallocates and reloads config
+Called by: 32ff:1d68

@@ -1,0 +1,6 @@
+
+Purpose: Copies a length-prefixed string from a far pointer
+Parameters: param_1 (far pointer to length-prefixed string)
+Returns: void (does not return, calls copy_len_prefixed)
+Notes: Allocates 258 bytes local buffer, calls copy_len_prefixed with max length 0xff
+Called by: 32ff:1e3b, 32ff:14d2, 32ff:20f5

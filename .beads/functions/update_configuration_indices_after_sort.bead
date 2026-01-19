@@ -1,0 +1,6 @@
+
+Purpose: Updates indices after sorting configuration entries
+Parameters: none (uses stack vars from caller)
+Returns: void
+Notes: Loops through entries, updates indices based on sorted values, clears non-2/3 types, deallocates buffer, reloads config
+Called by: thunk at 32ff:0e90

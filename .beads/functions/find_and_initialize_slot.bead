@@ -1,0 +1,6 @@
+
+Purpose: Finds and initializes a slot
+Parameters: None
+Returns: void
+Notes: Iterates through slots, validates conditions, and initializes valid slot
+Called by: 1000:6c4e, 1000:761c
