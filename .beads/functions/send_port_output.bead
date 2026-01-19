@@ -1,0 +1,1 @@
+Purpose: Sends output to hardware port. Parameters: none (uses registers). Returns: doesn't return. Notes: Outputs AL to port 0xfd, calls UI functions. Called by: 1000:8d8e

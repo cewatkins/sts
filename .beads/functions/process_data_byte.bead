@@ -1,0 +1,1 @@
+Purpose: Processes a single data byte. Parameters: none (uses registers). Returns: void. Notes: Calls FUN_5596_0141 and lpstr_build_with_padding. Called by: 3f3c:0bea, 0c28, 0ba7

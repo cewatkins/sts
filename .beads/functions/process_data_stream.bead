@@ -1,0 +1,1 @@
+Purpose: Processes incoming data stream. Parameters: none. Returns: void. Notes: Handles data validation and encoding. Called by: 1000:ddb5

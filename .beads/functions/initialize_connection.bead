@@ -1,0 +1,1 @@
+Purpose: Initializes a connection. Parameters: none. Returns: doesn't return. Notes: Sets up various parameters and calls setup functions. Called by: 1000:ddd8

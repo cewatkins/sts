@@ -1,0 +1,1 @@
+Purpose: Checks if string has high uppercase ratio. Parameters: string pointer. Returns: bool. Notes: Returns true if >50% uppercase letters. Called by: none

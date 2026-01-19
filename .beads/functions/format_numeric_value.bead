@@ -1,0 +1,1 @@
+Purpose: Formats a numeric value into string. Parameters: none (uses registers). Returns: void. Notes: Calls FUN_5596_0141 and lpstr_build_with_padding. Called by: 1000:3ec0, 3f23, 3fb6, 3fc7, 4084, 4092, 4103

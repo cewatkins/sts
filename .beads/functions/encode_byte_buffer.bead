@@ -1,0 +1,1 @@
+Purpose: Encodes a byte buffer into word array. Parameters: buffer pointer. Returns: void. Notes: Builds array of words from bytes with prefix. Called by: 3270:0412, 04f4

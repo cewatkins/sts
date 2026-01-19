@@ -1,0 +1,1 @@
+Purpose: Sends a response message. Parameters: none (uses registers). Returns: doesn't return. Notes: Calls FUN_5799_0bc6 with 0xcef2. Called by: 1000:b5fb

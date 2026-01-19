@@ -1,0 +1,1 @@
+Purpose: Stores an encoded value. Parameters: value, byte. Returns: void. Notes: Stores word with prefix in data structure. Called by: 1000:d5e5, d797, dcf5, ddb0, de2b
