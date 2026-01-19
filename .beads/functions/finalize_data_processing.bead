@@ -1,0 +1,6 @@
+
+Purpose: Finalizes data processing operations, restoring stack and returning
+Parameters: None
+Returns: void
+Notes: Simple function epilogue with RET 0x18, called at the end of all data type handling functions.
+Called by: Multiple data handling functions (handle_data_type, handle_extended_data_types, etc.)

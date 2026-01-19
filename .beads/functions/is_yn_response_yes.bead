@@ -1,0 +1,7 @@
+
+Purpose: Checks if a string response indicates 'yes' by examining the second character
+Parameters:
+  param_1 (char*): Pointer to string response
+Returns: int (1 if yes, 0 if no)
+Notes: Returns true if first char is non-null and second char is 'Y' or 'y' (case insensitive).
+Called by: Multiple locations

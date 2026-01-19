@@ -1,0 +1,6 @@
+
+Purpose: Handles additional data types (10-27) with various processing and data copying
+Parameters: None (uses stack variables)
+Returns: void
+Notes: Large switch statement for types 10-27, setting type codes, copying data, updating fields. Calls FUN_22b8_2ab1 at end of each case.
+Called by: 22b8:176e

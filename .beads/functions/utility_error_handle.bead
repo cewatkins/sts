@@ -1,0 +1,6 @@
+
+Purpose: Handles error conditions
+Parameters: None
+Returns: void
+Notes: Error handling utility.
+Called by: [unknown]

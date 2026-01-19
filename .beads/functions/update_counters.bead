@@ -1,0 +1,6 @@
+
+Purpose: Updates counters and copies data
+Parameters: None (uses registers AX, BX, SI)
+Returns: void (does not return)
+Notes: Adds AL to 0xb857, subtracts AL from [BX+SI], then calls copy_len_prefixed with AX.
+Called by: 1000:8cf8

@@ -1,0 +1,6 @@
+
+Purpose: Builds a string containing session information
+Parameters: None (uses stack variables)
+Returns: void (does not return)
+Notes: Calls FUN_4b24_0496 to get info, then builds padded string with 0xff length, then calls FUN_5799_0b39 with 0xcab.
+Called by: 1000:6354

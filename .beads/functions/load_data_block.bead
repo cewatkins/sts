@@ -1,0 +1,7 @@
+
+Purpose: Copies a fixed 255-byte data block from a far pointer to a local buffer
+Parameters:
+  param_1 (far pointer): Source address of the data block
+Returns: void (does not return)
+Notes: Uses copy_len_prefixed to copy 0xff bytes. Local buffer is 256 bytes on stack.
+Called by: 22b8:0346, 22b8:0bdd

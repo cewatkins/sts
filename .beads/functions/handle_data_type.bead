@@ -1,0 +1,6 @@
+
+Purpose: Handles different data types (1-5) and copies appropriate data based on subtype
+Parameters: None (uses stack variables)
+Returns: void
+Notes: Sets type codes (3-7) and lengths, then copies data from various sources based on subtype (0,1,2). Calls FUN_22b8_2ab1 at end.
+Called by: 22b8:0f13

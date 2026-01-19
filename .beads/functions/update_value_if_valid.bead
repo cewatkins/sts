@@ -1,0 +1,6 @@
+
+Purpose: Updates a value if it is within the valid range
+Parameters: None (uses stack variables)
+Returns: void
+Notes: Checks if value <= limit, sets field at offset 0xab, calls FUN_55e3_094f, then FUN_22b8_2ab1.
+Called by: 1000:7c58

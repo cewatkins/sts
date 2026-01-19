@@ -1,0 +1,7 @@
+
+Purpose: Sends ANSI escape sequence to clear the entire screen
+Parameters:
+  param_1 (int): Buffer handle (0 to send immediately, non-zero to append to buffer)
+Returns: void
+Notes: Appends \e[2J sequence to buffer or performs screen setup if param_1=0 (calls screen functions and sets mode).
+Called by: None

@@ -1,0 +1,7 @@
+
+Purpose: Parses a field value from string input, handling special flag cases
+Parameters:
+  param_1 (char*): Far pointer to input string
+Returns: int (parsed value)
+Notes: If first byte is 1, uses second byte as index to lookup value from 0x20f4. Otherwise parses string to int, defaulting to 1 on error.
+Called by: 22b8:3836, 22b8:38a6, etc.

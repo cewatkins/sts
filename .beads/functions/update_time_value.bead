@@ -1,0 +1,6 @@
+
+Purpose: Updates a time or counter value, clamping it to valid range (0-23)
+Parameters: None (uses stack variables)
+Returns: void
+Notes: Clamps value to 0 if >23, then updates data structures and calls FUN_55e3_094f and FUN_22b8_2ab1.
+Called by: 1000:7c67

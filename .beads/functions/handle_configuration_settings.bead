@@ -1,0 +1,6 @@
+
+Purpose: Handles configuration settings (1-16) by reading/writing values to global variables based on subtype
+Parameters: in_AX (setting type), uses stack variables for pointers and values
+Returns: void
+Notes: Large switch statement on in_AX from 0x1 to 0x10, updates global config variables like 0xb3c6, 0x92fd, etc. Calls lpstr_build_with_padding, FUN_5799_108b, FUN_5772_0158, etc.
+Called by: 22b8:2b87

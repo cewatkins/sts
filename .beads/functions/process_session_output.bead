@@ -1,0 +1,7 @@
+
+Purpose: Processes output data for a session, managing state and data flow
+Parameters:
+  param_1 (int): Session index
+Returns: int (status code: 0, 0xfffe, 0xffff)
+Notes: Similar to process_session_input but calls FUN_356d_0187 instead of FUN_356d_0149. Accesses session structure at param_1 * 0x21c + 0x4c06.
+Called by: 22b8:2a7b, 22b8:581e

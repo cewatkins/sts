@@ -1,0 +1,6 @@
+
+Purpose: Processes a string based on index and operation type (0=build padded, 1=copy from table, 2=convert to upper and substring)
+Parameters: byte* buffer, int index, int operation
+Returns: void
+Notes: Switch on operation: 0 builds padded string, 1 copies from table at index*13, 2 uppercases and takes substr(8,1). Calls lpstr_build_with_padding, copy_len_prefixed, to_upper_if_lower, lpstr_substr.
+Called by: 22b8:5bd6

@@ -1,0 +1,6 @@
+
+Purpose: Handles extended data types (6-9) with various processing and data copying
+Parameters: None (uses stack variables)
+Returns: void
+Notes: Similar to handle_data_type but for types 6-9. Calls FUN_22b8_2ab1 at end of each case.
+Called by: 22b8:1394

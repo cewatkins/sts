@@ -1,0 +1,6 @@
+
+Purpose: Prints a two-digit number by outputting tens and units digits as ASCII characters
+Parameters: int number
+Returns: void
+Notes: Calls FUN_5799_0c69 for each digit + '0', then FUN_5799_0bc6 with buffer.
+Called by: Multiple locations (22b8:784c, etc.)

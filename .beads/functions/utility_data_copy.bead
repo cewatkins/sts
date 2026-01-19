@@ -1,0 +1,6 @@
+
+Purpose: Copies data from source to destination buffer
+Parameters: None (based on decompiled code)
+Returns: void
+Notes: Performs buffer copy operation, likely for data manipulation.
+Called by: [unknown]

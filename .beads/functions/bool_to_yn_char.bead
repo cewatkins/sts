@@ -1,0 +1,7 @@
+
+Purpose: Converts a boolean value to a character representation ('Y' for true, 'N' for false)
+Parameters:
+  param_1 (char): Boolean value (0 = false, non-zero = true)
+Returns: char ('N' or 'Y')
+Notes: Simple boolean to character conversion.
+Called by: Multiple locations (22b8:311d, 22b8:b9f5, etc.)

@@ -1,0 +1,6 @@
+
+Purpose: Unknown - function contains corrupted or bad instruction data
+Parameters: None
+Returns: void
+Notes: Decompilation shows halt_baddata() - likely misidentified code or data.
+Called by: 1000:95e1

@@ -1,0 +1,6 @@
+
+Purpose: Compares two strings for equality
+Parameters: None
+Returns: void
+Notes: String comparison utility.
+Called by: [unknown]

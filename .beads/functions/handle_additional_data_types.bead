@@ -1,0 +1,6 @@
+
+Purpose: Handles additional data types (28-35) with various processing and data copying based on subtype
+Parameters: in_AX (data type), uses stack variables for pointers and values
+Returns: void
+Notes: Large switch statement on in_AX from 0x1c to 0x23, plus special cases 1000, 0x3e9, 0x3ea. Calls lpstr_build_with_padding, FUN_5799_108b, FUN_5772_0158, FUN_5772_019c, FUN_55e3_094f, FUN_22b8_2ab1, process_session_input, process_session_output.
+Called by: 22b8:23c5

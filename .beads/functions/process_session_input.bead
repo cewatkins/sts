@@ -1,0 +1,7 @@
+
+Purpose: Processes input data for a session, managing state and data flow
+Parameters:
+  param_1 (int): Session index
+Returns: int (status code: 0, 0xfffe, 0xffff)
+Notes: Accesses session structure at param_1 * 0x21c + 0x4c06. Calls input processing functions, updates session state based on conditions.
+Called by: 22b8:2a68, 22b8:580b

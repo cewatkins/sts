@@ -1,0 +1,9 @@
+
+Purpose: Sends ANSI escape sequence to position cursor at specific row and column
+Parameters:
+  param_1 (int): Row number for cursor position
+  param_2 (int): Column number for cursor position  
+  param_3 (int): Buffer handle (0 to send immediately, non-zero to append to buffer)
+Returns: void
+Notes: Appends \e[row;colH sequence to buffer or sends buffer if param_3=0. Uses print_int for number formatting.
+Called by: 22b8:0303, 22b8:0c0d, 22b8:0bd1

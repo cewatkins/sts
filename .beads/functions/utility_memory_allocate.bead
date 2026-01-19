@@ -1,0 +1,6 @@
+
+Purpose: Allocates memory block
+Parameters: None
+Returns: void
+Notes: Memory allocation utility.
+Called by: [unknown]

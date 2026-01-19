@@ -1,0 +1,6 @@
+
+Purpose: Appends the [2J code to buffer for ANSI clear screen sequence
+Parameters: None
+Returns: void
+Notes: Appends [2J to buffer. Typically called after ESC to complete \e[2J clear screen sequence.
+Called by: 1000:9108

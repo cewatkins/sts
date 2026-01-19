@@ -1,0 +1,8 @@
+
+Purpose: Builds a padded string field based on field index and copies to destination
+Parameters:
+  param_1 (int): Field index
+  param_2 (far pointer): Destination buffer
+Returns: void (does not return)
+Notes: For index < 16, uses data from 0x20f5 + index, otherwise pads with spaces. Copies 255 bytes to destination.
+Called by: 22b8:3819, 22b8:3889, etc.

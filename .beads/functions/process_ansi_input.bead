@@ -1,0 +1,7 @@
+
+Purpose: Processes ANSI escape sequences from terminal input and converts them to internal key codes
+Parameters:
+  param_1 (int): Session index (multiplied by 0x21c for offset)
+Returns: byte (mapped key code)
+Notes: Handles ESC, CSI ([), SS3 (O) sequences. Maps cursor keys (A-D), function keys (p-y), keypad keys to specific codes. Maintains state in session structure at offset 0x4c06.
+Called by: 22b8:0914
