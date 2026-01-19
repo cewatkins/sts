@@ -1,0 +1,6 @@
+
+Purpose: Finds slot with smallest value > parameter at 0x37e
+Parameters: param_1 (int): Minimum value, param_2 (int): Buffer identifier
+Returns: int (slot index or -1)
+Notes: Finds next available slot above threshold
+Called by: 32ff:1f60, 32ff:2138, 32ff:2288

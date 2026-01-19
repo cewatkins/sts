@@ -1,0 +1,6 @@
+
+Purpose: Copies 20 bytes using copy_len_prefixed
+Parameters: param_1 (void*): Source buffer
+Returns: void
+Notes: Fixed size copy operation
+Called by: 32ff:17d6

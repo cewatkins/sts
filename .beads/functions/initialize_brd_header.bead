@@ -1,0 +1,6 @@
+
+Purpose: Initializes BRD header with 'BBRD' and version 1
+Parameters: param_1 (void*): Destination buffer
+Returns: void
+Notes: Sets header bytes and calls copy_len_prefixed
+Called by: 32ff:0b96, 32ff:0cbe

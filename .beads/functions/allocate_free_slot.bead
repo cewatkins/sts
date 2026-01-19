@@ -1,0 +1,6 @@
+
+Purpose: Allocates free slot or evicts oldest if none available
+Parameters: param_1 (int): Buffer identifier
+Returns: int (slot index)
+Notes: Finds free slot or calls find_minimum_slot_index to evict
+Called by: 32ff:07e9

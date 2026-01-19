@@ -1,0 +1,6 @@
+
+Purpose: Initializes slot fields and marks as used
+Parameters: param_1 (int): Target value, param_2 (int): Buffer identifier
+Returns: void
+Notes: Sets multiple fields and flag to 1
+Called by: 32ff:1b43

@@ -1,0 +1,6 @@
+
+Purpose: Finds slot matching parameter - 1
+Parameters: param_1 (int): Target value + 1, param_2 (int): Buffer identifier
+Returns: int (slot index or -1)
+Notes: Calls find_exact_slot_index with decremented value
+Called by: 32ff:21c4

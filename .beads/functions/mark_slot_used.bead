@@ -1,0 +1,6 @@
+
+Purpose: Marks slot as used by setting flag to 1
+Parameters: param_1 (int): Target value, param_2 (int): Buffer identifier
+Returns: void
+Notes: Sets flag at 0x256 to 1 for matching slot
+Called by: 32ff:19be

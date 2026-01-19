@@ -1,0 +1,6 @@
+
+Purpose: Finds slot with minimum value at offset 0x37e
+Parameters: param_1 (int): Buffer identifier
+Returns: int (slot index or -1)
+Notes: Searches 100 slots for lowest value
+Called by: 32ff:061a, 32ff:1265, 32ff:1f2b, 32ff:221b

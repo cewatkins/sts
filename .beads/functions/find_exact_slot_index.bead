@@ -1,0 +1,6 @@
+
+Purpose: Finds slot where value at 0x37e exactly matches parameter
+Parameters: param_1 (int): Target value, param_2 (int): Buffer identifier
+Returns: int (slot index or -1)
+Notes: Searches for exact match in 100 slots
+Called by: 32ff:05ba, 32ff:1f17, 32ff:1974, 32ff:1afa, 32ff:2206, 32ff:22aa
