@@ -1,0 +1,6 @@
+
+Purpose: Loads configuration data into structure
+Parameters: param_1 (void*): Config structure
+Returns: void
+Notes: Populates config fields from source
+Called by: 22b8:8cc0

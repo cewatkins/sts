@@ -1,0 +1,6 @@
+
+Purpose: Allocates buffer using FUN_55e3_0a6c
+Parameters: param_1 (size_t): Size to allocate
+Returns: void*
+Notes: Calls memory allocation function
+Called by: 22b8:8cc0

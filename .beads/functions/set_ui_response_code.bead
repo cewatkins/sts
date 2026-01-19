@@ -1,0 +1,6 @@
+
+Purpose: Sets UI response code to 0x1c and calls return function
+Parameters: none (uses registers)
+Returns: void
+Notes: Configures response pointers for UI handling
+Called by: 1000:9c50

@@ -1,0 +1,6 @@
+
+Purpose: Returns local stack value
+Parameters: none
+Returns: int
+Notes: Returns value from local variable
+Called by: 22b8:8cc0

@@ -1,0 +1,6 @@
+
+Purpose: Normalizes string case and marks positions
+Parameters: param_1 (char*): String to normalize
+Returns: void
+Notes: Converts to uppercase and tracks positions
+Called by: 22b8:8cc0
