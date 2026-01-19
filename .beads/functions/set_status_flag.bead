@@ -1,0 +1,1 @@
+Purpose: Updates status flag and sends response. Parameters: none (uses registers). Returns: doesn't return. Notes: ORs BX into 0xc457, then copy_len_prefixed. Called by: 1e82:1821

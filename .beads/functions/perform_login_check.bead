@@ -1,0 +1,1 @@
+Purpose: Checks user login credentials. Parameters: none (uses registers). Returns: doesn't return. Notes: Compares input with string at 0xc86e, sets login flag. Called by: 1e82:17fd

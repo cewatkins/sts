@@ -1,0 +1,1 @@
+Purpose: Processes system configuration options. Parameters: none (uses registers). Returns: void. Notes: Handles different system settings like timeouts, flags. Called by: 22b8:c904

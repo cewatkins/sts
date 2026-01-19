@@ -1,0 +1,1 @@
+Purpose: Sets video display mode. Parameters: none (uses registers). Returns: void. Notes: Calls FUN_5596_0000 with mode 0-7. Called by: 1e82:182d

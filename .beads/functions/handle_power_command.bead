@@ -1,0 +1,1 @@
+Purpose: Processes shutdown and reboot commands. Parameters: none (uses registers). Returns: void. Notes: For AX=5 shutdown, AX=6 reboot. Called by: 22b8:cb2c

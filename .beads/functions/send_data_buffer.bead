@@ -1,0 +1,1 @@
+Purpose: Sends data from buffer. Parameters: none (uses registers). Returns: doesn't return. Notes: Calls copy_len_prefixed with buffer from BP+6. Called by: 1000:9c3b
