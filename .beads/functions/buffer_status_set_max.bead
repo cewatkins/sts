@@ -1,0 +1,1 @@
+Purpose: Sets buffer max value if conditions met. Parameters: param_1 (uint): Max value. param_2 (int*): Buffer pointer. Returns: None. Notes: Calls buffer_status_update, checks buffer signature, sets max. Called by: 35a9:25fc, 3cd3:14c1, 32ff:0155, 3cd3:039d, 22b8:181d, ... (UNCONDITIONAL_CALL)

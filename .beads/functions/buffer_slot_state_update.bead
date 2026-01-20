@@ -1,0 +1,1 @@
+Purpose: Updates buffer slot state. Parameters: Buffer slot pointer, new state. Returns: void. Notes: Used to update buffer slot status. Called by: buffer management routines.

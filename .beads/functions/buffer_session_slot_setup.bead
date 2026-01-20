@@ -1,0 +1,1 @@
+Purpose: Sets up buffer/session slot. Parameters: slot index, buffer pointer. Returns: void. Notes: Initializes slot state. Called by: session routines.

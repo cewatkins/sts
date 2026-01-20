@@ -1,0 +1,1 @@
+Purpose: Searches for a buffer slot matching a value. Parameters: Value to search. Returns: 1 if found, 0 otherwise. Notes: Scans buffer slot array. Called by: buffer management routines.

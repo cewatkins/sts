@@ -1,0 +1,1 @@
+Purpose: Checks state of a buffer slot. Parameters: Buffer slot pointer. Returns: 1 if active, 0 otherwise. Notes: Used for buffer slot state validation. Called by: buffer management routines.

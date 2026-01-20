@@ -1,0 +1,1 @@
+Purpose: Handles complex session buffer state logic, including validation, transformation, and conditional buffer/session operations. Parameters: int param_1 (session index). Returns: void. Notes: Calls session_buffer_copy_50b9_0693, buffer_transfer_and_abort_5799_0b39, session_buffer_state_update, session_buffer_substr_extract. Called by: 1e82:0f65.

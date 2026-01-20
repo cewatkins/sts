@@ -1,0 +1,1 @@
+Purpose: Copies and updates buffer slot fields after interrupt handler. Parameters: param_1 (buffer pointer). Returns: void. Notes: Updates multiple fields and calls copy_len_prefixed. Called by: none (no xrefs).

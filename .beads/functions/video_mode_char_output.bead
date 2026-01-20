@@ -1,0 +1,1 @@
+Purpose: Outputs character in video mode. Parameters: char in_AL. Returns: void. Notes: Handles special characters, calls video interrupt. Called by: multiple (see xrefs)

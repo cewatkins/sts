@@ -1,0 +1,1 @@
+Purpose: Updates session counter and sets session flag. Parameters: SI (increment), DI (session index). Returns: None. Notes: Sets flag at DI*2-0x4d8a to 0x21c, yields. Called by: unknown.

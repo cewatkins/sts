@@ -1,0 +1,1 @@
+Purpose: Increments buffer port and performs input operation. Parameters: Buffer port pointer, DL value. Returns: input value. Notes: Used for port input and increment. Called by: buffer/session routines.

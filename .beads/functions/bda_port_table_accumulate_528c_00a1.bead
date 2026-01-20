@@ -1,0 +1,1 @@
+Purpose: Accumulates values in BDA port table, updates index, and wraps if needed. Parameters: None. Returns: int (accumulated value). Notes: Used for BDA port table arithmetic. Called by: unknown (no xrefs found).

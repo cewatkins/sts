@@ -1,0 +1,1 @@
+Purpose: Initializes buffer, calls copy_len_prefixed. Parameters: param_1, param_2 (buffer pointer). Returns: void. Notes: Called by: 1000:c9b2.

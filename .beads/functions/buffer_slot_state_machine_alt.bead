@@ -1,0 +1,1 @@
+Purpose: Alternate entry for buffer slot state machine. Parameters: Buffer slot pointer, state code. Returns: Result code. Notes: Alternate dispatcher for buffer slot state. Called by: buffer management routines.

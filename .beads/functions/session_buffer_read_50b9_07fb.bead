@@ -1,0 +1,1 @@
+Purpose: Reads a byte from the session buffer, handling special cases (e.g., end-of-buffer, special values) and updating buffer pointers. Parameters: param_1 (int): Control flag or buffer selector. Returns: word (read value or error code). Notes: Updates buffer state and handles special character translation. Called by: multiple session routines.

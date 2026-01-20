@@ -1,0 +1,1 @@
+Purpose: Handles a step in the buffer state machine, updates state and writes values. Parameters: None explicit (uses stack/regs). Returns: void. Notes: Writes to buffer, sets values, and jumps based on conditions. Called by: unknown (no xrefs found).

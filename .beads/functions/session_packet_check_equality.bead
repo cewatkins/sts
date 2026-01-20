@@ -1,0 +1,1 @@
+Purpose: Checks equality of session packet fields and aborts if not equal. Parameters: Packet pointers. Returns: None (does not return). Notes: Calls FUN_5799_0917 for abort. Called by: session_packet_validate_and_dispatch.

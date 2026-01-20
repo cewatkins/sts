@@ -1,0 +1,1 @@
+Purpose: Checks and validates buffer structure fields, returns status value. Parameters: param_1 (buffer pointer). Returns: uint (status). Notes: Called by: 2054:0597, 2054:05e8.

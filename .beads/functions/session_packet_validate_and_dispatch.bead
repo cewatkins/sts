@@ -1,0 +1,1 @@
+Purpose: Validates and dispatches session packets. Parameters: Packet pointer, flags. Returns: None (does not return). Notes: Calls FUN_55e3_0ce9 and error/abort routines. Called by: session management routines.

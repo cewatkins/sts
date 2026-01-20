@@ -1,0 +1,1 @@
+Purpose: Computes block size or alignment using bitwise and arithmetic operations. Parameters: Block size value. Returns: Computed size/alignment. Notes: Used in block management routines.

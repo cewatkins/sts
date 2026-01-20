@@ -1,0 +1,1 @@
+Purpose: Checks stack value, calls buffer_transfer_and_abort_5799_0b39 with different arguments depending on condition. Parameters: none. Returns: void. Notes: Called by: 5799:02f3.

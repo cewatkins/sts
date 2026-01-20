@@ -1,0 +1,1 @@
+Purpose: Transfers buffer and aborts execution. Parameters: src_addr (int): Source address offset. ss (undefined2): Stack segment. Returns: None (subroutine does not return). Notes: Calls buffer_transfer_and_abort_5799_0b39. Called by: 5745:0095 (UNCONDITIONAL_CALL)

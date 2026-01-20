@@ -1,0 +1,1 @@
+Purpose: Manages buffer/session state machine, complex validation and copy logic. Parameters: slot index, buffer pointer. Returns: void. Notes: Handles state transitions, validation, and copy. Called by: session routines.

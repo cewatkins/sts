@@ -1,0 +1,1 @@
+Purpose: Checks hardware status for session device 1 and triggers service if needed. Parameters: None. Returns: None. Notes: Reads device status ports and calls session_hw_service_50b9_0bec if conditions met. Called by: session routines.

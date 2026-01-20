@@ -1,0 +1,21 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Build STS project",
+			"type": "shell",
+			"command": "make",
+			"args": [],
+			"isBackground": false,
+			"problemMatcher": [
+				"$gcc"
+			],
+			"group": "build"
+		},
+		{
+			"label": "setup_test_framework",
+			"type": "shell",
+			"command": "cd /home/oo/src/sts/toshok && mkdir -p tests && echo 'Creating test framework...'"
+		}
+	]
+}

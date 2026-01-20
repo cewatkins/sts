@@ -1,0 +1,1 @@
+Purpose: Copies buffer slot data. Parameters: src slot, dst slot, buffer pointer. Returns: void. Notes: Copies slot data between buffers. Called by: buffer/session routines.

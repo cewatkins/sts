@@ -1,0 +1,1 @@
+Purpose: Handles session buffer slot validation and conditional copy/abort logic. Parameters: int param_1 (session index). Returns: void. Notes: Calls session_buffer_slot_validate_and_process, buffer_copy_init_and_validate, buffer_copy_init_and_validate_alt, session_buffer_copy_50b9_0693. Called by: 1000:4bd9.

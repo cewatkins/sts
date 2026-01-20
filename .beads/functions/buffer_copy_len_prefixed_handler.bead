@@ -1,0 +1,1 @@
+Purpose: Copies buffer with length prefix. Parameters: Buffer pointer, destination pointer. Returns: void. Notes: Non-returning copy helper. Called by: buffer/session routines.

@@ -1,0 +1,1 @@
+Purpose: Copies a length-prefixed buffer to a destination. Parameters: param_1, param_2. Returns: void (does not return). Notes: Calls copy_len_prefixed. Called by: 1000:e4e7, 22b8:cbcc, 22b8:cbdd, 22b8:cbee, 22b8:cbff, 35a9:3c0c, 35a9:40c5, 45ae:39d0, 4bb1:2416.

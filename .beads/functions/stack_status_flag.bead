@@ -1,0 +1,1 @@
+Purpose: Returns value from stack (status/flag). Parameters: none. Returns: undefined1. Notes: Called by: multiple locations in 4f3c:xxxx.

@@ -1,0 +1,1 @@
+Purpose: Updates session control and port configuration, manages state transitions. Parameters: param_1 (int). Returns: void. Notes: Calls session_control_clear_50b9_058e, session_port_configure_50b9_01b7, session_struct_reset_50b9_0600, session_state_update. Called by: many locations.

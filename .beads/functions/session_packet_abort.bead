@@ -1,0 +1,1 @@
+Purpose: Aborts session packet processing and triggers error handling. Parameters: Packet pointer, error code. Returns: void. Notes: Calls error routines and resets state. Called by: session_packet_error_handler.

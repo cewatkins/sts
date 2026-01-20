@@ -1,0 +1,1 @@
+Purpose: Calls DOS INT 21h, function 2Bh (Get System Time). Parameters: None explicit. Returns: None. Notes: Retrieves current system time from DOS.

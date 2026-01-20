@@ -1,0 +1,1 @@
+Purpose: Updates and returns session counter difference, with locking for concurrency. Parameters: None. Returns: word (counter difference, masked). Notes: Uses lock/unlock for concurrency. Called by: session routines.

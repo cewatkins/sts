@@ -1,0 +1,1 @@
+Purpose: Handles input and validation for session parameters, including buffer reads and state transitions. Parameters: None explicit (uses stack/regs). Returns: void. Notes: Calls is_session_active_or_feature_flag, session_buffer_read_50b9_07fb, session_buffer_copy_50b9_0693, FUN_35a9_7236. Called by: unknown (no xrefs found).

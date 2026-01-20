@@ -1,0 +1,1 @@
+Purpose: Handles session buffer commands and dispatches actions. Parameters: Buffer pointer, command value. Returns: void. Notes: Processes buffer input and triggers state changes. Called by: session state routines.

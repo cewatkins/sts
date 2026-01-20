@@ -1,0 +1,1 @@
+Purpose: Wrapper for copy_len_prefixed, conditional on param_2. Parameters: param_1, param_2, param_3. Returns: void. Notes: Called by many locations.

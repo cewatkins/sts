@@ -1,0 +1,1 @@
+Purpose: Parses three ASCII digit bytes from the session buffer and computes a value, or sets error if invalid. Parameters: None explicit (uses stack/regs). Returns: void. Notes: Calls FUN_35a9_66d1. Called by: unknown (no xrefs found).

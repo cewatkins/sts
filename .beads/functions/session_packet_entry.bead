@@ -1,0 +1,1 @@
+Purpose: Entry point for session packet processing. Parameters: None. Returns: void. Notes: Initializes session packet state. Called by: session management routines.

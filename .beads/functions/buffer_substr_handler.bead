@@ -1,0 +1,1 @@
+Purpose: Handles buffer substring extraction. Parameters: Buffer pointer, index. Returns: void. Notes: Non-returning substring helper. Called by: buffer/session routines.

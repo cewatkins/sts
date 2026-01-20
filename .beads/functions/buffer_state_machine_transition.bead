@@ -1,0 +1,1 @@
+Purpose: Handles buffer state machine transitions. Parameters: buffer pointer, state code. Returns: void. Notes: Manages state changes. Called by: buffer/session routines.

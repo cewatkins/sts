@@ -1,0 +1,1 @@
+Purpose: Divides long integers with sign handling. Parameters: None. Returns: uint (result). Notes: Handles sign, uses thunk_stack_param_bridge. Called by: many (see xrefs)

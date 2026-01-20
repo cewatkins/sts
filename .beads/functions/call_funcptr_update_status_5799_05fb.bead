@@ -1,0 +1,1 @@
+Purpose: Calls a function pointer and updates a global status variable. Parameters: Function pointer, status variable. Returns: None. Notes: Used for status updates after block operations.

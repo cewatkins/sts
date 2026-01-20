@@ -1,0 +1,1 @@
+Purpose: Decrements or resets buffer state. Parameters: none. Returns: void. Notes: Decrements or resets buffer state based on conditions. Called by: buffer/session routines.

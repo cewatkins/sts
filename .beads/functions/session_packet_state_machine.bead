@@ -1,0 +1,1 @@
+Purpose: Implements session packet state machine logic. Parameters: Packet pointer, state value. Returns: void. Notes: Handles state transitions and control flow. Called by: session_packet_state_update.

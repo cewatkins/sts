@@ -1,0 +1,1 @@
+Purpose: Updates session state, likely does not return. Parameters: param_1 (pointer), param_2 (word). Returns: None. Notes: Calls session_state_update, may terminate or switch context.

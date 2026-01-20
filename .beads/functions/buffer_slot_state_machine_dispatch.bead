@@ -1,0 +1,1 @@
+Purpose: Dispatches buffer slot state machine actions. Parameters: Buffer slot pointer, action code. Returns: Result code. Notes: Handles state machine action dispatch. Called by: buffer management routines.

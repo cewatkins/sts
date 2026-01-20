@@ -1,0 +1,1 @@
+Purpose: Finalizes buffer shift operation. Parameters: none. Returns: void. Notes: Likely a stub or completion marker. Called by: buffer bit manipulation routines.

@@ -1,0 +1,1 @@
+Purpose: Updates session buffers and state, manipulates session data. Parameters: session pointer, buffer index. Returns: None. Notes: Calls substring and yield functions. Called by: 35a9:1590, 1000:7b71.

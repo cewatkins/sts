@@ -1,0 +1,1 @@
+Purpose: Finalizes session or buffer, calls FUN_4bb1_0ef9. Parameters: none. Returns: void. Notes: Likely used for session cleanup or finalization. Called by: 1000:56c7.

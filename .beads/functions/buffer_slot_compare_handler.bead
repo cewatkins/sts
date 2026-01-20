@@ -1,0 +1,1 @@
+Purpose: Compares buffer slot data. Parameters: slot index, buffer pointer. Returns: int (comparison result). Notes: Compares slot data for validation. Called by: buffer/session routines.

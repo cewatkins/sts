@@ -1,0 +1,1 @@
+Purpose: Resets or reinitializes the session buffer state. Parameters: None explicit (uses stack/regs). Returns: void. Notes: Called by various session buffer handlers. Called by: unknown (no xrefs found).

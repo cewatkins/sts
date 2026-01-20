@@ -1,0 +1,1 @@
+Purpose: Calls DOS INT 21h, function 2Dh (Set System Time). Parameters: Time fields to set. Returns: None. Notes: Sets system time in DOS.

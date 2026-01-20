@@ -1,0 +1,1 @@
+Purpose: Writes a byte to buffer if index < 0x800, then increments index. Parameters: param_1 (buffer index pointer), param_2 (buffer pointer), param_3 (byte to write). Returns: void. Notes: Prevents buffer overflow. Called by: 499f:04a1, 499f:04b1, 499f:04cb, 499f:04db, 499f:04eb, 499f:0644, 499f:0654, 499f:0684, 499f:069d, 499f:06b8, 499f:07f3, 499f:09b5.

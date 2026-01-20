@@ -1,0 +1,1 @@
+Purpose: Initializes buffer, calls buffer_sum_bytes_190e, sets values. Parameters: param_1 (buffer pointer). Returns: void. Notes: Called by: 22b8:5a0b, 5491:0a27.

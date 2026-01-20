@@ -1,0 +1,1 @@
+Purpose: Scans buffer, transforms certain characters, may abort/transfer buffer. Parameters: param_1 (byte *). Returns: void. Notes: Calls copy_len_prefixed, buffer_transfer_and_abort_5799_0b39. Called by: 4bb1:283c, 4bb1:2845.

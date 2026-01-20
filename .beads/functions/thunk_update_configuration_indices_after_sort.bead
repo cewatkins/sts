@@ -1,6 +1,1 @@
-
-Purpose: Thunk to update_configuration_indices_after_sort
-Parameters: none
-Returns: void
-Notes: Jumps to 32ff:0e96
-Called by: 1000:109f
+Purpose: Thunk for update_configuration_indices_after_sort. Parameters: None. Returns: None. Notes: Used after sorting configuration data. Called by: 1000:109f.

@@ -1,0 +1,1 @@
+Purpose: Converts session buffer contents to uppercase and then aborts/terminates the buffer transfer. Parameters: None explicit (uses globals). Returns: void. Notes: Calls to_upper_if_lower and buffer_transfer_and_abort. Called by: unknown (no xrefs found).

@@ -1,0 +1,1 @@
+Purpose: Finalizes error handling for session packet command. Parameters: Packet pointer, error code. Returns: void. Notes: Cleans up after error and resets state. Called by: session_packet_command_error and related routines.

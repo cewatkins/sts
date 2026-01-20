@@ -1,0 +1,1 @@
+Purpose: Handles error state in buffer structure. Parameters: None explicit (uses stack/regs). Returns: void. Notes: Sets error flags and performs error handling. Called by: unknown (no xrefs found).

@@ -1,0 +1,1 @@
+Purpose: Loops over buffer entries if flag is set. Parameters: None. Returns: None. Notes: Checks flag at 0x210a, iterates buffer. Called by: 1000:d79c (UNCONDITIONAL_CALL)

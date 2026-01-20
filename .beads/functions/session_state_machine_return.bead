@@ -1,0 +1,1 @@
+Purpose: Returns from the session state machine. Parameters: None. Returns: void. Notes: Simple far return, used as a control flow endpoint. Called by: session state machine and related thunks.

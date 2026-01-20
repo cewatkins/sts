@@ -1,0 +1,1 @@
+Purpose: Handles complex session state transition logic, including buffer and flag checks. Parameters: Buffer pointer, state value. Returns: void. Notes: Calls session_state_transition_step and related routines. Called by: session_state_transition_step.

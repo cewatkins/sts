@@ -1,0 +1,1 @@
+Purpose: Initializes video mode window structure. Parameters: undefined4 param_1 (window struct pointer). Returns: void. Notes: Sets up window fields and pointers. Called by: 56e3:000c, 56e3:001f (UNCONDITIONAL_CALL)

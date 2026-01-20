@@ -1,0 +1,1 @@
+Purpose: Validates session state, dispatches or yields based on AX and buffer flags. Parameters: AX (state code), BP+6 (session pointer). Returns: None. Notes: Calls FUN_35a9_303d for non-0x34 states, yields if buffer flag set, otherwise calls FUN_55e3_0a6c. Called by: unknown.

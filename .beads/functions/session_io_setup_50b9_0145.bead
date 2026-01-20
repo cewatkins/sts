@@ -1,0 +1,1 @@
+Purpose: Sets up session I/O control structures, waits for resources, and triggers session I/O. Parameters: param_1 (word), param_2 (word), param_3 (int, session index). Returns: None. Notes: Waits for session resources to be free before setup.

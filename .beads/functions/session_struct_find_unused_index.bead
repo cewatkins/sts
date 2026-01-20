@@ -1,0 +1,1 @@
+Purpose: Scans session/user structures, counts entries, returns first unused index or -1. Parameters: none. Returns: int. Notes: Called by: 45ae:177c, 45ae:18fc.

@@ -1,0 +1,1 @@
+Purpose: Calls bda_port_table_update_528c_0000, then returns quotient and remainder for a given parameter. Parameters: param_1 (uint, divisor). Returns: undefined4 (quotient and remainder). Notes: Used for division/modulo operations on BDA port table values. Called by: unknown (no xrefs found).

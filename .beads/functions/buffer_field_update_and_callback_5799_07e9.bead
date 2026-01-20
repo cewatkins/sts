@@ -1,0 +1,1 @@
+Purpose: Updates buffer field and invokes callback via function pointer. Parameters: buffer* buf, value. Returns: updated buffer fields. Notes: Used for buffer field update and callback.

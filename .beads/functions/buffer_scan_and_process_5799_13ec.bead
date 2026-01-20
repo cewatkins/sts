@@ -1,0 +1,1 @@
+Purpose: Scans a buffer for non-space characters, processes buffer fields. Parameters: buffer* buf. Returns: None. Notes: Used for buffer scanning and processing.

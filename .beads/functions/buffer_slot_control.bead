@@ -1,0 +1,1 @@
+Purpose: Controls buffer slot state and transitions. Parameters: Buffer slot pointer, control code. Returns: Result code. Notes: Manages buffer slot state machine. Called by: buffer management routines.

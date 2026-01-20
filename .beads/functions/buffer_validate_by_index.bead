@@ -1,0 +1,1 @@
+Purpose: Validates buffer entries by index. Parameters: param_1 (int): Buffer index. Returns: None. Notes: Iterates buffer, validates entries matching index. Called by: (no references found)

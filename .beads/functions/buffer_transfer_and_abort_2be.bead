@@ -1,0 +1,1 @@
+Purpose: Transfers buffer and aborts. Parameters: none. Returns: void. Notes: Calls buffer_transfer_and_abort_5799_0b39. Called by: 4f78:035a.

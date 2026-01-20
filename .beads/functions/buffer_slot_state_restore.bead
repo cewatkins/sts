@@ -1,0 +1,1 @@
+Purpose: Restores buffer slot state. Parameters: Buffer slot pointer. Returns: void. Notes: Used to restore buffer slot state from saved state. Called by: buffer management routines.

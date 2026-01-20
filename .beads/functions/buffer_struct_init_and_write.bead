@@ -1,0 +1,1 @@
+Purpose: Initializes and writes to buffer structure, sets values and pointers. Parameters: None explicit (uses stack/regs). Returns: void. Notes: Writes values 0x99, 0x9a, and segment CS; sets byte 0xea. Called by: 5745:008d (UNCONDITIONAL_CALL).

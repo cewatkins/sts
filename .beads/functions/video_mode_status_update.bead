@@ -1,0 +1,1 @@
+Purpose: Updates video mode status and state variables. Parameters: None. Returns: None. Notes: Calls video interrupts, updates state variables and flags. Called by: 56e3:0041, 56e3:0174 (UNCONDITIONAL_CALL)

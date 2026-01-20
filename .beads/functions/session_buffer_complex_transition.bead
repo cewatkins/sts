@@ -1,0 +1,1 @@
+Purpose: Handles complex session buffer transitions, checks multiple conditions, and may abort or transfer buffer. Parameters: session id (from stack). Returns: void. Notes: Calls FUN_4bb1_0000, FUN_5799_0c69, FUN_5799_0bf2, buffer_transfer_and_abort_5799_0b39. Called by: 35a9:55fc (UNCONDITIONAL_CALL).

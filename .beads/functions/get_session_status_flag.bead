@@ -1,0 +1,1 @@
+Purpose: Retrieves session status flag from stack. Parameters: None. Returns: Status flag (byte). Notes: Used by session routines to check status. Called by: multiple session routines.

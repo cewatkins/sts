@@ -1,0 +1,1 @@
+Purpose: Updates buffer status via callback if field is set. Parameters: buffer* buf. Returns: None. Notes: Used for buffer status update and callback.

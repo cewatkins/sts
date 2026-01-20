@@ -1,0 +1,21 @@
+# Latest News - STS BBS
+
+## January 19, 2026
+- **STS BBS v1.0 Released!** Complete refactoring and feature implementation
+- **File Transfer System** Now supports real file downloads
+- **Enhanced Chat Features** Improved messaging capabilities
+- **Admin Controls** Full administrative command set implemented
+
+## Recent Updates
+- All DDIAL references removed - clean STS branding
+- Multi-protocol support with telnet fully functional
+- 25+ commands available for users
+- Performance optimized with select-based I/O
+
+## Future Plans
+- WebSocket protocol implementation
+- Persistent user data storage
+- Advanced chat room features
+- File upload capabilities
+
+Stay tuned for more updates!

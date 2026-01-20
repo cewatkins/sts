@@ -46,7 +46,7 @@ export STS_PORT=stdio
 export STS_PORT=tcp://127.0.0.1:2323
 # or
 export STS_PORT=telnet://127.0.0.1:23
-# or (DDial alias; defaults to port 1978)
+# or (legacy protocol alias; defaults to port 1978)
 export STS_PORT=ddial://127.0.0.1
 export STS_PORT=ddial://127.0.0.1:1978
 
@@ -186,3 +186,32 @@ export STS_RETRY_MS=2000   # retry interval when cycling
 ```
 
 If `STS_PORT` is unset, the first entry in `STS_PORT_LIST` becomes the initial target.
+
+## BBS Server Mode
+
+The STS binary can also run as a multi-protocol BBS (Bulletin Board System) server:
+
+```sh
+export STS_BBS_SERVER=1
+export STS_BBS_PORT=8888
+export STS_DEFAULT_PROTOCOL=telnet
+./sts-linux
+```
+
+This starts a BBS server on port 8888 accepting telnet connections. Users can connect with:
+
+```sh
+telnet localhost 8888
+```
+
+Available BBS commands include:
+- `/H` - Help and command reference
+- `/TIME`, `/DATE` - Time and date information
+- `/WHO` - List online users
+- `/STATS` - System statistics
+- `/FORTUNE`, `/JOKE` - Entertainment
+- `/FILES` - File listings
+- `/CHAT`, `/MSG` - Communication features
+- And many more...
+
+The BBS server supports multiple concurrent connections and provides a complete user experience with channel-based architecture.

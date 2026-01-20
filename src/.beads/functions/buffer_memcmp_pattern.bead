@@ -1,0 +1,1 @@
+Purpose: Compares memory patterns in buffers. Parameters: byte *param_1, byte *param_2. Returns: int (match length). Notes: Pattern matching, used in buffer search. Called by: many (see xrefs)

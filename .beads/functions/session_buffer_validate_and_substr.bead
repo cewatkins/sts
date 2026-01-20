@@ -1,0 +1,1 @@
+Purpose: Validates session buffer content and extracts substring. Parameters: param_1 (buffer pointer), param_2 (byte pointer). Returns: void. Notes: Calls to_upper_if_lower, buffer_transfer_and_abort_5799_0b39, lpstr_substr. Called by: none (no xrefs).

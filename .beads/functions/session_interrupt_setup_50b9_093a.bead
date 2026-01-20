@@ -1,0 +1,1 @@
+Purpose: Sets up interrupt vectors and calls hardware initialization routines for session. Parameters: None. Returns: None. Notes: Calls hardware setup and sets interrupt vector 0x1785. Called by: system/session startup.

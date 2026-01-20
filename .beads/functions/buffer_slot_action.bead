@@ -1,0 +1,1 @@
+Purpose: Performs action on buffer slot. Parameters: slot index, buffer pointer. Returns: void. Notes: Called by validator/comparator routines. Called by: buffer/session routines.

@@ -1,0 +1,1 @@
+Purpose: Updates buffer counters and state. Parameters: None. Returns: void. Notes: Updates global counters, uses math. Called by: 5799:0e9a, 5799:0eb0, 5799:0ecd (UNCONDITIONAL_CALL)

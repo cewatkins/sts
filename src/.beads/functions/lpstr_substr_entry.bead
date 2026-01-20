@@ -1,0 +1,1 @@
+Purpose: Entry for substring extraction. Parameters: undefined2 param_1, int param_2, undefined2 param_3, undefined4 param_4. Returns: void. Notes: Calls lpstr_substr. Called by: 3270:0273 (UNCONDITIONAL_CALL)

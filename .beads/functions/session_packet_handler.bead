@@ -1,0 +1,1 @@
+Purpose: Handles session packet processing, validation, and error handling. Parameters: Multiple pointers, counters, and flags. Returns: None (does not return). Notes: Complex control flow, calls checksum and abort routines. Called by: session management routines.

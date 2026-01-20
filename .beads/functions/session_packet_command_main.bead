@@ -1,0 +1,1 @@
+Purpose: Main handler for session packet command processing. Parameters: Packet pointer, command value. Returns: void. Notes: Orchestrates command flow, error handling, and state transitions. Called by: session routines.

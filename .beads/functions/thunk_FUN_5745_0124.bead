@@ -1,0 +1,1 @@
+Purpose: Thunk function, single RET instruction. Used for jump chaining or placeholder. Parameters: None. Returns: None. Notes: All listed thunks are identical and reference this address. Pattern: Thunk/RET chain.

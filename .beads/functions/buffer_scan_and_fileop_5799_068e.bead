@@ -1,0 +1,1 @@
+Purpose: Scans buffer and performs DOS file operations using INT 0x21. Parameters: buffer* buf. Returns: None. Notes: Looks for 0x1a marker, updates buffer, uses DOS interrupts.

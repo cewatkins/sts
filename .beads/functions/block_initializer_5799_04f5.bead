@@ -1,0 +1,1 @@
+Purpose: Initializes a block structure and copies a string into it. Parameters: Source string pointer, block structure pointer. Returns: None. Notes: Used for block/buffer setup.

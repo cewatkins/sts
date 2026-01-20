@@ -1,0 +1,1 @@
+Purpose: Dispatches buffer status update to correct entry. Parameters: param_1 (uint): Status value. param_2 (int): Buffer index. Returns: undefined4 (result pointer). Notes: Selects buffer entry, updates status, calls finalize and increment. Called by: 35a9:21e5, 35a9:239d, 35a9:26cb, ... (UNCONDITIONAL_CALL)

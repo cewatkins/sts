@@ -1,0 +1,1 @@
+Purpose: Finalizes abort sequence for session packet command. Parameters: Packet pointer, error code. Returns: void. Notes: Cleans up after abort and resets state. Called by: session_packet_command_abort and related routines.

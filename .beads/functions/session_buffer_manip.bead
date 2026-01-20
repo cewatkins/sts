@@ -1,0 +1,1 @@
+Purpose: Manipulates session buffer and flags. Parameters: session pointer, buffer index. Returns: None. Notes: Interacts with session buffers and flags. Called by: 22b8:ee07.

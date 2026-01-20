@@ -1,0 +1,1 @@
+Purpose: Finalizes all buffer entries with data. Parameters: None. Returns: None. Notes: Iterates buffer, calls buffer_status_finalize for entries with data. Called by: 35a9:5f74 (UNCONDITIONAL_CALL)

@@ -1,0 +1,1 @@
+Purpose: Initializes buffer structure fields and copies a length-prefixed buffer. Parameters: param_1 (undefined2), param_2 (undefined4, buffer pointer). Returns: Does not return. Notes: Used for buffer setup and transfer. Called by: unknown (no xrefs found).

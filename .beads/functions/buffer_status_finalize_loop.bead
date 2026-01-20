@@ -1,0 +1,1 @@
+Purpose: Finalizes buffer status for all entries matching index. Parameters: param_1 (int): Buffer index. Returns: None. Notes: Loops over buffer entries, calls buffer_status_finalize if index matches. Called by: 3cd3:0715, 3cd3:14d5, 3cd3:03a6, ... (UNCONDITIONAL_CALL)

@@ -1,0 +1,1 @@
+Purpose: Builds/pads buffer, then transfers and aborts. Parameters: none. Returns: void. Notes: Calls lpstr_build_with_padding, buffer_transfer_and_abort_5799_0b39. Called by: 4fc8:08d1.

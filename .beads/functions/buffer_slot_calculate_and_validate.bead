@@ -1,0 +1,1 @@
+Purpose: Calculates and validates buffer slot using buffer_interrupt_handler. Parameters: param_1 (slot out), param_2 (index out), param_3 (input byte). Returns: bool (success). Notes: Sets slot and index if valid. Called by: none (no xrefs).

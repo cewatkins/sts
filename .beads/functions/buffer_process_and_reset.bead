@@ -1,0 +1,1 @@
+Purpose: Adds to a counter, processes a buffer, resets fields. Parameters: param_1 (buffer). Returns: void. Notes: Calls buffer_append_byte. Called by: 4bb1:0127, 4bb1:01c9, 4bb1:036b, 4bb1:049c, 4bb1:04a8, 4bb1:0651.

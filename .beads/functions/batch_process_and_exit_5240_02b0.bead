@@ -1,0 +1,1 @@
+Purpose: Performs batch accumulation, iterates a specified number of times, then converts a value to decimal string and exits. Parameters: param_1 (unknown), param_2 (int, iteration count), param_3–param_7 (unknown), param_8 (pointer). Returns: Does not return. Notes: Likely a batch processing or error handler routine. Called by: unknown (no xrefs found).

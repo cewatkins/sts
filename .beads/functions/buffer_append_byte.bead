@@ -1,0 +1,1 @@
+Purpose: Appends a byte to a buffer if space allows, increments count. Parameters: param_1 (buffer), param_2 (byte). Returns: void. Notes: Buffer management. Called by: multiple 4bb1:xxxx functions.

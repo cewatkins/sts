@@ -1,0 +1,1 @@
+Purpose: Resets or initializes a session/port structure, clearing many fields. Parameters: param_1 (int, session index). Returns: None. Notes: Clears all relevant fields for a fresh session.

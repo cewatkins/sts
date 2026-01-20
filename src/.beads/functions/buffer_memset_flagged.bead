@@ -1,0 +1,1 @@
+Purpose: Sets buffer memory with flags. Parameters: undefined1 param_1, undefined1 *param_2. Returns: void. Notes: Sets flag and value. Called by: many (see xrefs)

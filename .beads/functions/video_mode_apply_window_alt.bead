@@ -1,0 +1,1 @@
+Purpose: Applies alternate video mode window settings. Parameters: None. Returns: None. Notes: Calls alternate video interrupts to apply window settings. Called by: 3270:0324 (UNCONDITIONAL_CALL)

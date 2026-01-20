@@ -1,0 +1,1 @@
+Purpose: Increments session/user structure field, checks limits, copies buffer, may call buffer_copy_len_prefixed3 and FUN_5799_0bc6. Parameters: param_1 (int). Returns: void. Notes: Called by: 32ff:17dc.

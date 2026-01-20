@@ -1,0 +1,1 @@
+Purpose: Handles session commands, parses and validates, updates session state. Parameters: session pointer, command buffer. Returns: None. Notes: Calls padding and substring functions. Called by: 1000:12d1, 35a9:1236.

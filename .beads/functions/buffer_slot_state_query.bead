@@ -1,0 +1,1 @@
+Purpose: Queries buffer slot state. Parameters: Buffer slot pointer. Returns: State value. Notes: Used to check buffer slot status. Called by: buffer management routines.

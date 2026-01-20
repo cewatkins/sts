@@ -1,0 +1,1 @@
+Purpose: Validates buffer/session state and triggers error/abort if needed. Parameters: Buffer/session pointer, AL value. Returns: void. Notes: Handles multiple error/abort paths. Called by: buffer/session routines.

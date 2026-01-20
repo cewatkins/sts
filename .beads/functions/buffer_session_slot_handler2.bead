@@ -1,0 +1,1 @@
+Purpose: Handles buffer/session slot (alternate/complex). Parameters: slot index, buffer pointer. Returns: void. Notes: Complex slot handler. Called by: session routines.

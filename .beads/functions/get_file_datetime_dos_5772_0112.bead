@@ -1,0 +1,1 @@
+Purpose: Get file date/time using DOS INT 21h, function 5700h. Parameters: Output pointer. Returns: None. Notes: Stores results in output parameter.

@@ -1,0 +1,1 @@
+Purpose: Checks buffer state, may call FUN_5799_116b, sets status, and interacts with DOS interrupts. Parameters: buffer* buf. Returns: None. Notes: Used for buffer validation and status update.

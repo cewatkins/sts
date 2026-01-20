@@ -1,0 +1,1 @@
+Purpose: Validates buffer slot and extracts substring. Parameters: slot index, buffer pointer. Returns: void. Notes: Calls session_buffer_copy and lpstr_substr. Called by: buffer/session routines.

@@ -1,0 +1,1 @@
+Purpose: Checks buffer slot range and flag; validates against global and slot-specific values. Parameters: param_1 (input byte). Returns: bool (success). Notes: Calls buffer_interrupt_handler, FUN_4b24_0000. Called by: 499f:0dca, 499f:0fe8.

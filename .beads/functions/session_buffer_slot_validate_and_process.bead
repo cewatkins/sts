@@ -1,0 +1,1 @@
+Purpose: Validates and processes session buffer slot, may transfer/abort buffer if conditions met. Parameters: undefined2 param_1, int param_2 (slot index). Returns: void. Notes: Calls buffer_transfer_and_abort_5799_0b39. Called by: 45ae:2d67, 45ae:2829, 45ae:2918, 1000:d90f.

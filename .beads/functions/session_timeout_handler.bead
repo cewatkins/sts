@@ -1,0 +1,1 @@
+Purpose: Handles session timeout by invoking a timeout routine with fixed parameters. Parameters: None explicit (uses stack/regs). Returns: void. Notes: Calls FUN_55e3_0a6c. Called by: unknown (no xrefs found).

@@ -1,0 +1,1 @@
+Purpose: Updates session state and calls FUN_5799_0a6d (5799 region), then yields. Parameters: None explicit. Returns: None. Notes: Linkage to 5799 region.

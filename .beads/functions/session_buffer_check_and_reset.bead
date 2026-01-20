@@ -1,0 +1,1 @@
+Purpose: Checks session buffer state and resets if needed. Parameters: Buffer pointer, state value. Returns: void. Notes: Calls session_buffer_copy and session_buffer_reset. Called by: session_packet_state_machine_step.

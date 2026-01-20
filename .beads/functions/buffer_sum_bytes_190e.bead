@@ -1,0 +1,1 @@
+Purpose: Sums bytes in a buffer up to 0x190e. Parameters: param_1 (buffer pointer). Returns: int. Notes: Called by: 5491:0069.

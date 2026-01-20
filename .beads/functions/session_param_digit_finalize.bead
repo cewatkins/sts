@@ -1,0 +1,1 @@
+Purpose: Finalizes digit input for session parameters, validates, and copies result. Parameters: None explicit (uses stack/regs). Returns: void. Notes: Calls FUN_35a9_6f07, lpstr_build_with_padding, session_param_check_and_branch, port_struct_error_exit2_529c_06c0, buffer_transfer_and_abort_5799_0b39, copy_len_prefixed. Called by: unknown (no xrefs found).

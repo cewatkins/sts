@@ -1,0 +1,1 @@
+Purpose: Copies a length-prefixed buffer from a computed offset. Parameters: param_1, param_2 (int, index). Returns: void (does not return). Notes: Calls copy_len_prefixed. Called by: 35a9:40ee, 45ae:26ae, 4bb1:2286, 4bb1:3867, 35a9:3c1d, 45ae:01d4.

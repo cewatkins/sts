@@ -1,0 +1,1 @@
+Purpose: Returns (in_AX & 0xff00) + 1 if param_1 & 0x80, else just (in_AX & 0xff00). Parameters: param_1 (byte). Returns: uint. Notes: Called by many locations.

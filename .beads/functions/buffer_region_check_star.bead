@@ -1,0 +1,1 @@
+Purpose: Checks buffer region for specific character ('*'). Parameters: param_1 (int). Returns: bool. Notes: Called by: 4f78:04b2, 212c:0c48, 212c:0f14, 212c:104f, 3f3c:3323.

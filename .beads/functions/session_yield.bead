@@ -1,0 +1,1 @@
+Purpose: Session yield or cleanup function. Parameters: None. Returns: None. Notes: Called from many session handler functions. Called by: multiple unconditional jumps/calls.

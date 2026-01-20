@@ -1,0 +1,1 @@
+Purpose: Alternate disk free space calculation using DOS INT 21h, function 36h. Parameters: None explicit. Returns: long (total space). Notes: Alternate register handling.

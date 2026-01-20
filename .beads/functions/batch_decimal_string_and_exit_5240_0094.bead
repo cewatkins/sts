@@ -1,0 +1,1 @@
+Purpose: Converts a number to a 3-digit decimal string, stores it, and then calls a non-returning subroutine (likely exits or aborts). Parameters: param_1 (unknown), param_2 (uint, number to convert). Returns: Does not return. Notes: Used for error or exit handling. Called by: unknown (no xrefs found).

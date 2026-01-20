@@ -1,0 +1,1 @@
+Purpose: Extracts a substring from a buffer using lpstr_substr. Parameters: param_1 (buffer pointer). Returns: void (does not return). Notes: Calls lpstr_substr. Called by: 4b24:0841, 4b24:086c, 4b24:0878, 4b24:0884, 4b24:0890.

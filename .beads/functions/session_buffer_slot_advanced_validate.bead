@@ -1,0 +1,1 @@
+Purpose: Advanced validation of buffer slot with multiple checks. Parameters: param_1 (input byte), param_2 (index). Returns: bool (success). Notes: Calls buffer_interrupt_handler, session_buffer_slot_check_range_and_flag, cmp_len_prefixed_strings. Called by: 499f:102e.

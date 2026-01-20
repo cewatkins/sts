@@ -1,0 +1,1 @@
+Purpose: Reads from session buffer, converts to uppercase, and manages state. Parameters: session id (from stack). Returns: void. Notes: Calls is_session_active_or_feature_flag, session_buffer_read_50b9_07fb, to_upper_if_lower, FUN_5799_0c69, FUN_5799_0bf2, FUN_35a9_5608, session_buffer_copy_50b9_0693. Called by: 35a9:565b (UNCONDITIONAL_CALL).

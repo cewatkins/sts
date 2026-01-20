@@ -1,0 +1,1 @@
+Purpose: Implements VT100/ANSI terminal emulation for session display. Parameters: param_1 (int): Number of characters to process. Returns: void. Notes: Handles character output, escape/control sequences, screen buffer, and color/attribute changes. Called by: session print and output routines.

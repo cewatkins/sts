@@ -1,0 +1,1 @@
+Purpose: Checks session/user structure field, may call FUN_55e3_0a6c if conditions met. Parameters: param_1 (int). Returns: void. Notes: Calls FUN_53b8_0103, FUN_55e3_0a6c. Called by: 4bb1:244d, 4bb1:208f.

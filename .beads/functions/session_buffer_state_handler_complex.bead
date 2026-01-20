@@ -1,0 +1,1 @@
+Purpose: Complex session buffer handler; manages buffer state, validation, and multiple buffer/session operations. Parameters: none. Returns: void. Notes: Calls session_buffer_state_update, session_buffer_copy_50b9_0693, session_init_and_show_counter, session_check_and_render_counter, and others. Called by: 45ae:2f70.

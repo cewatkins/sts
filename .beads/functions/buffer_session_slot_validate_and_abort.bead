@@ -1,0 +1,1 @@
+Purpose: Validates buffer/session slot and handles abort. Parameters: slot index, buffer pointer. Returns: void. Notes: Handles validation and abort logic. Called by: session routines.

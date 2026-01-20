@@ -1,0 +1,1 @@
+Purpose: Handles newline in video mode. Parameters: None. Returns: void. Notes: Calls char output and video interrupt routines. Called by: 56e3:0424, 56e3:0166 (UNCONDITIONAL_CALL)

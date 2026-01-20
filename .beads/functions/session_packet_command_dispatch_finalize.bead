@@ -1,0 +1,1 @@
+Purpose: Finalizes command dispatch for session packet. Parameters: Packet pointer, command value. Returns: void. Notes: Cleans up after dispatch and advances state. Called by: session_packet_command_dispatch and related routines.

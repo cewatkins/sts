@@ -1,0 +1,1 @@
+Purpose: Initializes session packet structures. Parameters: None. Returns: void. Notes: Sets up initial state for packet handling. Called by: session_packet_entry.

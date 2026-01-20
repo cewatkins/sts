@@ -1,0 +1,1 @@
+Purpose: Copies buffer slot state machine data. Parameters: Buffer slot pointer, destination pointer. Returns: void. Notes: Used for copying state machine data. Called by: buffer management routines.

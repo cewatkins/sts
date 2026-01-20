@@ -1,0 +1,1 @@
+Purpose: Trivial function, pops registers and returns (IRET). Parameters: none. Returns: void. Notes: Called by: many locations in 50b9:xxxx.

@@ -1,0 +1,1 @@
+Purpose: Thunk for buffer_session_slot_finalize (far call/interrupt indirection). Parameters: none. Returns: void. Notes: Used for far call/interrupt indirection. Called by: session routines.

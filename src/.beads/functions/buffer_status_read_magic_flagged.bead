@@ -1,0 +1,1 @@
+Purpose: Reads buffer status with flagged magic check. Parameters: undefined4 param_1. Returns: undefined1 (status byte). Notes: Reads bytes, checks flags, updates index. Called by: 3cd3:1020, 5428:019c (UNCONDITIONAL_CALL)

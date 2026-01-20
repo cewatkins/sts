@@ -1,0 +1,1 @@
+Purpose: Checks buffer slot state machine status. Parameters: Buffer slot pointer. Returns: status code. Notes: Used for status checks and transitions. Called by: buffer management routines.

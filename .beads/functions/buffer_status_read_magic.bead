@@ -1,0 +1,1 @@
+Purpose: Reads buffer status with magic check. Parameters: undefined4 param_1 (buffer struct pointer). Returns: undefined1 (status byte). Notes: Checks magic, reads byte, updates index. Called by: None (entry point)

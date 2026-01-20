@@ -1,0 +1,1 @@
+Purpose: Calls DOS INT 21h, function 2Ah (Get System Date). Parameters: Output pointers for date fields. Returns: None. Notes: Fills output parameters with system date.

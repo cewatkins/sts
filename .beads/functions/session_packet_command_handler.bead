@@ -1,0 +1,1 @@
+Purpose: Handles session packet commands and dispatches actions. Parameters: Packet pointer, command value. Returns: void. Notes: Processes packet input and triggers state changes. Called by: session routines.

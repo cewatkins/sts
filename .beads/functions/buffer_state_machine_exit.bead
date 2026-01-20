@@ -1,0 +1,1 @@
+Purpose: Exit point for buffer state machine. Parameters: buffer pointer, state code. Returns: void. Notes: Handles state machine exit/cleanup. Called by: buffer/session routines.

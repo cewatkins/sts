@@ -1,0 +1,1 @@
+Purpose: Scans structure, calls FUN_53b8_0103 and FUN_529c_063d, matches param_1. Parameters: param_1 (int). Returns: void. Notes: Called by: 3cd3:0d93, 3f3c:1ef6.

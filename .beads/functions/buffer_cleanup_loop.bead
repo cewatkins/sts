@@ -1,0 +1,1 @@
+Purpose: Cleans up buffer entries in a loop. Parameters: None. Returns: None. Notes: Iterates over buffer entries, calls buffer_validate_and_interrupt. Called by: 35a9:5f79 (UNCONDITIONAL_CALL)

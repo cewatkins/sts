@@ -1,0 +1,1 @@
+Purpose: Computes buffer differences and performs bit shifts. Parameters: undefined4 param_1 (buffer pointer). Returns: void. Notes: Compares two buffers, manipulates bits, calls buffer_shift_finalize. Called by: buffer/session routines.

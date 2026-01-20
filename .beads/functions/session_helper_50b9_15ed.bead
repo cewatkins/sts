@@ -1,0 +1,1 @@
+Purpose: Helper for session state/flag checks and invokes FUN_50b9_185d. Parameters: None. Returns: void. Notes: Used internally for session logic. Called by: session routines.

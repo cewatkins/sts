@@ -1,0 +1,1 @@
+Purpose: Updates session buffer state, sets flags, and may abort/transfer buffer if state changes. Parameters: int param_1 (new state), int param_2 (session index). Returns: void. Notes: Calls buffer_transfer_and_abort_5799_0b39. Called by: multiple session routines.

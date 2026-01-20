@@ -1,0 +1,1 @@
+Purpose: Scans session/user structures for a specific state, returns a result. Parameters: none. Returns: result (undefined2). Notes: Used for session/user management. Called by: 1000:d58d, 1000:e056, 1000:e4c7, 45ae:22ad.

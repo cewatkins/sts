@@ -1,0 +1,1 @@
+Purpose: Far return from session state handler. Parameters: None. Returns: void. Notes: Simple far return, used by multiple handlers. Called by: many (see xrefs).

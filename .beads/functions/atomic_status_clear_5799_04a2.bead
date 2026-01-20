@@ -1,0 +1,1 @@
+Purpose: Atomically reads and clears a global status or lock variable. Parameters: None. Returns: Previous status value. Notes: Used for synchronization or status reset.

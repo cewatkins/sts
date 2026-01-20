@@ -1,0 +1,1 @@
+Purpose: Cleans up after session packet command processing. Parameters: Packet pointer. Returns: void. Notes: Frees resources and resets state. Called by: session_packet_command_dispatch_finalize and related routines.

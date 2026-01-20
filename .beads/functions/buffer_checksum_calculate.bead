@@ -1,0 +1,1 @@
+Purpose: Calculates checksum of buffer (0x820 bytes). Parameters: param_1 (buffer pointer). Returns: int (checksum). Notes: Sums all bytes in buffer. Called by: none (no xrefs).

@@ -1,0 +1,1 @@
+Purpose: Checks if a specific bit is set in a word. Parameters: param_1 (bitfield), param_2 (bit index). Returns: bool (true if set). Notes: Bitwise operation. Called by: 35a9:5794.

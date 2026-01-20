@@ -1,0 +1,1 @@
+Purpose: Validates buffer slot and extracts substring (alt). Parameters: slot index, buffer pointer. Returns: void. Notes: Alternate validation and substring extraction. Called by: buffer/session routines.

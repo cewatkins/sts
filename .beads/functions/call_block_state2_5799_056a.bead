@@ -1,0 +1,1 @@
+Purpose: Wrapper for block_state_handler with different constant parameter. Parameters: Block descriptor. Returns: None. Notes: Used for alternate block state transitions.

@@ -1,0 +1,1 @@
+Purpose: Checks session or port status, returns a flag based on hardware or memory state. Parameters: param_1 (int, session index). Returns: bool (status). Notes: Reads hardware or memory to determine status.

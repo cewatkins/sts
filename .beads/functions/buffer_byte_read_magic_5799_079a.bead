@@ -1,0 +1,1 @@
+Purpose: Reads a byte from buffer, returns 0x1a if buffer matches magic. Parameters: buffer* buf, index. Returns: byte. Notes: Used for buffer byte reading and magic check.

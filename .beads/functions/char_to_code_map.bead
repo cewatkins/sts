@@ -1,0 +1,1 @@
+Purpose: Maps input byte to integer code, with special cases for certain characters. Parameters: param_1 (byte). Returns: int. Notes: Called by: 4bb1:06cd.

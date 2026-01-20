@@ -1,0 +1,1 @@
+Purpose: Increments buffer/counter and performs length-prefixed copy. Parameters: Buffer/counter pointer, AX value. Returns: void. Notes: Non-returning copy helper. Called by: buffer/session routines.

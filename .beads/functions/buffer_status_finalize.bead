@@ -1,0 +1,1 @@
+Purpose: Finalizes buffer status and clears fields. Parameters: param_1 (undefined4): Buffer pointer. Returns: None. Notes: Calls buffer_status_update, multiplies/divides buffer, clears status, updates fields. Called by: 55e3:0c49, 55e3:0d3a, 55e3:0e76, 55e3:0d9a (UNCONDITIONAL_CALL)

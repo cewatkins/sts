@@ -1,0 +1,1 @@
+Purpose: Performs a step in session state transition logic. Parameters: Buffer pointer, step value. Returns: void. Notes: Advances state and updates buffer. Called by: session_state_transition.

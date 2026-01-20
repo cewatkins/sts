@@ -1,0 +1,1 @@
+Purpose: Normalize or convert a string, likely for environment variable or config lookup. Parameters: Input string, output buffer. Returns: None. Notes: Converts and copies string.

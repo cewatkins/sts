@@ -1,0 +1,1 @@
+Purpose: Compares two DOS datetimes and returns a non-negative difference. Parameters: param_1, param_2, param_3, param_4. Returns: int (difference, clamped to zero). Notes: Calls dos_datetime_randomize_fields, decode_dos_datetime_struct_5772_0158. Called by: 22b8:10c4, 32ff:1dee, 32ff:13d9, 32ff:2035, 45ae:02b9, 45ae:0756, 45ae:0f0a.

@@ -1,0 +1,1 @@
+Purpose: Configures hardware or port settings for a session, with many I/O port operations and parameter-dependent logic. Parameters: param_1 (int, config), param_2 (int, session index). Returns: None. Notes: Handles multiple hardware cases and writes to ports.

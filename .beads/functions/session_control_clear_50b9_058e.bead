@@ -1,0 +1,1 @@
+Purpose: Clears or disables session/port control flags. Parameters: param_1 (int, session index). Returns: None. Notes: Writes to control registers to clear flags.

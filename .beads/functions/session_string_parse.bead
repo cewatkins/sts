@@ -1,0 +1,1 @@
+Purpose: Parses and validates session string, updates session state. Parameters: session pointer, string buffer. Returns: None. Notes: Calls substring and yield functions. Called by: 1000:7919.

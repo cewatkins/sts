@@ -1,0 +1,1 @@
+Purpose: Similar to buffer_divide_and_status_5799_11d5, but uses different status code. Parameters: buffer* buf, value. Returns: None. Notes: Used for alternate buffer math and status update.

@@ -1,0 +1,1 @@
+Purpose: Alternate copy/init/validate routine. Parameters: buffer pointer. Returns: void. Notes: Handles file datetime, validation, and interrupt. Called by: buffer/session routines.

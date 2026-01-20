@@ -1,0 +1,1 @@
+Purpose: Entry point for buffer state machine. Parameters: buffer pointer, state code. Returns: void. Notes: Main entry for state transitions. Called by: buffer/session routines.

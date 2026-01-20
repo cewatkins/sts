@@ -1,0 +1,1 @@
+Purpose: Initializes a buffer/array with default values and scans for numeric input. Parameters: Buffer pointer, input pointer. Returns: void. Notes: Used for buffer setup and validation. Called by: buffer management routines.

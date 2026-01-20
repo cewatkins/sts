@@ -1,0 +1,1 @@
+Purpose: Dispatches and validates buffer/session slot based on state. Parameters: slot index, buffer pointer. Returns: void. Notes: Handles slot dispatch and validation. Called by: session routines.

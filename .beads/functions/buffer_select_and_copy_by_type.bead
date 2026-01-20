@@ -1,0 +1,1 @@
+Purpose: Selects and copies a length-prefixed buffer based on type character ('G', 'D', 'S'), then always copies a default buffer. Parameters: none (uses DI+0xcf for type). Returns: void. Notes: Calls copy_len_prefixed. Called by: 1000:667a, 1000:5a5b.

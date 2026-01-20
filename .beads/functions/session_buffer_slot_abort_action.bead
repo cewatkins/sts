@@ -1,0 +1,1 @@
+Purpose: Aborts session buffer slot action by calling FUN_55e3_0a6c with fixed arguments. Parameters: none. Returns: void. Notes: Subroutine does not return. Called by: 22b8:a667, 499f:164e.

@@ -1,0 +1,1 @@
+Purpose: Performs I/O (out 0x80), updates session state, and calls next handler. Parameters: None explicit (uses stack/regs). Returns: void. Notes: Calls FUN_35a9_6c3d. Called by: multiple locations (see xrefs).

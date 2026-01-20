@@ -1,0 +1,1 @@
+Purpose: Sets session/user structure field to 0x15 if not already set, clears another field. Parameters: param_1 (int). Returns: void. Notes: Called by: 4bb1:2194.

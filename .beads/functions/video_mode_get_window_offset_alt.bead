@@ -1,0 +1,1 @@
+Purpose: Gets alternate video mode window offset. Parameters: None. Returns: char (window offset). Notes: Calls video interrupt, computes offset. Called by: 22b8:7e58, 3270:019b (UNCONDITIONAL_CALL)

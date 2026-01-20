@@ -1,0 +1,1 @@
+Purpose: Validates buffer, may call DOS interrupt if size > 4, sets status. Parameters: buffer* buf. Returns: None. Notes: Used for buffer validation and DOS interaction.

@@ -1,0 +1,1 @@
+Purpose: Thunk for FUN_45ae_3641. Parameters: None. Returns: None. Notes: Used for interrupt/far call indirection. Called by: many (see xrefs).

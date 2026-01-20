@@ -1,0 +1,1 @@
+Purpose: Initializes or resets global state, calls several FUN_5799_xxxx routines, interacts with DOS, prints or processes a string. Parameters: None explicit. Returns: None. Notes: Complex global/session initialization.

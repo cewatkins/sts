@@ -1,0 +1,1 @@
+Purpose: Calls FUN_55e3_0a6c with fixed and provided parameter, does not return. Parameters: param_1, param_2, param_3 (undefined2). Returns: Does not return. Notes: Used for error or abort handling. Called by: unknown (no xrefs found).

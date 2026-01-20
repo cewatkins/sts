@@ -1,0 +1,1 @@
+Purpose: Manages transitions in buffer structure, updates pointers and state. Parameters: None explicit (uses stack/regs). Returns: void. Notes: Updates DI, ES, and buffer state. Called by: unknown (no xrefs found).

@@ -1,0 +1,1 @@
+Purpose: Checks session state, may reset or abort session. Parameters: param_1 (int, session index). Returns: void (may not return). Notes: Calls session_struct_init, session_buffer_copy_50b9_0693. Called by: 45ae:2a5a, 45ae:15f0, 45ae:1a10, 45ae:2090, 32ff:1443, 32ff:2056, 45ae:097f, 45ae:3689.

@@ -1,0 +1,1 @@
+Purpose: Alternate abort/cleanup for buffer slot state machine. Parameters: Buffer slot pointer. Returns: void. Notes: Alternate abort logic. Called by: buffer management routines.

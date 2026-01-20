@@ -1,0 +1,1 @@
+Purpose: Sets video mode window parameters. Parameters: param_1 (byte): Left. param_2 (byte): Top. param_3 (byte): Right. param_4 (byte): Bottom. Returns: None. Notes: Validates and sets window, calls video interrupt. Called by: 22b8:0236, 22b8:0251 (UNCONDITIONAL_CALL)

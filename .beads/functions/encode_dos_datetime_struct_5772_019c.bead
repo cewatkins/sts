@@ -1,0 +1,1 @@
+Purpose: Encode struct fields into packed DOS date/time. Parameters: Output packed pointer, input struct pointer. Returns: None. Notes: Encodes struct fields.

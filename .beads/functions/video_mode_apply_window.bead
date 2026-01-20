@@ -1,0 +1,1 @@
+Purpose: Applies video mode window settings. Parameters: None. Returns: None. Notes: Calls video interrupts to apply window settings. Called by: 22b8:0240, 1000:ca1f, 35a9:5f7e (UNCONDITIONAL_CALL)

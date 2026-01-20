@@ -1,0 +1,1 @@
+Purpose: Gets segment limit and calls session buffer handler. Parameters: none. Returns: void. Notes: Calls SegmentLimit and session_buffer_state_handler. Called by: 1000:5721.

@@ -1,0 +1,1 @@
+Purpose: Performs bitwise operations on buffer, updates state, and calls error handler if needed. Parameters: None explicit (uses stack/regs). Returns: void. Notes: Calls FUN_3cd3_0eb3 and block_error_handler_5799_05bf. Called by: unknown (no xrefs found).

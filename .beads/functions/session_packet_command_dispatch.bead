@@ -1,0 +1,1 @@
+Purpose: Dispatches session packet commands to appropriate handlers. Parameters: Packet pointer, command value. Returns: void. Notes: Routes commands and manages control flow. Called by: session_packet_command_handler and related routines.

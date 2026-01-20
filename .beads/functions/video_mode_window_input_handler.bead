@@ -1,0 +1,1 @@
+Purpose: Handles input for video mode window. Parameters: undefined4 param_1 (window struct pointer). Returns: void. Notes: Processes keyboard input, updates window buffer. Called by: None (entry point)

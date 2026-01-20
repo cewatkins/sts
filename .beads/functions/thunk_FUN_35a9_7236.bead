@@ -1,0 +1,1 @@
+Purpose: Thunk for FUN_35a9_7236. Parameters: None. Returns: None. Notes: Used for far call indirection. Called by: 1000:81cc, 1000:839d.

@@ -1,0 +1,1 @@
+Purpose: Copies data buffers for a session, with slightly different parameters. Parameters: param_1 (word), param_2 (word), param_3 (int, session index). Returns: None. Notes: Similar to session_buffer_copy_50b9_0693 but with different argument handling.

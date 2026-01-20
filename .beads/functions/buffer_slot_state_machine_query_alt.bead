@@ -1,0 +1,1 @@
+Purpose: Alternate query for buffer slot state machine. Parameters: Buffer slot pointer. Returns: State value. Notes: Alternate query logic. Called by: buffer management routines.

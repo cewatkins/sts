@@ -1,0 +1,1 @@
+Purpose: Handles buffer state machine errors. Parameters: buffer pointer, error code. Returns: void. Notes: Error handler for state machine. Called by: buffer/session routines.

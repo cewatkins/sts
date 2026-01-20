@@ -1,0 +1,1 @@
+Purpose: Stack/register bridge thunk for inter-segment calls (adjusts stack/registers). Parameters: param_1, param_2. Returns: undefined4. Notes: Used for stack/register adaptation. Called by: 5759:015a, 5759:0185.

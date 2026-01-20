@@ -1,0 +1,1 @@
+Purpose: Validates and marks buffer slot states. Parameters: int param_1 (buffer index). Returns: void. Notes: Iterates over slots, marks active/valid, calls buffer_slot_action if needed. Called by: buffer/session routines.

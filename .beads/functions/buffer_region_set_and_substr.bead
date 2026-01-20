@@ -1,0 +1,1 @@
+Purpose: Sets buffer, checks for character, may call lpstr_substr. Parameters: param_1, param_2. Returns: void. Notes: Calls buffer_region_check_star, lpstr_substr. Called by: 3f3c:3569, 4bb1:13e5.

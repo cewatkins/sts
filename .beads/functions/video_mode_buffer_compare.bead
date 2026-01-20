@@ -1,0 +1,1 @@
+Purpose: Compares video buffer contents. Parameters: None. Returns: void. Notes: Loops and compares buffer bytes. Called by: 56e3:007a, 56e3:02c4, 56e3:02b6 (CALL/JUMP)

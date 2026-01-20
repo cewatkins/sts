@@ -1,0 +1,1 @@
+Purpose: Processes video mode buffer for output. Parameters: None. Returns: undefined4 (status/offset). Notes: Handles special characters, updates buffer, outputs to hardware. Called by: 56e3:0465 (UNCONDITIONAL_CALL)

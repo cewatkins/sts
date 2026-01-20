@@ -1,0 +1,1 @@
+Purpose: Finalizes buffer structure, performs cleanup and final writes. Parameters: None explicit (uses stack/regs). Returns: void. Notes: Finalizes state, may call external routines. Called by: unknown (no xrefs found).

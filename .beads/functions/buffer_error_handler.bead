@@ -1,0 +1,1 @@
+Purpose: Handles buffer errors, calls error routines. Parameters: error code. Returns: void. Notes: Does not return. Called by: buffer/session routines.

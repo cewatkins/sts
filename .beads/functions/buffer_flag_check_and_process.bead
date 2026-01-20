@@ -1,0 +1,1 @@
+Purpose: Checks flags, aborts if set, processes buffer, resets counter. Parameters: param_1 (buffer). Returns: void. Notes: Calls buffer_process_and_reset, buffer_append_byte. Called by: 4bb1:035c, 4bb1:03a8, 4bb1:03e7, 4bb1:05be, 4bb1:062e.

@@ -1,0 +1,1 @@
+Purpose: Performs cleanup and aborts execution. Parameters: None. Returns: None (does not return). Notes: Calls FUN_55e3_0e84 and FUN_55e3_0a6c. Called by: error handling routines.

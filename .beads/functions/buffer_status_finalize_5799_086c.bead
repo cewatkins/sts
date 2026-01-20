@@ -1,0 +1,1 @@
+Purpose: Finalizes buffer status by calling status update. Parameters: buffer* buf. Returns: None. Notes: Used for buffer status finalization.

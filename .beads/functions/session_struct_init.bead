@@ -1,0 +1,1 @@
+Purpose: Initializes or resets a session/user structure. Parameters: param_1 (byte), param_2 (int, index). Returns: void. Notes: Calls FUN_5428_0000. Called by: 4bb1:0866.

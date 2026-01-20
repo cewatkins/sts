@@ -1,0 +1,1 @@
+Purpose: Reads buffer counters from hardware. Parameters: None. Returns: void. Notes: Reads and stores counter values. Called by: 4549:02b2, 1000:c965 (UNCONDITIONAL_CALL)

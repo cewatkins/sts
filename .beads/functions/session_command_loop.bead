@@ -1,0 +1,1 @@
+Purpose: Main command loop for session processing. Parameters: Various pointers and counters. Returns: None (does not return). Notes: Handles command checksums, session state, and error handling. Called by: session entry points.

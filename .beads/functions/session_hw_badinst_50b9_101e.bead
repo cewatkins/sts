@@ -1,0 +1,1 @@
+Purpose: Updates hardware state and halts on bad instruction or error. Parameters: None. Returns: None. Notes: Used for error handling or invalid state detection. Called by: session hardware routines.

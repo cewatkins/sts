@@ -1,0 +1,1 @@
+Purpose: Computes a custom XOR-based checksum over a length-prefixed buffer, using index and case normalization. Parameters: param_1 (byte*, buffer). Returns: undefined4 (checksum). Notes: Used for buffer integrity or obfuscation. Called by: unknown (no xrefs found).

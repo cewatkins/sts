@@ -1,0 +1,1 @@
+Purpose: Copies a length-prefixed buffer using copy_len_prefixed. Parameters: param_1 (buffer pointer). Returns: void. Notes: Uses local buffer, does not return normally. Called by: unknown (no xrefs found).

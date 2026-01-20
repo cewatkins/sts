@@ -1,0 +1,1 @@
+Purpose: Reads buffer until CR/LF or 0x1a, updates index, calls status update. Parameters: buffer* buf, index. Returns: None. Notes: Used for buffer reading and status update.

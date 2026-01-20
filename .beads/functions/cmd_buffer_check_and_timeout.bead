@@ -1,0 +1,1 @@
+Purpose: Checks buffer state and triggers timeout or abort routines as needed. Parameters: None explicit (uses stack/regs). Returns: void. Notes: Calls FUN_3cd3_0d98, FUN_55e3_0a6c. Called by: unknown (no xrefs found).

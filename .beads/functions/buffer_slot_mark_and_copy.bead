@@ -1,0 +1,1 @@
+Purpose: Marks buffer slot and copies data. Parameters: slot index, buffer pointer. Returns: void. Notes: Marks slot, calls session_buffer_copy. Called by: buffer/session routines.

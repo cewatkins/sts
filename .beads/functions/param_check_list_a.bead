@@ -1,0 +1,1 @@
+Purpose: Checks param_1 against a list of values, returns 1 or 0. Parameters: param_1 (int). Returns: int. Notes: Called by: many locations (45ae:2ac3, 4bb1:2211, etc.).

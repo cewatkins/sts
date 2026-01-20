@@ -1,0 +1,1 @@
+Purpose: Compares session buffer values, builds padded string, updates state. Parameters: session pointer, buffer index. Returns: None. Notes: Calls buffer builder and yield. Called by: 35a9:2497.

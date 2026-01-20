@@ -1,0 +1,1 @@
+Purpose: Finds and finalizes buffer entry with highest data value. Parameters: None. Returns: None. Notes: Scans buffer, finds entry with highest data, finalizes it. Called by: 1000:e31a (UNCONDITIONAL_CALL)

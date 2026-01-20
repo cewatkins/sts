@@ -1,0 +1,1 @@
+Purpose: Performs arithmetic and bitwise operations on buffer, updates state, and aborts on error. Parameters: None explicit (uses stack/regs). Returns: void. Notes: Calls FUN_4b24_0000, FUN_4b24_0181, buffer_transfer_and_abort_5799_0b39. Called by: unknown (no xrefs found).

@@ -1,0 +1,1 @@
+Purpose: Manages buffer state machine, handling initialization, transformation, and difference/shift operations. Parameters: int param_1 (state selector). Returns: void. Notes: Calls buffer_multiply_accumulate, buffer_validate_reference, and other buffer routines. Called by: session routines.

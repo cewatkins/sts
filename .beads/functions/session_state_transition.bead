@@ -1,0 +1,1 @@
+Purpose: Manages session state transitions based on buffer and flags. Parameters: State value, buffer pointer. Returns: void. Notes: Handles state changes and calls session_state_return. Called by: session_buffer_input_handler.

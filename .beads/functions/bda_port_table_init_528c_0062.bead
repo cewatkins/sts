@@ -1,0 +1,1 @@
+Purpose: Initializes BDA port table with provided values, fills table using bda_port_table_divmod_528c_0047, and resets index. Parameters: param_1, param_2 (undefined2, initial values). Returns: void. Notes: Fills table and resets index. Called by: unknown (no xrefs found).

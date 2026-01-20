@@ -1,0 +1,1 @@
+Purpose: Transfers a buffer using FUN_5799_1382 and aborts with FUN_5799_0b39. Parameters: None. Returns: Does not return. Notes: Used for buffer operations that terminate execution. Called by: unknown (no xrefs found).

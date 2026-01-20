@@ -1,0 +1,1 @@
+Purpose: Generates random or pseudo-random DOS datetime fields and writes to output pointers. Parameters: param_1 (out), param_2 (out), param_3 (out), param_4 (input). Returns: void. Notes: Calls FUN_5799_0b12. Called by: 22b8:1478, 22b8:14e5, 22b8:158c, 22b8:16a0, 22b8:15f9, 22b8:1725, 4b24:04c2.

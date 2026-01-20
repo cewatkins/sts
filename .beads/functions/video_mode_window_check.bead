@@ -1,0 +1,1 @@
+Purpose: Checks if video mode window parameters are valid. Parameters: param_1 (char): X. param_2 (char): Y. Returns: None. Notes: Validates window parameters, calls video interrupt if valid. Called by: 22b8:01ef, 22b8:7e8b, 1000:ca2f, 3270:01b9, 3270:0340, 3270:037f (UNCONDITIONAL_CALL)

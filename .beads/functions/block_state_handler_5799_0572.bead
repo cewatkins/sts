@@ -1,0 +1,1 @@
+Purpose: Handles block state transitions and error/status management. Parameters: Block descriptor, status code. Returns: None. Notes: Calls block_error_handler and call_funcptr_update_status.

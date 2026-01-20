@@ -1,0 +1,1 @@
+Purpose: Alternate save for buffer slot state machine. Parameters: Buffer slot pointer. Returns: void. Notes: Alternate save logic. Called by: buffer management routines.

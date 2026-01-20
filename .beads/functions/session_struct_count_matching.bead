@@ -1,0 +1,1 @@
+Purpose: Scans session/user structures, counts entries matching criteria, returns count. Parameters: none. Returns: int (count). Notes: Calls FUN_53b8_0103. No direct references found.

@@ -1,0 +1,1 @@
+Purpose: Handles buffer slot state machine logic (alternate logic). Parameters: Buffer slot pointer, state code. Returns: Result code. Notes: Alternate handler logic. Called by: buffer management routines.

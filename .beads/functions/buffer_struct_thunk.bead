@@ -1,0 +1,1 @@
+Purpose: Thunk function for buffer structure, used in looped calls. Parameters: None. Returns: void. Notes: Single RET instruction. Called by: 5745:0121 (UNCONDITIONAL_JUMP), 5745:00ca (loop).

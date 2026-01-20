@@ -1,0 +1,1 @@
+Purpose: Finalizes session packet processing. Parameters: None. Returns: void. Notes: Cleans up and marks packet as processed. Called by: session_packet_entry.

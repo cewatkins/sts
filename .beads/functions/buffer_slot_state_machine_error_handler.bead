@@ -1,0 +1,1 @@
+Purpose: Handles errors and aborts in buffer slot state machine. Parameters: Buffer slot pointer, error code. Returns: void. Notes: Handles error/abort logic and bad instruction data. Called by: buffer management routines.

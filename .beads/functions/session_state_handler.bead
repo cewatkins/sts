@@ -1,6 +1,1 @@
-
-Purpose: Main session state handler
-Parameters: param_1 (int): Session index
-Returns: void
-Notes: Dispatches to sub-handlers based on session state (0=status_display, 1=dial_status, 4=timer_display, 5=input_process, 10=dial_check, etc.), processes output, displays messages, advances state.
-Called by: 1000:d6da
+Purpose: Handles session state transitions and updates session buffers based on various conditions. Parameters: param_1 (int): Session index or identifier. Returns: void. Notes: Calls session_state_update and session_buffer_copy functions based on state. Called by: unknown (no xrefs found).

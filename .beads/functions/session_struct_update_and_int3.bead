@@ -1,0 +1,1 @@
+Purpose: Sets session/user structure fields, updates another structure, then triggers INT3. Parameters: param_1. Returns: void. Notes: Calls trigger_int3_2. Called by: multiple locations in 45ae:xxxx.

@@ -1,0 +1,1 @@
+Purpose: Updates session packet state. Parameters: Packet pointer, state value. Returns: void. Notes: Called during packet processing to update state. Called by: session_packet_entry and related routines.

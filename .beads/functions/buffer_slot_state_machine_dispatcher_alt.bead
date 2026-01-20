@@ -1,0 +1,1 @@
+Purpose: Alternate dispatcher for buffer slot state machine. Parameters: Buffer slot pointer, input value. Returns: void. Notes: Alternate dispatch path. Called by: buffer management routines.

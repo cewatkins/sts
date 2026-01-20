@@ -1,0 +1,1 @@
+Purpose: Sets buffer memory to a value. Parameters: Buffer pointer, value, length. Returns: void. Notes: Used for buffer initialization. Called by: buffer/session routines.

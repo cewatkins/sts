@@ -1,0 +1,1 @@
+Purpose: Wrapper for buffer_array_initializer. Parameters: None. Returns: void. Notes: Calls buffer_array_initializer. Called by: buffer management routines.

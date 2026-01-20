@@ -1,0 +1,1 @@
+Purpose: Alternate action on buffer slot. Parameters: slot index, buffer pointer. Returns: void. Notes: Alternate handler for slot actions. Called by: buffer/session routines.

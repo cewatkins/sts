@@ -1,0 +1,1 @@
+Purpose: Transforms two buffers, may call buffer_scan_transform_and_abort, then compares them. Returns a value. Parameters: param_1 (char), param_2 (byte *), param_3 (byte *). Returns: uint. Notes: Called by: 35a9:4c5c, 45ae:01ac, 4bb1:2904.

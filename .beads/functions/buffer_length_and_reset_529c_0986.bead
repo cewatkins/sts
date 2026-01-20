@@ -1,0 +1,1 @@
+Purpose: Calculates buffer length using length-prefixed fields, resets buffer if length exceeds 0x7fff. Parameters: param_1 (uint), param_2 (undefined4, buffer pointer). Returns: uint (new length or param_1 if reset). Notes: Used for buffer management. Called by: unknown (no xrefs found).

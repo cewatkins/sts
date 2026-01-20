@@ -1,0 +1,1 @@
+Purpose: Checks a buffer and aborts/handles error if a condition is met. Parameters: param_1 (buffer pointer). Returns: void (does not return on error). Notes: Calls buffer_transfer_and_abort_5799_0b39. Called by: 4b24:06f9, 4b24:0717, 4b24:0735, 4b24:0753, 4b24:0771.

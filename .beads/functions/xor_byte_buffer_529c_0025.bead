@@ -1,0 +1,1 @@
+Purpose: XORs each byte in a buffer with its index, for a length-prefixed buffer. Parameters: param_1 (byte*, buffer). Returns: void. Notes: Used for obfuscation or checksum. Called by: unknown (no xrefs found).

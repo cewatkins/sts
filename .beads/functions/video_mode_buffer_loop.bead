@@ -1,0 +1,1 @@
+Purpose: Loops through video mode buffer. Parameters: int param_1 (loop count). Returns: void. Notes: Calls video_mode_buffer_compare. Called by: 35a9:60c5 (UNCONDITIONAL_CALL)

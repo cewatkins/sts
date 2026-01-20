@@ -1,0 +1,1 @@
+Purpose: Updates buffer with bitwise operations, builds padded string. Parameters: buffer pointer, bit index. Returns: None. Notes: Performs bitwise ops, calls buffer builder. Called by: 1000:7bfb.

@@ -34,32 +34,33 @@ int port_open_from_spec(Port *p, const char *spec)
             snprintf(buf, sizeof(buf), "telnet://%s", spec);
             return port_telnet_open(p, buf);
         }
-    }
+    } 
     if (starts_with(spec, "ddial://"))
     {
-        // Map ddial://host[:port] -> telnet://host:port (default 1978)
-        const char *hp = spec + 8; // strlen("ddial://")
+        // Legacy protocol mapping: ddial://host[:port] -> telnet://host:port (default 1978)
+        // This block can be extended for other legacy protocols.
+        const char *hp = spec + 8; // skip "ddial://"
+        char host[256] = {0};
+        char portbuf[64] = {0};
         const char *colon = strrchr(hp, ':');
-        char host[256];
-        char portbuf[64];
-        if (colon)
-        {
+        if (colon) {
             size_t hlen = (size_t)(colon - hp);
-            if (hlen >= sizeof(host))
-                hlen = sizeof(host) - 1;
+            if (hlen >= sizeof(host)) hlen = sizeof(host) - 1;
             memcpy(host, hp, hlen);
             host[hlen] = '\0';
-            snprintf(portbuf, sizeof(portbuf), "%s", colon + 1);
-            if (portbuf[0] == '\0')
+            if (*(colon + 1)) {
+                snprintf(portbuf, sizeof(portbuf), "%s", colon + 1);
+            } else {
                 snprintf(portbuf, sizeof(portbuf), "%d", 1978);
-        }
-        else
-        {
+            }
+        } else {
             snprintf(host, sizeof(host), "%s", hp);
             snprintf(portbuf, sizeof(portbuf), "%d", 1978);
         }
+        // Compose telnet spec for legacy protocol interop
         char telnetSpec[512];
         snprintf(telnetSpec, sizeof(telnetSpec), "telnet://%s:%s", host, portbuf);
+        // Future: set legacy-specific options here if needed
         return port_telnet_open(p, telnetSpec);
     }
     if (starts_with(spec, "telnet://"))

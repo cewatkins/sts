@@ -1,0 +1,1 @@
+Purpose: Executes an INT3 (software breakpoint/trap) for debugging or abort. Parameters: none. Returns: void. Notes: Used for debugging or abort. Called by: 35a9:725e.

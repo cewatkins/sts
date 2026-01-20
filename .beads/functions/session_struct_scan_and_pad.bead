@@ -1,0 +1,1 @@
+Purpose: Scans session/user structure, builds/pads buffer, may call copy_len_prefixed, buffer_transfer_and_abort_5799_0b39. Parameters: param_1, param_2, param_3. Returns: void. Notes: Called by: 45ae:1614.

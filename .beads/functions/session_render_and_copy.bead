@@ -1,0 +1,1 @@
+Purpose: Renders session data and copies length-prefixed buffer. Parameters: Data pointers, counters. Returns: None (does not return). Notes: Calls cmd_render_or_abort and copy_len_prefixed. Called by: session routines.

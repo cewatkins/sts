@@ -1,0 +1,1 @@
+Purpose: Updates session/port control registers, sets or clears flags based on state. Parameters: param_1 (int, session index). Returns: None. Notes: Writes to control registers depending on session state.

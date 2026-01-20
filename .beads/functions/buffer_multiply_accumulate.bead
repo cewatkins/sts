@@ -1,0 +1,1 @@
+Purpose: Performs buffer multiply-accumulate operation, likely for cryptographic or data transformation. Parameters: buffer1, buffer2, output buffer. Returns: void. Notes: Used in buffer state machine. Called by: buffer_state_machine (4549:028d).

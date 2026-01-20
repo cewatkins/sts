@@ -1,0 +1,1 @@
+Purpose: Computes difference between two DOS datetimes and adjusts result. Parameters: param_1, param_2, param_3, param_4. Returns: int (adjusted difference). Notes: Calls decode_dos_datetime_and_calc, decode_dos_datetime_struct_5772_0158, FUN_5799_0a89. Called by: 35a9:39cc, 3f3c:0df7.

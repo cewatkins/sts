@@ -1,0 +1,1 @@
+Purpose: Copies memory (far pointers). Parameters: int param_1, undefined1 *param_2, undefined1 *param_3. Returns: void. Notes: Far pointer memcpy. Called by: many (see xrefs)

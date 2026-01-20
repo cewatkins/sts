@@ -1,0 +1,1 @@
+Purpose: Processes session packet, performs substring and buffer copy. Parameters: Packet pointers, counters. Returns: None (does not return). Notes: Calls lpstr_substr and copy_len_prefixed. Called by: session routines.

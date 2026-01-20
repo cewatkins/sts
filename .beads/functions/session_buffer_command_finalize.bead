@@ -1,0 +1,1 @@
+Purpose: Finalizes session buffer command processing. Parameters: Buffer pointer, command value. Returns: void. Notes: Cleans up and advances state. Called by: session_buffer_command_handler and related routines.

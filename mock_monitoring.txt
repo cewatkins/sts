@@ -1,0 +1,3 @@
+Mock DataDog API Key: abc123def456
+Mock Sentry DSN: https://abc123@sentry.io/123456
+Mock CloudWatch Log Group: sts-bbs-logs

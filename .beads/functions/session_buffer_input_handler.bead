@@ -1,0 +1,1 @@
+Purpose: Handles input for session buffer, processes commands and updates state. Parameters: Buffer pointer, input value. Returns: void. Notes: Handles multiple input cases and error conditions. Called by: session_buffer_check_and_reset.

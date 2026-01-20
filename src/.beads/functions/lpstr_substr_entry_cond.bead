@@ -1,0 +1,1 @@
+Purpose: Conditional entry for substring extraction. Parameters: int param_1, int param_2, undefined4 param_3. Returns: void. Notes: Calls lpstr_substr if param_1 > 0. Called by: many (see xrefs)

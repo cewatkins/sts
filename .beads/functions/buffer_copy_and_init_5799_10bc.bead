@@ -1,0 +1,1 @@
+Purpose: Copies a string (max 0x4F bytes) into a buffer, initializes header fields, and zeroes out the rest. Parameters: byte* src, buffer* dest. Returns: None. Notes: Used for buffer setup and string copy.

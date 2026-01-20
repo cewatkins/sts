@@ -1,0 +1,1 @@
+Purpose: Finalizes buffer slot state machine operations (alternate logic). Parameters: Buffer slot pointer. Returns: void. Notes: Alternate finalize logic. Called by: buffer management routines.

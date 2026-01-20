@@ -1,0 +1,1 @@
+Purpose: Reads a key from BIOS (INT 16h) for session input. Parameters: None. Returns: word (key code). Notes: Used for low-level keyboard polling. Called by: session input routines.

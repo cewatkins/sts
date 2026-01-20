@@ -1,0 +1,1 @@
+Purpose: Transfers a buffer, copying bytes from source to destination, then aborts. Parameters: byte* src, byte* dest. Returns: None. Notes: Used for buffer operations that do not return, often called after buffer_memset_5799_1382.

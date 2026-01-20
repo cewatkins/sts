@@ -1,0 +1,1 @@
+Purpose: Handles session hardware service loop: reads/writes data, manages buffers, and processes device state. Parameters: None. Returns: None. Notes: Manages input/output, buffer pointers, and device state transitions. Called by: session_hw_check1, session_hw_check2.

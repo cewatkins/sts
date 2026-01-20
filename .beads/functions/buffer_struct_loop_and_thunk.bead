@@ -1,0 +1,1 @@
+Purpose: Performs looped calls to thunks and external functions, likely for buffer processing. Parameters: None explicit (uses stack/regs). Returns: void. Notes: Calls thunk_FUN_5745_0124, func_0x000ffff0, func_0x000c0000, func_0x000c8000. Called by: 5745:0083 (UNCONDITIONAL_CALL).

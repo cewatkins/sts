@@ -1,0 +1,1 @@
+Purpose: Exit/cleanup for buffer slot state machine. Parameters: Buffer slot pointer. Returns: void. Notes: Cleans up state machine context. Called by: buffer management routines.

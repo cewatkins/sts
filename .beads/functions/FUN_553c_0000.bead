@@ -1,0 +1,5 @@
+Purpose: Scans and mutates a byte buffer using a lookup table and stateful counters.
+Parameters: param_1 (int): threshold value; param_2 (byte*): buffer to process.
+Returns: int (max counter value found).
+Notes: For each byte, converts to uppercase, checks against table, updates counters, and may mutate buffer bytes to 0x2A if threshold met. Used by protocol handlers.
+Called by: 4bb1:2ada, 32ff:07dd

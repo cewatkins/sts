@@ -1,0 +1,1 @@
+Purpose: Decodes DOS datetime structure and performs date calculations. Parameters: param_1, param_2. Returns: uint32 (date calculation result). Notes: Calls decode_dos_datetime_struct_5772_0158. Called by: 4b24:031e, 4b24:032a, 499f:0d58, 499f:0d79, 4b24:018e, 3cd3:0b47, 22b8:4c6f, 22b8:4c83, 22b8:4d37, 22b8:4d46.

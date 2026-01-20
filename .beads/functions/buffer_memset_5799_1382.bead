@@ -1,0 +1,1 @@
+Purpose: Fills a buffer with a given byte value. Parameters: buffer* buf, value, size. Returns: None. Notes: Used for buffer initialization.

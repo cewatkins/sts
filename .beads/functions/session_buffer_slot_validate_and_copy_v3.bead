@@ -1,0 +1,1 @@
+Purpose: Validates session buffer slot, processes if conditions met, then copies buffer. Parameters: int param_1 (session index). Returns: void. Notes: Called by: 1000:4bb9, 1000:4bd4, 1000:4e32.

@@ -1,0 +1,1 @@
+Purpose: No-op function for buffer structure. Parameters: None. Returns: void. Notes: Only pops and pushes BX, then returns. Called by: 5745:00a0 (UNCONDITIONAL_CALL).

@@ -1,0 +1,1 @@
+Purpose: Handles block error/status codes and updates structure state. Parameters: Block descriptor, error code. Returns: None. Notes: Calls call_funcptr_update_status.

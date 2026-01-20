@@ -1,0 +1,1 @@
+Purpose: Handles buffer interrupt/fault (INT3). Parameters: none. Returns: void. Notes: Used for error/interrupt handling. Called by: buffer/session routines.

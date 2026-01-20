@@ -1,0 +1,1 @@
+Purpose: Returns (param_1 & 0x70) >> 4. Parameters: param_1 (byte). Returns: byte. Notes: Called by many locations.

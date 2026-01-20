@@ -1,0 +1,1 @@
+Purpose: Checks and handles video mode scrolling. Parameters: None. Returns: void. Notes: Calls video interrupt if scroll needed. Called by: 56e3:04ca, 56e3:0532, 56e3:055a (UNCONDITIONAL_CALL)

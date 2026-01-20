@@ -1,0 +1,1 @@
+Purpose: Handles video mode keyboard status. Parameters: None. Returns: void. Notes: Checks and updates keyboard status, calls video_mode_keyboard_handler. Called by: 56e3:03ae (UNCONDITIONAL_CALL)

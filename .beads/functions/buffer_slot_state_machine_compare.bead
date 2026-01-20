@@ -1,0 +1,1 @@
+Purpose: Compares buffer slot state machine to a value. Parameters: Buffer slot pointer, value to compare. Returns: 1 if equal, 0 otherwise. Notes: Used for state machine validation. Called by: buffer management routines.

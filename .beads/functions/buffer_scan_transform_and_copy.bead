@@ -1,0 +1,1 @@
+Purpose: Scans and transforms buffer, performs checks and cleanups, then copies buffer. Parameters: param_1, param_2, param_3. Returns: void. Notes: Calls buffer_transfer_and_abort_5799_0b39, copy_len_prefixed, FUN_5799_* routines. Called by: 35a9:4ba9, 22b8:1250, 22b8:6092, 45ae:00c3, 45ae:00d5.

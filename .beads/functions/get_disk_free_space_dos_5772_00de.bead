@@ -1,0 +1,1 @@
+Purpose: Get disk free space using DOS INT 21h, function 36h. Parameters: None explicit. Returns: long (total space). Notes: Multiplies results for total space.

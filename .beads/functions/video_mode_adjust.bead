@@ -1,0 +1,1 @@
+Purpose: Adjusts video mode and related flags. Parameters: None. Returns: None. Notes: Modifies video mode, sets flags, calls video interrupts. Called by: 56e3:003e, 56e3:0171 (UNCONDITIONAL_CALL)

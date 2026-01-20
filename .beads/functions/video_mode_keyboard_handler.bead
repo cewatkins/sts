@@ -1,0 +1,1 @@
+Purpose: Handles keyboard input and video mode transitions. Parameters: None. Returns: None. Notes: Handles keyboard interrupts, calls video routines, updates state. Called by: 56e3:032b, 56e3:0468 (UNCONDITIONAL_CALL)

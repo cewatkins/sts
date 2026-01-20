@@ -1,0 +1,1 @@
+Purpose: Shifts buffer bits left. Parameters: None. Returns: void. Notes: Bitwise shift, used in buffer math. Called by: many (see xrefs)

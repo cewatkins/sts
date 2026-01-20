@@ -1,0 +1,1 @@
+Purpose: Copies data buffers for a session, with conditional logic for different buffer sources. Parameters: param_1 (pointer), param_2 (int, session index). Returns: None. Notes: Handles buffer copying and may call other copy helpers.

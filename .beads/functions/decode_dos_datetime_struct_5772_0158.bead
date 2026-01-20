@@ -1,0 +1,1 @@
+Purpose: Decode packed DOS date/time fields into struct. Parameters: Output struct pointer, packed date, packed time. Returns: None. Notes: Decodes to struct fields.

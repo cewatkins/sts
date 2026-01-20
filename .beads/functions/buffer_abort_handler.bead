@@ -1,0 +1,1 @@
+Purpose: Handles buffer abort/cleanup. Parameters: Buffer pointer. Returns: void. Notes: Non-returning abort handler. Called by: buffer/session routines.

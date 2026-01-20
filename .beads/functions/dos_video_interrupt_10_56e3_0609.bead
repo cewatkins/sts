@@ -1,0 +1,1 @@
+Purpose: Calls DOS video interrupt 0x10. Parameters: None. Returns: None. Notes: Used for video services, called via thunk chain. Pattern: DOS interrupt invocation.

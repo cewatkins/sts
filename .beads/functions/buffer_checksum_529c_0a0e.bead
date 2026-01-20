@@ -1,0 +1,1 @@
+Purpose: Computes a checksum over a buffer using length-prefixed fields. Parameters: param_1 (undefined4, buffer pointer). Returns: undefined2 (checksum). Notes: Used for buffer integrity checks. Called by: unknown (no xrefs found).

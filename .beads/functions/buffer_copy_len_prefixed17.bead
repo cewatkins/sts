@@ -1,0 +1,1 @@
+Purpose: Wrapper for copy_len_prefixed, uses local buffer and param_1. Parameters: param_1. Returns: void. Notes: Called by: 4fc8:0b7f, 4fc8:09be, 4fc8:09c7, 4fc8:09cf.

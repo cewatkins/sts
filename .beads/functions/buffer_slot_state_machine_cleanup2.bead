@@ -1,0 +1,1 @@
+Purpose: Cleans up buffer slot state machine resources (alternate logic). Parameters: Buffer slot pointer. Returns: void. Notes: Alternate cleanup logic. Called by: buffer management routines.

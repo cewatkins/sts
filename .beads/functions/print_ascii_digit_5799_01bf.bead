@@ -1,0 +1,1 @@
+Purpose: Converts a value to ASCII digit, prints it, returns result. Parameters: Value to print. Returns: Resulting value. Notes: Used for digit output.

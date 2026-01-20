@@ -1,0 +1,1 @@
+Purpose: Thunk for session state machine, jumps to FUN_35a9_7236. Parameters: None. Returns: void. Notes: Used for far call indirection. Called by: multiple locations (see xrefs).

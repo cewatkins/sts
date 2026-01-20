@@ -1,0 +1,1 @@
+Purpose: Peeks at the next byte in the session buffer/stream. Parameters: None (uses DI for buffer context). Returns: byte (next value) or 0xFFFF if empty. Notes: Does not advance pointer; handles buffer state. Called by: session read routines.

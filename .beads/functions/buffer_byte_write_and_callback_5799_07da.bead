@@ -1,0 +1,1 @@
+Purpose: Writes a byte to buffer, updates index, calls callback if at end. Parameters: buffer* buf, index, value. Returns: updated index. Notes: Invokes callback via function pointer.

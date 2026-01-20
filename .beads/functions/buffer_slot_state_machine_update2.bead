@@ -1,0 +1,1 @@
+Purpose: Updates buffer slot state machine with alternate logic. Parameters: Buffer slot pointer, new state. Returns: void. Notes: Alternate update logic. Called by: buffer management routines.

@@ -1,0 +1,1 @@
+Purpose: Stack/parameter bridge thunk. Parameters: None. Returns: None. Notes: Handles globals, error handling, and string iteration. Called by: 5799:0251, 0b0f, 026b, 00dd, 04b4, 04dc, 04f2.

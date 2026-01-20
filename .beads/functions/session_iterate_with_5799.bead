@@ -1,0 +1,1 @@
+Purpose: Iterates and processes with multiple FUN_5799_xxxx calls (strong linkage to 5799 region). Parameters: None explicit. Returns: int (count of successful iterations). Notes: Used for session or buffer processing. Linkage: Strong linkage to 5799 region.

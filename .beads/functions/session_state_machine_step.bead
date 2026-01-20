@@ -1,0 +1,1 @@
+Purpose: Handles a step in the session state machine, performs arithmetic and buffer operations. Parameters: None explicit (uses stack/regs). Returns: void. Notes: Calls session_buffer_copy_50b9_0693, FUN_5799_0c69, copy_len_prefixed. Called by: multiple locations (see xrefs).

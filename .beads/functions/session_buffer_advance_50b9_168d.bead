@@ -1,0 +1,1 @@
+Purpose: Advances the session buffer/stream pointer. Parameters: None (uses DI for buffer context). Returns: void. Notes: Updates buffer state, handles end-of-buffer, and resets as needed. Called by: session read routines.

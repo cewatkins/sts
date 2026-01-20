@@ -1,0 +1,1 @@
+Purpose: Scans and masks buffer bytes, then calls buffer_finalize. Parameters: none. Returns: void. Notes: Calls FUN_4f78_043c. Called by: 3f3c:2812.

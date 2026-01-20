@@ -1,0 +1,1 @@
+Purpose: No-op session buffer function; returns immediately. Parameters: none. Returns: void. Notes: Called by multiple session buffer handlers. Called by: 45ae:2a04, 45ae:2a40, 45ae:2a5f, 45ae:2a13, 45ae:2a22, 45ae:2a31, 45ae:30a0, 45ae:3576.

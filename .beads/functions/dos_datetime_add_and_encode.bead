@@ -1,0 +1,1 @@
+Purpose: Adds to DOS datetime, encodes result, and updates global state. Parameters: param_1 (uint), param_2, param_3. Returns: long (resulting datetime). Notes: Calls decode_dos_datetime_and_calc, encode_dos_datetime_struct_5772_019c, FUN_5799_0aa4, FUN_5799_0a89. Called by: 3cd3:0baa, 3cd3:0c7a.

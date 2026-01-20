@@ -1,0 +1,1 @@
+Purpose: Alternate update and copy for buffer slot. Parameters: Buffer slot pointer, value, code. Returns: void. Notes: Non-returning update/copy helper. Called by: buffer/session routines.

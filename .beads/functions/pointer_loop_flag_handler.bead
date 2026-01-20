@@ -1,0 +1,1 @@
+Purpose: Complex loop, checks and updates pointers, calls deref_param16_5772_000b, handles flags. Parameters: param_1 (int). Returns: void. Notes: Called by: 1000:dcd8.

@@ -1,0 +1,1 @@
+Purpose: Prints a string to the session output, handling special characters and screen updates. Parameters: param_1 (char*): String to print. Returns: None. Notes: Handles bell, carriage return, line feed, and screen scroll. Called by: session routines.

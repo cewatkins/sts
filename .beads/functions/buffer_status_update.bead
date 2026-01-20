@@ -1,0 +1,1 @@
+Purpose: Updates buffer status and handles special cases. Parameters: param_1 (undefined4): Buffer pointer. Returns: None. Notes: Updates buffer fields, handles status transitions, may abort. Called by: 55e3:0972, 55e3:0ae5, 55e3:0678, 55e3:080e (UNCONDITIONAL_CALL)

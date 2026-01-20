@@ -1,0 +1,1 @@
+Purpose: Handles substring and validation logic for buffer slot state machine. Parameters: Buffer slot pointer, substring index. Returns: void. Notes: Used for substring extraction and validation. Called by: buffer management routines.

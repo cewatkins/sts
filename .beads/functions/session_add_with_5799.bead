@@ -1,0 +1,1 @@
+Purpose: Adds value using FUN_5799_0b1e (direct linkage to 5799 region). Parameters: param_1 (uint). Returns: uint. Notes: Direct linkage to 5799 region.

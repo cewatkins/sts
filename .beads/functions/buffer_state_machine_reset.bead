@@ -1,0 +1,1 @@
+Purpose: Resets buffer state machine to initial state. Parameters: None explicit (uses stack/regs). Returns: void. Notes: Resets pointers and state. Called by: unknown (no xrefs found).

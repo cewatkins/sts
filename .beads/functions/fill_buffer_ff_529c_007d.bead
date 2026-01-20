@@ -1,0 +1,1 @@
+Purpose: Fills a buffer with 0xFF from the end of a length-prefixed region up to a specified length. Parameters: param_1 (int, length), param_2 (byte*, buffer). Returns: void. Notes: Used for buffer initialization or clearing. Called by: unknown (no xrefs found).

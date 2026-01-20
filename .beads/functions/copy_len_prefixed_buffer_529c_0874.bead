@@ -1,0 +1,1 @@
+Purpose: Copies a length-prefixed buffer to a destination using copy_len_prefixed. Parameters: param_1 (undefined2), param_2 (undefined4, destination). Returns: Does not return. Notes: Used for buffer transfer or abort. Called by: unknown (no xrefs found).

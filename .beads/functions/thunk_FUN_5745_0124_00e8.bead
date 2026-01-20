@@ -1,0 +1,1 @@
+Purpose: Thunk for FUN_5745_0124. Parameters: None. Returns: None. Notes: Used for near call indirection. Called by: 5745:00d9, 00e6.

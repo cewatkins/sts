@@ -1,0 +1,1 @@
+Purpose: Resets session packet state. Parameters: None. Returns: void. Notes: Clears packet buffers and flags. Called by: session_packet_init.

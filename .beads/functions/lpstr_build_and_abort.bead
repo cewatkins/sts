@@ -1,0 +1,1 @@
+Purpose: Builds length-prefixed string and aborts. Parameters: param_1 (undefined2): Unused. param_2 (int): Source value. Returns: None (subroutine does not return). Notes: Calls lpstr_build_with_padding, then buffer_transfer_and_abort. Called by: 3cd3:02ef, 3cd3:03af, 32ff:0b76, 499f:1407 (UNCONDITIONAL_CALL)

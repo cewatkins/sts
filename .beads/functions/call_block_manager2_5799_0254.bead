@@ -1,0 +1,1 @@
+Purpose: Calls FUN_5799_03d3, conditionally calls thunk_stack_bridge_5799_00e2. Parameters: None explicit. Returns: None. Notes: Used for block management or allocation.

@@ -1,0 +1,1 @@
+Purpose: Thunk that jumps to FUN_35a9_7236 for session state machine (far call indirection). Parameters: none. Returns: void. Notes: Indirection for session state machine. Called by: 1000:81cc, 1000:839d.

@@ -1,0 +1,1 @@
+Purpose: Performs a single step in the session packet state machine. Parameters: Packet pointer, step value. Returns: void. Notes: Advances state machine and updates packet. Called by: session_packet_state_machine.

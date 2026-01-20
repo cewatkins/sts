@@ -1,0 +1,1 @@
+Purpose: Thunk for FUN_56e3_0609. Parameters: None. Returns: None. Notes: Sets AH=3, BH=0 before jump. Called by: 56e3:023f, 024b, 0481, 01da, 01f7.

@@ -1,0 +1,1 @@
+Purpose: Checks buffer status and alternate magic value, sets status field. Parameters: buffer* buf. Returns: None. Notes: Sets status to 0x69 if alternate magic not matched.

@@ -1,0 +1,1 @@
+Purpose: Checks param_1 against a list, calls FUN_53b8_0000, returns 1 or 0. Parameters: param_1 (int). Returns: int. Notes: Called by: 22b8:0761, 22b8:0875.

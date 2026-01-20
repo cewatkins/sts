@@ -1,0 +1,1 @@
+Purpose: Extracts substring from session buffer using lpstr_substr. Parameters: int param_1 (session index). Returns: void. Notes: Used for buffer parsing or validation. Called by: 45ae:16d2.

@@ -1,0 +1,1 @@
+Purpose: Branch handler for session state update logic. Parameters: None explicit (uses stack/regs). Returns: void. Notes: Calls session_state_update if conditions met. Called by: unknown (no xrefs found).

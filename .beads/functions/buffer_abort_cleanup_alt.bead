@@ -1,0 +1,1 @@
+Purpose: Alternate buffer abort/cleanup routine using FUN_5799_0bc6. Parameters: none. Returns: void. Notes: Similar to buffer_abort_cleanup. Called by: none found.

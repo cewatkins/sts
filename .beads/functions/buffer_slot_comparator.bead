@@ -1,0 +1,1 @@
+Purpose: Compares and marks buffer slots. Parameters: none. Returns: void. Notes: Nested loops, slot validation, calls buffer_slot_action. Called by: buffer/session routines.

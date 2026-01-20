@@ -1,0 +1,1 @@
+Purpose: Performs action on session buffer slot if valid; supports multiple callers. Parameters: param_1, param_2, param_3. Returns: void. Notes: Calls buffer_slot_calculate_and_validate, FUN_55e3_0a6c. Called by: 22b8:a026, 22b8:a0c0, 22b8:a20a, 22b8:a291, 22b8:a363, 22b8:a438, 22b8:a532, 22b8:a5cd, 22b8:a183.

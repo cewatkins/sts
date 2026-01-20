@@ -1,0 +1,1 @@
+Purpose: Validates buffer slot state machine conditions. Parameters: Buffer slot pointer, validation code. Returns: void. Notes: Performs validation and triggers error/abort if needed. Called by: buffer management routines.

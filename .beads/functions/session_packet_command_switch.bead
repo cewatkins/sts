@@ -1,0 +1,1 @@
+Purpose: Switches session packet command state and handles special cases. Parameters: Packet pointer, command value. Returns: void. Notes: Handles copy, abort, and state reset. Called by: session_packet_command_main and related routines.

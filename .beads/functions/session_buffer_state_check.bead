@@ -1,0 +1,1 @@
+Purpose: Checks and updates session buffer state, recurses as needed. Parameters: session id (from stack). Returns: void. Notes: Calls FUN_35a9_5608. Called by: 35a9:562b (UNCONDITIONAL_CALL).

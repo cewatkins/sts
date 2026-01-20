@@ -1,0 +1,1 @@
+Purpose: Updates session buffer flag and copies buffer. Parameters: int param_1 (session index). Returns: void. Notes: Sets flag from 0xad4c and copies buffer. Called by: none found.

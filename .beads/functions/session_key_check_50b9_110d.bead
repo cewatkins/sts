@@ -1,0 +1,1 @@
+Purpose: Checks keyboard or device state for session; returns status code. Parameters: param_1 (int): Device or session index. Returns: word (status code). Notes: Uses BIOS interrupt or memory check. Called by: session routines.

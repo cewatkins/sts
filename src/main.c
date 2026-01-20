@@ -3,6 +3,9 @@
 #include "include/ports.h"
 #include "include/protocol.h"
 #include "include/routines.h"
+#include "bbs_core.h"
+#include "bbs_commands.h"
+#include "bbs_server.h"
 #include <stdio.h>
 #include <string.h>
 #include <strings.h>
@@ -256,27 +259,35 @@ static int should_filter_system(const char *s)
 int main(void)
 {
     int client_mode = 0;
+    int bbs_server_mode = 0;
     const char *env_client = getenv("STS_CLIENT");
+    const char *env_server = getenv("STS_BBS_SERVER");
     const char *env_port = getenv("STS_PORT");
     if ((env_client && env_client[0] == '1') || (env_port && (strncmp(env_port, "telnet://", 9) == 0 || strncmp(env_port, "tcp://", 6) == 0 || strncmp(env_port, "ddial://", 8) == 0)))
         client_mode = 1;
+    if (env_server && env_server[0] == '1')
+        bbs_server_mode = 1;
+
+    fprintf(stderr, "[main] bbs_server_mode=%d, env_server='%s'\n", bbs_server_mode, env_server ? env_server : "NULL");
 
     const char *spec_env = getenv("STS_PORT");
     char current_spec[512];
-    if (spec_env && spec_env[0])
+    if (spec_env && spec_env[0]) {
         strncpy(current_spec, spec_env, sizeof(current_spec) - 1);
         current_spec[sizeof(current_spec) - 1] = '\0';
-    else
+    } else {
         strncpy(current_spec, "stdio", sizeof(current_spec) - 1);
         current_spec[sizeof(current_spec) - 1] = '\0';
+    }
     // Load round-robin port list
     port_list_load_from_env();
     if ((!spec_env || !spec_env[0]) && g_port_count > 0)
     {
         const char *ps = port_list_current();
-        if (ps)
+        if (ps) {
             strncpy(current_spec, ps, sizeof(current_spec) - 1);
             current_spec[sizeof(current_spec) - 1] = '\0';
+        }
     }
     // Load links list at startup if provided
     const char *links_path = getenv("STS_LINKS");
@@ -343,6 +354,35 @@ int main(void)
             fprintf(stderr, "Failed to open port from spec '%s', falling back to stdio\n", current_spec);
             port_stdio_open(&port, NULL);
         }
+    }
+
+    // BBS Server Mode
+    if (bbs_server_mode) {
+        fprintf(stderr, "[bbs] Entering BBS server mode\n");
+        fprintf(stderr, "[bbs] Starting multi-protocol BBS server mode\n");
+
+        // Get port from environment or use default
+        const char *port_str = getenv("STS_BBS_PORT");
+        int port = port_str ? atoi(port_str) : 8888;
+
+        // Get default protocol from environment
+        const char *proto_str = getenv("STS_DEFAULT_PROTOCOL");
+        ProtocolType default_proto = PROTOCOL_RAW_TCP;
+        if (proto_str) {
+            if (strcasecmp(proto_str, "telnet") == 0) default_proto = PROTOCOL_TELNET;
+            else if (strcasecmp(proto_str, "websocket") == 0) default_proto = PROTOCOL_WEBSOCKET;
+            else if (strcasecmp(proto_str, "defacto") == 0) default_proto = PROTOCOL_DEFACTO;
+            else if (strcasecmp(proto_str, "trifecta") == 0) default_proto = PROTOCOL_TRIFECTA;
+        }
+
+        if (!bbs_server_init(port, default_proto)) {
+            fprintf(stderr, "[bbs] Failed to initialize BBS server\n");
+            return 1;
+        }
+
+        bbs_server_run();
+        bbs_server_cleanup();
+        return 0;
     }
 
     // Demos suppressed in client mode
@@ -702,7 +742,7 @@ int main(void)
                     if (strcmp(inbuf, "/help") == 0)
                     {
                         fprintf(stderr, "Commands: /connect <spec> | /reconnect | /links | /link <index> | /loadlinks <path> | /file <path> | /proto on|off | /quit | /exit\n");
-                        fprintf(stderr, "Spec examples: telnet://host:port | ddial://host[:port] | host:port | stdio\n");
+                        fprintf(stderr, "Spec examples: telnet://host:port | tcp://host:port | host:port | stdio\n");
                         continue;
                     }
                     fprintf(stderr, "[interactive] unknown command: %s\n", inbuf);

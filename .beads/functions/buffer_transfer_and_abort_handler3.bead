@@ -1,0 +1,1 @@
+Purpose: Handles buffer transfer and abort (second alternate). Parameters: Buffer pointer, code. Returns: void. Notes: Non-returning transfer/abort handler. Called by: buffer/session routines.

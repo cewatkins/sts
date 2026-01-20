@@ -1,0 +1,1 @@
+Purpose: Initializes and resets fields in a port structure, then calls FUN_55e3_094f for further setup. Parameters: None (uses stack/regs for context). Returns: void. Notes: Used for port or device initialization. Called by: unknown (no xrefs found).

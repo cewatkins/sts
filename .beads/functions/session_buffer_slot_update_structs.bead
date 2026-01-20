@@ -1,0 +1,1 @@
+Purpose: Updates buffer slot and related structures after validation. Parameters: param_1, param_2, param_3, param_4. Returns: void. Notes: Calls buffer_slot_calculate_and_validate, updates multiple struct fields. Called by: 35a9:3e4d, 35a9:3ed9, 35a9:490d, 35a9:4947, 35a9:483f, 35a9:4d48.

@@ -1,0 +1,1 @@
+Purpose: Sets buffer flag at 0x210a. Parameters: None. Returns: None. Notes: Sets flag to 1. Called by: (no references found)

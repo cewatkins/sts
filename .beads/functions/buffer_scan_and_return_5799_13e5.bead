@@ -1,0 +1,1 @@
+Purpose: Calls buffer_scan_and_process_5799_13ec and returns a value. Parameters: buffer* buf. Returns: int. Notes: Used for buffer scanning and value return.

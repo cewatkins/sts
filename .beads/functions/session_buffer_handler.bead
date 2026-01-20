@@ -1,0 +1,1 @@
+Purpose: Handles session buffer update. Parameters: session pointer, buffer index. Returns: None. Notes: Calls buffer update function. Called by: 35a9:2a16.

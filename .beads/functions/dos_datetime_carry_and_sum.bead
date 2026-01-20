@@ -1,0 +1,1 @@
+Purpose: Performs carry and sum operations on DOS datetime values. Parameters: param_1 (int), param_2 (uint), param_3 (uint). Returns: uint32 (result). Notes: Calls FUN_5799_0a89. Called by: 22b8:14f3, 22b8:1607, 22b8:1733.

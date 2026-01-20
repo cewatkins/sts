@@ -1,0 +1,1 @@
+Purpose: Allocates and initializes buffer structure, sets fields, returns pointer. Parameters: none. Returns: pointer. Notes: Calls call_block_manager_5799_023f, buffer_memset_5799_1382, FUN_5799_0917. Called by: 1000:cd79, 1000:cd89.

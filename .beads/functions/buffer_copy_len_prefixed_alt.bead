@@ -1,0 +1,1 @@
+Purpose: Alternate entry for copying a length-prefixed buffer. Parameters: Source pointer, destination pointer. Returns: void. Notes: Calls copy_len_prefixed. Called by: buffer management routines.

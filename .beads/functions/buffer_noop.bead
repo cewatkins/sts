@@ -1,0 +1,1 @@
+Purpose: No-op buffer routine. Parameters: None. Returns: void. Notes: Used as a placeholder or return. Called by: buffer/session routines.

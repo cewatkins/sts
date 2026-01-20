@@ -1,0 +1,1 @@
+Purpose: Writes CR/LF to buffer, updates index, calls status update. Parameters: buffer* buf, index. Returns: None. Notes: Used for buffer writing and status update.

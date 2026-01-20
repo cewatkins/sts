@@ -1,0 +1,1 @@
+Purpose: Alternate handler for session buffer slot validation and conditional copy/abort logic. Parameters: int param_1 (session index). Returns: void. Notes: Similar to session_buffer_slot_validate_and_copy. Called by: none found.

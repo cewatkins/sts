@@ -1,0 +1,1 @@
+Purpose: Updates and writes to buffer structure, sets fields and calls external routines. Parameters: None explicit (uses stack/regs). Returns: void. Notes: Writes to ES:DI, updates fields, and calls external routines. Called by: unknown (no xrefs found).

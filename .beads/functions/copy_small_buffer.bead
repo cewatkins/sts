@@ -1,0 +1,1 @@
+Purpose: Copies a small buffer of fixed length. Parameters: Source pointer, destination pointer, segment. Returns: None (does not return). Notes: Calls copy_len_prefixed with length 6. Called by: buffer management routines.

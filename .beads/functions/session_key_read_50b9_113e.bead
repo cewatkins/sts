@@ -1,0 +1,1 @@
+Purpose: Reads a key or device input for session; updates state and returns value. Parameters: param_1 (int): Device or session index. Returns: word (key value or error code). Notes: Handles BIOS calls and updates buffer state. Called by: session routines.

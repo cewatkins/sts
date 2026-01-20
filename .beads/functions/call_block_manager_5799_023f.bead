@@ -1,0 +1,1 @@
+Purpose: Calls block_manager_5799_0308, conditionally calls thunk_stack_bridge_5799_00e2. Parameters: None explicit. Returns: None. Notes: Used for block management or allocation.

@@ -1,0 +1,1 @@
+Purpose: Adjusts buffer status and memory. Parameters: param_1 (uint): New status value. param_2 (undefined4): Buffer pointer. Returns: None. Notes: Updates buffer fields, calls buffer_status_update, handles memory set. Called by: 55e3:0b1f, 55e3:0bc0, 55e3:0cc1 (UNCONDITIONAL_CALL)

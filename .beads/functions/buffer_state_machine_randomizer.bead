@@ -1,0 +1,1 @@
+Purpose: Randomizes and validates buffer state machine. Parameters: Buffer pointer, state code. Returns: void. Notes: Handles randomization and validation. Called by: buffer/session routines.

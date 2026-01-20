@@ -1,0 +1,1 @@
+Purpose: Checks buffer field, sets status if not matching expected value. Parameters: buffer* buf. Returns: None. Notes: Used for buffer field validation.

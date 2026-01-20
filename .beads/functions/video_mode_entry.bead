@@ -1,0 +1,1 @@
+Purpose: Handles video mode entry and setup. Parameters: None. Returns: None. Notes: Checks video mode, calls related routines, sets video state, enters infinite loop. Called by: 56e3:0003 (UNCONDITIONAL_CALL)

@@ -1,0 +1,1 @@
+Purpose: Updates BDA port table values, performs arithmetic, and calls helper functions. Parameters: None. Returns: undefined2 (result from FUN_5799_0aa4). Notes: Handles BDA port table arithmetic. Called by: unknown (no xrefs found).

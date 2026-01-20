@@ -1,0 +1,1 @@
+Purpose: Wrapper for copy_len_prefixed with fixed arguments. Parameters: param_1, param_2, param_3. Returns: void. Notes: Calls copy_len_prefixed. Called by: 3f3c:1d08.

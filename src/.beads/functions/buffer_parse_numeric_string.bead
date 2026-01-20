@@ -1,0 +1,1 @@
+Purpose: Parses numeric string for buffer. Parameters: None. Returns: undefined4 (parsed value). Notes: Handles sign, base, and conversion. Called by: 5799:0f98 (UNCONDITIONAL_CALL)

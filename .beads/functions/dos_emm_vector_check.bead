@@ -1,0 +1,1 @@
+Purpose: Checks DOS interrupt vector for EMM/XMM presence. Parameters: None. Returns: undefined2 (status byte). Notes: Reads interrupt vector, checks for EMM/XMM signature, sets local status. Called by: 55e3:0287 (UNCONDITIONAL_CALL)

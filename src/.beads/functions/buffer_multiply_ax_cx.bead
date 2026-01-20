@@ -1,0 +1,1 @@
+Purpose: Multiplies AX and CX registers. Parameters: None. Returns: int (result). Notes: Used in buffer math. Called by: many (see xrefs)

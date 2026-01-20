@@ -1,0 +1,1 @@
+Purpose: Helper for copying buffer with length prefix. Parameters: buffer pointer, length. Returns: void. Notes: Calls copy_len_prefixed. Called by: session routines.

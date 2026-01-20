@@ -1,0 +1,1 @@
+Purpose: If param_1 is zero, calls DOS interrupt and processes buffer; else calls buffer_scan_and_process_5799_13ec. Parameters: int flag, buffer* buf. Returns: None. Notes: Used for buffer processing and copying.

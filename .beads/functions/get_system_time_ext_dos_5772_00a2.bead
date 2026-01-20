@@ -1,0 +1,1 @@
+Purpose: Calls DOS INT 21h, function 2Ch (Get System Time, extended). Parameters: Output pointers for time fields. Returns: None. Notes: Fills output parameters with extended system time.

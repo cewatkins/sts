@@ -1,0 +1,1 @@
+Purpose: Checks session status and updates/copies parameter buffers if needed. Parameters: param_1 (int): Session index. Returns: void. Notes: Calls session_status_check_50b9_03c1, FUN_4bb1_0d14, copy_len_prefixed. Called by: unknown (no xrefs found).

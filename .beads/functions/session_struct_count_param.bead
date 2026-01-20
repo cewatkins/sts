@@ -1,0 +1,1 @@
+Purpose: Counts entries in session/user structure matching param_1, returns count. Parameters: param_1 (int). Returns: int (count). Notes: Calls FUN_53b8_0103. Called by: 45ae:0865.

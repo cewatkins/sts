@@ -1,0 +1,1 @@
+Purpose: Handles abort for buffer slot state machine. Parameters: Buffer slot pointer, abort code. Returns: void. Notes: Non-returning abort handler. Called by: buffer management routines.

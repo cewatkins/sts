@@ -1,0 +1,1 @@
+Purpose: If param_1 in range (0,1000), triggers INT3 and calls FUN_55e3_0a6c. Parameters: param_1 (int). Returns: void. Notes: Called by: 35a9:3b58, 45ae:35cb.

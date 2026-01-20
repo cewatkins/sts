@@ -1,0 +1,1 @@
+Purpose: Performs bit-shifting and difference on buffer. Parameters: none. Returns: void. Notes: Manipulates buffer contents, calls buffer_shift_finalize. Called by: buffer/session routines.

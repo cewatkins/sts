@@ -1,0 +1,1 @@
+Purpose: Calls buffer_multiply_and_status_5799_12b4, may call buffer_field_check_5799_0aa4 if buffer field != 1. Parameters: buffer* buf. Returns: None. Notes: Used for conditional buffer operations.

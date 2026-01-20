@@ -1,0 +1,1 @@
+Purpose: Checks and updates session/buffer parameters, may call copy_len_prefixed, lpstr_build_with_padding, session_param_check_and_branch, buffer_transfer_and_abort_5799_0b39. Parameters: none. Returns: void. Notes: Called by: 3f3c:2db8.

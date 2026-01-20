@@ -1,0 +1,1 @@
+Purpose: Thunk that jumps to update_configuration_indices_after_sort for post-sort config index update. Parameters: none. Returns: void. Notes: Indirection for update_configuration_indices_after_sort. Called by: 1000:109f.

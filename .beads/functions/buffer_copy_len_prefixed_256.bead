@@ -1,0 +1,1 @@
+Purpose: Copies a length-prefixed buffer (256 bytes) using copy_len_prefixed. Parameters: param_1 (segment selector), param_2 (destination pointer). Returns: void. Notes: Subroutine does not return; uses local_102[256]. Called by: 45ae:361a.

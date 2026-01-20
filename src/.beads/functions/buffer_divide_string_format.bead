@@ -1,0 +1,1 @@
+Purpose: Divides and formats string for buffer. Parameters: None. Returns: void. Notes: Handles sign, formats output. Called by: 5799:09ee, 5799:1051 (UNCONDITIONAL_CALL)

@@ -1,0 +1,1 @@
+Purpose: Finalizes session state transition, checks completion and calls next handler. Parameters: Buffer pointer, state value. Returns: void. Notes: Calls session_state_transition_handler and related routines. Called by: session_state_transition_handler.

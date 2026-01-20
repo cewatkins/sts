@@ -1,0 +1,1 @@
+Purpose: If buffer field matches, calls DOS interrupts; else sets status. Parameters: buffer* buf, value. Returns: None. Notes: Used for buffer math and DOS interaction.

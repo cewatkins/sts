@@ -1,0 +1,1 @@
+Purpose: Sums buffer contents and copies with length prefix. Parameters: buffer pointer. Returns: void. Notes: Calls copy_len_prefixed. Called by: buffer/session routines.

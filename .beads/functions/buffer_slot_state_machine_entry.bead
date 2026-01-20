@@ -1,0 +1,1 @@
+Purpose: Entry point for buffer slot state machine. Parameters: Buffer slot pointer. Returns: void. Notes: Initializes state machine. Called by: buffer management routines.

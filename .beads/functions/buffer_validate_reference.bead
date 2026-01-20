@@ -1,0 +1,1 @@
+Purpose: Validates buffer against reference. Parameters: buffer pointer. Returns: 1 if valid, 0 otherwise. Notes: Compares buffer to reference data. Called by: buffer_state_machine (4549:028d).

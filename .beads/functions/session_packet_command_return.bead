@@ -1,0 +1,1 @@
+Purpose: Return stub for session packet command flow. Parameters: None. Returns: void. Notes: Used as a control flow endpoint. Called by: multiple session packet command routines.

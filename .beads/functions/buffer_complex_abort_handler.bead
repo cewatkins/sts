@@ -1,0 +1,1 @@
+Purpose: Handles buffer abort if values differ. Parameters: None. Returns: None (subroutine does not return). Notes: Compares two buffer offsets, calls buffer_complex_abort_handler or copy_len_prefixed. Called by: 5596:03f5, 5596:043a, 5596:042a, 5596:046a (UNCONDITIONAL_CALL)

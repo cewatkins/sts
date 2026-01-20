@@ -1,6 +1,1 @@
-
-Purpose: Main session state dispatcher
-Parameters: param_1 (int): Session index
-Returns: void
-Notes: Calls different handlers based on state byte at offset 0x183.
-Called by: 1000:d74f
+Purpose: Dispatches session state transitions based on AX code. Parameters: AX (state code), BP+6 (session pointer). Returns: None. Notes: Handles codes 0x35-0x38, 6-8. Calls is_session_active_or_feature_flag, FUN_50b9_07fb, FUN_4bb1_18aa, FUN_5799_0b39, FUN_55e3_0a6c, FUN_35a9_3dc5. Called by: session_state_validator (35a9:2a98).

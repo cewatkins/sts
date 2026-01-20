@@ -1,0 +1,1 @@
+Purpose: Returns from session state handler. Parameters: None. Returns: void. Notes: Simple return, used by multiple handlers. Called by: many (see xrefs).

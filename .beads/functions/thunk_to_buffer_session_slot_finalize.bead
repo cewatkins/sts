@@ -1,0 +1,1 @@
+Purpose: Thunk that jumps to FUN_45ae_3641 for session buffer slot finalize (with CLI). Parameters: none. Returns: void. Notes: Indirection for buffer session slot finalize. Called by: many 1000:xxxx.

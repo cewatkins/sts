@@ -1,0 +1,1 @@
+Purpose: Executes INT3 (software interrupt). Parameters: none. Returns: void. Notes: Used for debugging or trap. Called by: many locations.

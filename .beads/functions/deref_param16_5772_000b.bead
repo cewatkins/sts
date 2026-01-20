@@ -1,0 +1,1 @@
+Purpose: Returns the value pointed to by param_1. Parameters: param_1 (pointer to 16-bit value). Returns: 16-bit value. Notes: Simple dereference utility.

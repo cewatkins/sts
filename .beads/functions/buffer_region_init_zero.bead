@@ -1,0 +1,1 @@
+Purpose: Initializes buffer region to zero. Parameters: none. Returns: void. Notes: Called by: 4f78:04f2.

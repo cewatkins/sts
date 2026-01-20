@@ -1,0 +1,1 @@
+Purpose: Validates session buffer slot and finalizes session if conditions met. Parameters: none. Returns: void. Notes: Calls FUN_4bb1_0ef9. Called by: many locations.

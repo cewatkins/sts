@@ -1,0 +1,1 @@
+Purpose: Sets up buffer checksum and its bitwise mask. Parameters: param_1 (buffer pointer). Returns: void. Notes: Stores checksum and its inverse at offsets 0x81d and 0x81f. Called by: none (no xrefs).

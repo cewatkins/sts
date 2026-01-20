@@ -1,0 +1,1 @@
+Purpose: Converts buffer to uppercase, validates with A-Z, aborts on error, then copies buffer. Parameters: param_1, param_2 (buffer). Returns: void (does not return). Notes: Calls to_upper_if_lower, FUN_5799_0c69, FUN_5799_0bf2, buffer_transfer_and_abort_5799_0b39, copy_len_prefixed. Called by: 22b8:1941, 22b8:62d7, 22b8:8943, 22b8:c41b, 45ae:1eda, 45ae:222d.
