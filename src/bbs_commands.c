@@ -21,9 +21,22 @@ typedef struct {
     int login_count;
 } BBSUser;
 
+// Session state helpers (per-slot)
+typedef struct {
+    char username[32];
+    int authenticated;
+    int user_level;
+    time_t login_time;
+    time_t last_activity;
+    uint8_t buffer[256];
+    int buffer_len;
+    int state;  // 0=login, 1=command menu, 2=chat, 3=file ops
+} SessionSlot;
+
 static BBSUser g_users[MAX_USERS];
 static int g_user_count = 0;
 static char g_current_user[32] = "";
+static SessionSlot g_sessions[64];
 
 // Command state (integrated from CommandsState)
 typedef struct {
@@ -98,11 +111,74 @@ static void save_users(void) {
     fclose(fp);
 }
 
+// Master password functions
+static void load_master_password(void) {
+    FILE *fp = fopen("master.pwd", "r");
+    if (!fp) {
+        strcpy(g_cmd_state.master_password, "sysop");  // Default
+        g_cmd_state.master_active = 0;
+        return;
+    }
+    
+    char line[128];
+    if (fgets(line, sizeof(line), fp)) {
+        // Remove newline
+        size_t len = strlen(line);
+        if (len > 0 && line[len-1] == '\n') line[len-1] = '\0';
+        strncpy(g_cmd_state.master_password, line, sizeof(g_cmd_state.master_password) - 1);
+    }
+    fclose(fp);
+}
+
+static void save_master_password(void) {
+    FILE *fp = fopen("master.pwd", "w");
+    if (fp) {
+        fprintf(fp, "%s\n", g_cmd_state.master_password);
+        fclose(fp);
+    }
+}
+
+// Session slot management
+static SessionSlot* get_session(uint8_t slot) {
+    if (slot < 64) return &g_sessions[slot];
+    return NULL;
+}
+
+static int validate_session_buffer(SessionSlot *sess) {
+    // Validation from Ghidra: check buffer integrity
+    if (!sess) return 0;
+    if (sess->buffer_len < 0 || sess->buffer_len > 256) return 0;
+    return 1;
+}
+
+static void session_timeout_check(void) {
+    time_t now = time(NULL);
+    for (int i = 0; i < 64; i++) {
+        if (g_sessions[i].authenticated) {
+            // 30 minute inactivity timeout
+            if (now - g_sessions[i].last_activity > 1800) {
+                memset(&g_sessions[i], 0, sizeof(SessionSlot));
+            }
+        }
+    }
+}
+
 // Initialize command state
 void bbs_commands_init(void) {
     memset(&g_cmd_state, 0, sizeof(g_cmd_state));
-    g_cmd_state.accept_link_passwords = 1; // default allow
+    memset(&g_sessions, 0, sizeof(g_sessions));
+    
+    // Initialize command state defaults
+    g_cmd_state.accept_link_passwords = 1;
+    g_cmd_state.total_calls = 0;
+    g_cmd_state.daily_calls = 0;
+    g_cmd_state.station_interval = 60;
+    g_cmd_state.remote_master_enabled = 1;
+    g_cmd_state.kill_protection = 0;
+    g_cmd_state.master_active = 0;
+    
     load_users();
+    load_master_password();
 }
 
 // Output helper
