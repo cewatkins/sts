@@ -17,18 +17,30 @@
 cd src
 make
 ./sts-linux
+# Server will start automatically on port 8888
 ```
+
+The binary is **85KB**, compiles with `-Werror`, and requires no environment variables for basic usage.
 
 ## Files
 
-- src/include/sts.h: Common types, structs, and function prototypes.
-- src/include/ports.h: Generic ports abstraction and stdio backend declarations.
-- src/lpstr.c: LPSTR utilities (contains-decimal-equal, copy-to-buffer, build-with-padding).
-- src/ui_validation.c: UI validation logic (record/session checks) reconstructed as portable code.
-- src/session.c: Session helpers (init, render counter) with portable stubs for alerts/draw.
-- src/ports_stdio.c: stdio backend implementing the generic ports interface.
-- src/main.c: Tiny harness demonstrating functionality.
-- src/Makefile: Build configuration.
+- `src/include/sts.h` — Common types, structs, and function prototypes
+- `src/include/ports.h` — Generic ports abstraction (stdio, TCP, telnet)
+- `src/include/protocol.h` — Protocol definitions
+- `src/include/routines.h` — Core routines
+- `src/lpstr.c` — LPSTR utilities (length-prefixed strings)
+- `src/ui_validation.c` — Input validation (filename, username, password, command)
+- `src/session.c` — Session management, state machine, timeouts
+- `src/bbs_commands.c` — 25+ BBS command implementations (login, upload, chat, etc.)
+- `src/bbs_core.c` — Core BBS channel/session state
+- `src/bbs_server.c` — Multi-connection server (up to 64 simultaneous clients)
+- `src/ports_stdio.c` — stdio backend
+- `src/ports_tcp.c` — TCP backend
+- `src/ports_telnet.c` — Telnet backend (protocol handler)
+- `src/protocol.c` — Protocol dispatch
+- `src/routines.c` — Core routines
+- `src/main.c` — Entry point (auto-enables server mode by default)
+- `src/Makefile` — Build configuration (-Werror -Wall -Wextra)
 
 ## Notes
 
@@ -187,31 +199,81 @@ export STS_RETRY_MS=2000   # retry interval when cycling
 
 If `STS_PORT` is unset, the first entry in `STS_PORT_LIST` becomes the initial target.
 
-## BBS Server Mode
+## Modes
 
-The STS binary can also run as a multi-protocol BBS (Bulletin Board System) server:
+### BBS Server Mode (DEFAULT)
+
+By default, `./sts-linux` starts a multi-protocol BBS (Bulletin Board System) server listening on port 8888:
 
 ```sh
-export STS_BBS_SERVER=1
-export STS_BBS_PORT=8888
-export STS_DEFAULT_PROTOCOL=telnet
 ./sts-linux
-```
+# [bbs-server] Listening on port 8888
 
-This starts a BBS server on port 8888 accepting telnet connections. Users can connect with:
-
-```sh
+# From another terminal:
 telnet localhost 8888
 ```
 
-Available BBS commands include:
-- `/H` - Help and command reference
-- `/TIME`, `/DATE` - Time and date information
-- `/WHO` - List online users
-- `/STATS` - System statistics
-- `/FORTUNE`, `/JOKE` - Entertainment
-- `/FILES` - File listings
-- `/CHAT`, `/MSG` - Communication features
-- And many more...
+Optional environment variables:
+- `STS_BBS_PORT=8888` — Override port (default: 8888)
+- `STS_DEFAULT_PROTOCOL=telnet` — Set protocol (default: telnet)
 
-The BBS server supports multiple concurrent connections and provides a complete user experience with channel-based architecture.
+**25+ BBS Commands:**
+- `/HELP` — Show command list
+- `/REGISTER <user> <pass>` — Create account
+- `/LOGIN <user> <pass>` — Authenticate
+- `/WHOAMI` — Show your user info
+- `/WHO` — List online users
+- `/USERS` — List all registered users
+- `/UPLOAD <file>` — Upload file (max 10MB)
+- `/DOWNLOAD <file>` — Download file (max 1MB)
+- `/CHAT <msg>` — Send chat message
+- `/STATUS` — System status
+- `/STATS` — Statistics
+- `/TIME` — Server time
+- `/PING` — Connection check
+- And 12+ more...
+
+The server supports **64 simultaneous connections** with full user authentication and persistence.
+
+### Client Mode
+
+To connect to a remote STS BBS server instead of hosting one:
+
+```sh
+export STS_CLIENT=1
+export STS_PORT="telnet://remote.server.com:9999"
+./sts-linux
+```
+
+Supported connection specs:
+- `telnet://host:port` — Telnet protocol
+- `tcp://host:port` — Raw TCP
+- `ddial://host:port` — Legacy DDIAL protocol
+- `host:port` — Shorthand for telnet (default)
+
+Optional features:
+- `STS_INIT='command1;command2'` — Auto-send commands after connecting
+- `STS_WAIT=1` — Retry if connection fails
+- `STS_RETRY_MS=2000` — Retry interval in milliseconds
+- `STS_RETRY_MAX=5` — Max retry attempts (0=infinite)
+- `STS_PORT_LIST="spec1,spec2,spec3"` — Round-robin multiple endpoints
+- `STS_FILTER_SYSTEM=1` — Hide system/broadcast messages
+
+### Security Features
+
+**Input Validation:**
+- Filenames: Blocks `..`, `/`, `\` (path traversal protection)
+- Usernames: 3-31 alphanumeric + underscore only
+- Passwords: 3-63 printable ASCII characters
+- Commands: Max 1000 characters, no embedded nulls
+
+**Rate Limiting:**
+- Login: 5 attempts per 5-minute window
+- Auto-lockout for 5 minutes after threshold violation
+- Prevents brute-force attacks
+
+**Session Management:**
+- 30-minute inactivity timeout
+- Master password system
+- Per-user file/command permissions
+- Login attempt tracking with exponential backoff
