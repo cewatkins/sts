@@ -1,0 +1,3 @@
+admin:admin123:2
+guest:guest:0
+alice:alicepass:1

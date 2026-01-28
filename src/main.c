@@ -267,6 +267,10 @@ int main(void)
         client_mode = 1;
     if (env_server && env_server[0] == '1')
         bbs_server_mode = 1;
+    
+    // Default to server mode if neither client nor server mode is explicitly set
+    if (!client_mode && !bbs_server_mode)
+        bbs_server_mode = 1;
 
     fprintf(stderr, "[main] bbs_server_mode=%d, env_server='%s'\n", bbs_server_mode, env_server ? env_server : "NULL");
 
