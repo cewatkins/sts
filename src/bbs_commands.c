@@ -202,7 +202,6 @@ static void cmd_help(Protocol *proto) {
 static void cmd_channel_info(Protocol *proto) {
     outln(proto, "Channel Information (who):");
     for (uint8_t s = 0; s < 8; s++) {
-        char line[160];
         // Use bbs_core function to get status
         char status[256];
         bbs_get_channel_status(s, status, sizeof(status));
@@ -210,16 +209,7 @@ static void cmd_channel_info(Protocol *proto) {
     }
 }
 
-// Parse unsigned from string
-static unsigned parse_uint(const char *s) {
-    if (!s || !*s) return 0;
-    unsigned v = 0;
-    while (*s >= '0' && *s <= '9') {
-        v = v * 10 + (unsigned)(*s - '0');
-        s++;
-    }
-    return v;
-}
+// Note: parse_uint helper available if needed for future Command state parsing
 
 // New command implementations
 static void cmd_time(Protocol *proto) {
@@ -296,7 +286,7 @@ static void cmd_files(Protocol *proto) {
         int count = 0;
         while ((entry = readdir(dir)) != NULL && count < 20) {
             if (entry->d_name[0] != '.') { // Skip hidden files
-                char line[128];
+                char line[384];
                 // Get file size
                 char filepath[512];
                 snprintf(filepath, sizeof(filepath), "../files/%s", entry->d_name);
@@ -580,9 +570,9 @@ static void cmd_users(Protocol *proto) {
     }
 
     for (int i = 0; i < g_user_count; i++) {
-        char line[128];
-        char *status = (strcmp(g_users[i].username, g_current_user) == 0) ? "[YOU]" : "";
-        snprintf(line, sizeof(line), "  %s (Level %d) %s", g_users[i].username, g_users[i].level, status);
+        char line[256];
+        const char *status = (strcmp(g_users[i].username, g_current_user) == 0) ? "[YOU]" : "";
+        snprintf(line, sizeof(line), "  %.*s (Level %d) %s", 31, g_users[i].username, g_users[i].level, status);
         outln(proto, line);
     }
 
@@ -593,6 +583,7 @@ static void cmd_users(Protocol *proto) {
 
 // Main command handler
 int bbs_commands_handle(uint8_t slot, const char *input, Protocol *proto) {
+    (void)slot;  // Reserved for multi-slot support
     if (!input || !*input) return 0;
 
     // Trim leading whitespace

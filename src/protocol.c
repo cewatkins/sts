@@ -67,6 +67,7 @@ const ProtocolOps *protocol_get_ops(ProtocolType type) {
 
 // Protocol detection based on initial data
 ProtocolType protocol_detect(Port *port, const char *initial_data, size_t len) {
+    (void)port;  // Reserved for future protocol negotiation
     if (!initial_data || len == 0) return PROTOCOL_UNKNOWN;
 
     // WebSocket handshake detection
@@ -97,6 +98,7 @@ ProtocolType protocol_detect(Port *port, const char *initial_data, size_t len) {
 
 // Telnet protocol implementation
 static int telnet_init(Protocol *proto, const char *config) {
+    (void)config;  // Reserved for future telnet options parsing
     TelnetState *state = calloc(1, sizeof(TelnetState));
     if (!state) return 0;
 
@@ -120,6 +122,7 @@ static void telnet_cleanup(Protocol *proto) {
 }
 
 static int telnet_negotiate(Protocol *proto, Port *port) {
+    (void)port;  // Telnet negotiation; port not needed for current implementation
     TelnetState *state = proto->state;
     if (state->negotiated) return 1;
 
@@ -173,6 +176,7 @@ static const ProtocolOps TELNET_OPS = {
 
 // WebSocket protocol implementation (basic)
 static int websocket_init(Protocol *proto, const char *config) {
+    (void)config;  // Reserved for WebSocket options
     WebSocketState *state = calloc(1, sizeof(WebSocketState));
     if (!state) return 0;
 
@@ -191,6 +195,7 @@ static void websocket_cleanup(Protocol *proto) {
 }
 
 static int websocket_negotiate(Protocol *proto, Port *port) {
+    (void)port;  // WebSocket negotiation; port not needed for current implementation
     WebSocketState *state = proto->state;
     if (state->handshake_complete) return 1;
 
@@ -228,6 +233,7 @@ static const ProtocolOps WEBSOCKET_OPS = {
 
 // Defacto protocol implementation (placeholder)
 static int defacto_init(Protocol *proto, const char *config) {
+    (void)config;  // Reserved for Defacto options
     DefactoState *state = calloc(1, sizeof(DefactoState));
     if (!state) return 0;
 
@@ -276,6 +282,7 @@ static const ProtocolOps DEFACTO_OPS = {
 
 // Trifecta protocol implementation (placeholder)
 static int trifecta_init(Protocol *proto, const char *config) {
+    (void)config;  // Reserved for Trifecta options
     TrifectaState *state = calloc(1, sizeof(TrifectaState));
     if (!state) return 0;
 
@@ -324,6 +331,7 @@ static const ProtocolOps TRIFECTA_OPS = {
 
 // Raw TCP protocol implementation
 static int raw_tcp_init(Protocol *proto, const char *config) {
+    (void)config;
     proto->capabilities = PROTOCOL_CAP_TEXT | PROTOCOL_CAP_BINARY;
     proto->state = NULL;
     proto->active = 1;

@@ -176,7 +176,7 @@ static int links_load_from_file(LinkList *ll, const char *path)
         label[0] = '\0';
         if (tok3)
             strncpy(label, tok3, sizeof(label) - 1);
-            label[sizeof(label) - 1] = '\0';
+        label[sizeof(label) - 1] = '\0';
         if (tok2 && is_digits(tok2))
             snprintf(spec, sizeof(spec), "telnet://%s:%s", tok1, tok2); // safe: controlled format
         else

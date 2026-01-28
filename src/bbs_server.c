@@ -274,11 +274,6 @@ static void handle_client_data(int slot) {
                 // Check if it's a command
                 if (conn->cmd_buffer[0] == '/' || strcasecmp(conn->cmd_buffer, "S") == 0 ||
                     strcasecmp(conn->cmd_buffer, "I") == 0 || strcasecmp(conn->cmd_buffer, "M") == 0) {
-                    // Create a dummy Port for commands
-                    struct Port dummy_port = {0};
-                    dummy_port.state = &conn->fd; // For output
-                    dummy_port.ops = NULL; // Will use protocol_write
-
                     // Handle command
                     bbs_commands_handle(conn->channel, conn->cmd_buffer, &conn->protocol);
                 } else {
