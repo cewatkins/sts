@@ -58,6 +58,94 @@ typedef struct {
 
 static BBSCommandState g_cmd_state;
 
+// ===== PHASE 3: SECURITY FRAMEWORK =====
+
+#include <ctype.h>
+
+// Input validation functions
+static int validate_filename(const char *filename) {
+    if (!filename || !*filename) return 0;
+    if (strlen(filename) > 255) return 0;
+    if (strstr(filename, "..")) return 0;  // Block directory traversal
+    if (strchr(filename, '/')) return 0;   // Block path separators
+    if (strchr(filename, '\\')) return 0;
+    return 1;
+}
+
+static int validate_username(const char *username) {
+    if (!username || !*username) return 0;
+    if (strlen(username) < 3 || strlen(username) > 31) return 0;
+    
+    for (const char *p = username; *p; p++) {
+        if (!isalnum((unsigned char)*p) && *p != '_') return 0;
+    }
+    return 1;
+}
+
+static int validate_password(const char *password) {
+    if (!password || !*password) return 0;
+    if (strlen(password) < 3 || strlen(password) > 63) return 0;
+    
+    for (const char *p = password; *p; p++) {
+        unsigned char c = (unsigned char)*p;
+        if (c < 32 || c >= 127) return 0;  // Printable ASCII only
+    }
+    return 1;
+}
+
+static int validate_command_input(const char *input) {
+    if (!input) return 0;
+    if (strlen(input) > 1000) return 0;
+    
+    for (const char *p = input; *p; p++) {
+        if (*p == '\0') return 0;  // No embedded nulls
+    }
+    return 1;
+}
+
+// Rate limiting for login attempts
+#define LOGIN_RATE_LIMIT 5
+#define LOGIN_RATE_WINDOW 300  // 5 minutes
+
+static struct {
+    time_t timestamps[LOGIN_RATE_LIMIT];
+    int count;
+    time_t locked_until;
+} g_login_tracker = {{0}, 0, 0};
+
+static int check_login_rate_limit(void) {
+    time_t now = time(NULL);
+    
+    if (g_login_tracker.locked_until > now) {
+        return 0;  // Still locked
+    }
+    
+    g_login_tracker.locked_until = 0;
+    
+    // Remove old entries outside the window
+    int valid_count = 0;
+    for (int i = 0; i < g_login_tracker.count; i++) {
+        if (now - g_login_tracker.timestamps[i] < LOGIN_RATE_WINDOW) {
+            g_login_tracker.timestamps[valid_count++] = g_login_tracker.timestamps[i];
+        }
+    }
+    g_login_tracker.count = valid_count;
+    
+    if (g_login_tracker.count >= LOGIN_RATE_LIMIT) {
+        g_login_tracker.locked_until = now + LOGIN_RATE_WINDOW;
+        return 0;  // Lockout triggered
+    }
+    
+    // Record this attempt
+    if (g_login_tracker.count < LOGIN_RATE_LIMIT) {
+        g_login_tracker.timestamps[g_login_tracker.count++] = now;
+    }
+    
+    return 1;  // Allowed
+}
+
+// ===== END PHASE 3 FRAMEWORK =====
+
 // User management functions
 static BBSUser* find_user(const char *username) {
     for (int i = 0; i < g_user_count; i++) {
@@ -392,15 +480,19 @@ static void cmd_download(Protocol *proto, const char *args) {
         return;
     }
 
-    // Security check: prevent directory traversal
-    if (strstr(args, "..") || strstr(args, "/") || strstr(args, "\\")) {
+    if (!validate_command_input(args)) {
+        outln(proto, "Error: Invalid input");
+        return;
+    }
+
+    char filename[256];
+    if (sscanf(args, "%255s", filename) != 1 || !validate_filename(filename)) {
         outln(proto, "Error: Invalid filename");
         return;
     }
 
-    // Construct safe file path in current directory
     char filepath[512];
-    snprintf(filepath, sizeof(filepath), "../files/%s", args);
+    snprintf(filepath, sizeof(filepath), "files/%s", filename);
 
     FILE *fp = fopen(filepath, "rb");
     if (!fp) {
@@ -408,12 +500,11 @@ static void cmd_download(Protocol *proto, const char *args) {
         return;
     }
 
-    // Get file size
     fseek(fp, 0, SEEK_END);
     long filesize = ftell(fp);
     fseek(fp, 0, SEEK_SET);
 
-    if (filesize > 1024 * 1024) { // 1MB limit
+    if (filesize > 1024 * 1024 || filesize < 0) {
         fclose(fp);
         outln(proto, "Error: File too large (max 1MB)");
         return;
@@ -421,14 +512,13 @@ static void cmd_download(Protocol *proto, const char *args) {
 
     outln(proto, "Downloading file...");
 
-    // Send file in chunks
     char buffer[1024];
     size_t total_sent = 0;
     size_t bytes_read;
 
     while ((bytes_read = fread(buffer, 1, sizeof(buffer), fp)) > 0) {
         if (protocol_write(proto, (const uint8_t*)buffer, bytes_read) != 0) {
-            break; // Connection error
+            break;
         }
         total_sent += bytes_read;
     }
@@ -442,12 +532,15 @@ static void cmd_download(Protocol *proto, const char *args) {
 
 static void cmd_upload(Protocol *proto, const char *args) {
     if (!args || !*args) {
-        outln(proto, "Usage: /UPLOAD <file> <size>");
-        outln(proto, "Note: Send file data after this command");
+        outln(proto, "Usage: /UPLOAD <filename> [size]");
         return;
     }
 
-    // Parse filename and optional size
+    if (!validate_command_input(args)) {
+        outln(proto, "Error: Invalid input");
+        return;
+    }
+
     char filename[256];
     long expected_size = 0;
 
@@ -456,19 +549,18 @@ static void cmd_upload(Protocol *proto, const char *args) {
         return;
     }
 
-    // Security check: prevent directory traversal
-    if (strstr(filename, "..") || strstr(filename, "/") || strstr(filename, "\\")) {
+    if (!validate_filename(filename)) {
         outln(proto, "Error: Invalid filename");
         return;
     }
 
-    // Construct safe file path
-    char filepath[512];
-    snprintf(filepath, sizeof(filepath), "./uploads/%s", filename);
+    if (expected_size < 0 || expected_size > 10 * 1024 * 1024) {
+        outln(proto, "Error: File size out of range (max 10MB)");
+        return;
+    }
 
-    // For now, just acknowledge - actual upload handling needs session state
     outln(proto, "Upload ready. Send file data...");
-    outln(proto, "Note: Real upload implementation requires session state management");
+    outln(proto, "Note: Real upload needs session state management");
 }
 
 static void cmd_stats(Protocol *proto) {
@@ -538,21 +630,29 @@ static void cmd_register(Protocol *proto, const char *args) {
         return;
     }
 
+    if (!validate_command_input(args)) {
+        outln(proto, "Error: Invalid input");
+        return;
+    }
+
     char username[32], password[32];
     if (sscanf(args, "%31s %31s", username, password) != 2) {
-        outln(proto, "Error: Invalid username or password format");
+        outln(proto, "Error: Invalid format");
         return;
     }
 
-    // Check if user already exists
+    if (!validate_username(username)) {
+        outln(proto, "Error: Username must be 3-31 alphanumeric/underscore");
+        return;
+    }
+
+    if (!validate_password(password)) {
+        outln(proto, "Error: Password must be 3-63 printable ASCII chars");
+        return;
+    }
+
     if (find_user(username)) {
         outln(proto, "Error: Username already exists");
-        return;
-    }
-
-    // Check username/password length
-    if (strlen(username) < 3 || strlen(password) < 3) {
-        outln(proto, "Error: Username and password must be at least 3 characters");
         return;
     }
 
@@ -581,9 +681,24 @@ static void cmd_login(Protocol *proto, const char *args) {
         return;
     }
 
+    if (!validate_command_input(args)) {
+        outln(proto, "Error: Invalid input");
+        return;
+    }
+
+    if (!check_login_rate_limit()) {
+        outln(proto, "Error: Too many login attempts. Try again later.");
+        return;
+    }
+
     char username[32], password[32];
     if (sscanf(args, "%31s %31s", username, password) != 2) {
-        outln(proto, "Error: Invalid username or password format");
+        outln(proto, "Error: Invalid format");
+        return;
+    }
+
+    if (!validate_username(username) || !validate_password(password)) {
+        outln(proto, "Error: Invalid username or password");
         return;
     }
 
